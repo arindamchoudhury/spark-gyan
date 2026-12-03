@@ -7188,3 +7188,20 @@
 {"spark_id": "SPARK-57882", "release": "4.2.0", "area": "security", "type": "prose", "title": "Enforce AuthV2 metadata authorization on GetPrimaryKeys and GetCrossReference operations", "source": "prose"}
 {"spark_id": "SPARK-57889", "release": "4.2.0", "area": "security", "type": "prose", "title": "Authorize StreamRequest consistently with ChunkFetchRequest in the transport layer", "source": "prose"}
 {"spark_id": "SPARK-57920", "release": "4.2.0", "area": "security", "type": "prose", "title": "Create temporary files with owner-only permissions", "source": "prose"}
+{"spark_id": "SPARK-58136", "release": "4.2.1", "area": "build-lang", "type": "Improvement", "title": "Automate downloads.md and versions.json updates in the release script", "source": "dump"}
+{"spark_id": "SPARK-58324", "release": "4.2.1", "area": "misc", "type": "Improvement", "title": "Drop unused sameOrderExpressions from GroupPartitionsExec k-way merge ordering", "source": "dump"}
+{"spark_id": "SPARK-58386", "release": "4.2.1", "area": "misc", "type": "Improvement", "title": "Restore backward compatibility of SupportsRealTimeRead.nextWithTimeout (broken by SPARK-55699)", "source": "dump"}
+{"spark_id": "SPARK-58529", "release": "4.2.1", "area": "misc", "type": "Improvement", "title": "Unify RESULT_ROWS_MISMATCH message and consolidate row count verification in worker.py", "source": "dump"}
+{"spark_id": "SPARK-58601", "release": "4.2.1", "area": "pandas-on-spark", "type": "Improvement", "title": "Tighten mapInPandas return-value contract to require a strict Iterator", "source": "dump"}
+{"spark_id": "SPARK-58834", "release": "4.2.1", "area": "build-lang", "type": "Improvement", "title": "Upgrade docker action version to follow ASF allowlist", "source": "dump"}
+{"spark_id": "SPARK-58871", "release": "4.2.1", "area": "misc", "type": "Improvement", "title": "Add timeout to disk cleanup steps", "source": "dump"}
+{"spark_id": "SPARK-59087", "release": "4.2.1", "area": "spark-connect", "type": "Improvement", "title": "Run auth intercept first in Spark Connect", "source": "dump"}
+{"spark_id": "SPARK-59334", "release": "4.2.1", "area": "misc", "type": "Improvement", "title": "Handle invalid application/worker links", "source": "dump"}
+{"spark_id": "SPARK-59352", "release": "4.2.1", "area": "connectors", "type": "Improvement", "title": "Validate prefix lengths on Parquet file reads", "source": "dump"}
+{"spark_id": "SPARK-59353", "release": "4.2.1", "area": "web-ui", "type": "Improvement", "title": "Avoid pre-fetch and crawlers triggering actions in UI", "source": "dump"}
+{"spark_id": "SPARK-59405", "release": "4.2.1", "area": "misc", "type": "Improvement", "title": "Improve & speedup XML validation on read path", "source": "dump"}
+{"spark_id": "SPARK-59406", "release": "4.2.1", "area": "web-ui", "type": "Improvement", "title": "Fix UI display on weird custom log names", "source": "dump"}
+{"spark_id": "SPARK-59407", "release": "4.2.1", "area": "web-ui", "type": "Improvement", "title": "Skip long lines when handling compressed data in history server", "source": "dump"}
+{"spark_id": "SPARK-59508", "release": "4.2.1", "area": "core-rdd", "type": "Improvement", "title": "Harden client safety with restricted unpickle serializer", "source": "dump"}
+{"spark_id": "SPARK-59602", "release": "4.2.1", "area": "misc", "type": "Improvement", "title": "Handle floating-point normalization in array set operations", "source": "dump"}
+{"spark_id": "SPARK-59673", "release": "4.2.1", "area": "core-rdd", "type": "Improvement", "title": "Floor the NAAJ broadcast threshold", "source": "dump"}

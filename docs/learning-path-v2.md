@@ -6,7 +6,7 @@
 >
 > **Updated:** 2026-08-16 — a question about why the industry is standardising on Iceberg turned into a coverage check of the **catalog layer**, which this page owns conceptually — **E29** for what a catalog is and what it governs, **A51** for how one registers with the engine — and had never named an implementation of beyond Unity Catalog, the Iceberg REST specification and the Hive Metastore. Two callouts on **E29** rather than a topic, on the argument that behind the REST specification the implementations are engine-compatible by construction, so naming them is landscape rather than mechanism. The first is that landscape: **Apache Polaris** (Snowflake donation, incubating from August 2024, ASF top-level since early 2026 — RBAC as principal roles → catalog roles → grants, credential vending, federation over an existing Hive Metastore or Glue, generic tables), **Project Nessie** (Dremio-originated, Apache-2.0 but **not** an ASF project), **Lakekeeper** (Rust on Postgres, OpenFGA authorization with OPA for external rules, still pre-1.0 at 0.12.0, April 2026) and **Apache Gravitino** (ASF top-level June 2025, a federated metadata layer *above* catalogs rather than a catalog for one format) — framed on the fact that decides how much the choice costs: migration between them is metadata re-registration, not a data rewrite, so the decision is governance and operations, never engine compatibility. The second closes a real gap rather than a naming one: **data branching is a catalog capability that no table format can express**. Iceberg snapshots and Delta versions time-travel one table backwards; Nessie's commit log sits over the catalog, so a branch is a reference to a whole set of table pointers and several tables can commit atomically — with the cost that the capability reaches only engines speaking its Spark SQL extensions, since an engine arriving through plain Iceberg REST sees `main` and nothing else. The pass also corrected a claim **E29** had been making unchallenged: it split the object model from row filters, column masks and lineage along an **open-source versus managed** line, which Lakekeeper is a direct counterexample to. The reliable split is the **enforcement point** — a policy binds only where a query actually reads the table, which is also why a path read directly, around the catalog, is governed by nothing.
 >
-> **Updated:** 2026-12-03 — **moved the page and the whole source map from 4.2.0 to 4.2.1.** A maintenance release is mostly bookkeeping, and most of this was: 1562 configs re-parsed (+4), every group scope re-walked with nothing moved between modules, and 524 of 6153 `file:line` anchors re-resolved across 56 pages. Four claims changed, though, and three of them are defaults. **`spark.redaction.regex` gained `|credential`** — so on every release before 4.2.1 a config key named `…credential…` was shown in the clear in the environment UI and the logs, which **E15** stated as a default and now states correctly. **`spark.sql.optimizeNullAwareAntiJoin.broadcastThreshold`** is new, and it bounds something **A13** depended on without saying so: reaching the all-null anti-join short-circuit requires broadcasting the right side, and through 4.2.0 that happened at any size, so an unlucky `NOT IN` could OOM the driver. Its default `-1` preserves exactly that, and `0` does *not* turn it off — the automatic threshold still admits the join through a third OR clause. **The UI's kill endpoints gained a 128-bit CSRF token** plus prefetch and `HEAD` rejection, with `spark.ui.actionsViaGetEnabled` left unset and resolving to `true` only under YARN; two further configs cap what replaying a corrupt event log or a `rawSocketStream` frame can allocate. And **`spark.kubernetes.executor.resizeInterval` flipped 0 → 1m**, which looks like executor resize turning on by default and is not — `ExecutorResizePlugin` needs listing in `spark.plugins` *and* the `direct` pods allocator, which is the same release-note-versus-source gap this page keeps finding. On **A9**, 4.2.1 does not change either default but repairs the observable the topic tells you to read: `StampUnionDecisions` and `SnapshotUnionPreparationConf` now fix a union's partitioning and codegen decision once per preparation, where before every reader derived its own answer and the codegen gate could fuse a union whose copy in the generated stage disagreed — leaving `metrics` empty, which is the failure the 2026-08-14 audit had described from the symptom end. The anchor pass also surfaced rot it did not cause: 14 of 16 unresolvable anchors were **already wrong at 4.2.0** — nine pointing at blank lines, five at lines past the end of their file, one naming the wrong file entirely (`HadoopWriteConfigUtil.scala` for two classes that live in `SparkHadoopWriter.scala`) and one a package path that never existed. All fixed; see the open item on secondary `:N` references below.
+> **Updated:** 2026-12-03 — **moved the page and the whole source map from 4.2.0 to 4.2.1.** A maintenance release is mostly bookkeeping, and most of this was: 1562 configs re-parsed (+4), every group scope re-walked with nothing moved between modules, and 524 of 6153 `file:line` anchors re-resolved across 56 pages. Four claims changed, though, and three of them are defaults. **`spark.redaction.regex` gained `|credential`** — so on every release before 4.2.1 a config key named `…credential…` was shown in the clear in the environment UI and the logs, which **E15** stated as a default and now states correctly. **`spark.sql.optimizeNullAwareAntiJoin.broadcastThreshold`** is new, and it bounds something **A13** depended on without saying so: reaching the all-null anti-join short-circuit requires broadcasting the right side, and through 4.2.0 that happened at any size, so an unlucky `NOT IN` could OOM the driver. Its default `-1` preserves exactly that, and `0` does *not* turn it off — the automatic threshold still admits the join through a third OR clause. **The UI's kill endpoints gained a 128-bit CSRF token** plus prefetch and `HEAD` rejection, with `spark.ui.actionsViaGetEnabled` left unset and resolving to `true` only under YARN; two further configs cap what replaying a corrupt event log or a `rawSocketStream` frame can allocate. And **`spark.kubernetes.executor.resizeInterval` flipped 0 → 1m**, which looks like executor resize turning on by default and is not — `ExecutorResizePlugin` needs listing in `spark.plugins` *and* the `direct` pods allocator, which is the same release-note-versus-source gap this page keeps finding. On **A9**, 4.2.1 does not change either default but repairs the observable the topic tells you to read: `StampUnionDecisions` and `SnapshotUnionPreparationConf` now fix a union's partitioning and codegen decision once per preparation, where before every reader derived its own answer and the codegen gate could fuse a union whose copy in the generated stage disagreed — leaving `metrics` empty, which is the failure the 2026-08-14 audit had described from the symptom end. The anchor pass also surfaced rot it did not cause: 14 of 16 unresolvable anchors were **already wrong at 4.2.0** — nine pointing at blank lines, five at lines past the end of their file, one naming the wrong file entirely (`HadoopWriteConfigUtil.scala` for two classes that live in `SparkHadoopWriter.scala`) and one a package path that never existed. All fixed; see the open item on secondary `:N` references below. The pass also put **4.2.1 into the [feature history](reference/spark-feature-history/index.md)** — 132 issues, 17 kept and 115 dropped, `unbalanced: 0`, the 18th dump release — which needed a new route: the JIRA ReleaseNote page the original crawler scrapes now returns **401** to anonymous requests, while the JIRA REST API still answers, and it carries the three fields the parser reads. Totals moved to 7,207 items and 921 in the 4.x line, resynced in the coverage table and every place that quotes them.
 >
 > **This page is pinned to Spark 4.2.1** (Oct 27 2026), the 4.2 maintenance release. What that means precisely, because the distinction is the point of the [authority ladder](#the-authority-ladder): the config catalog, every `groups.yaml` scope and all 6,161 source anchors in the [source map](reference/spark-source-map/index.md) are re-verified at tag `v4.2.1`, and so is every claim 4.2.1 actually touched. Individual topics still carry the `v4.2.x` tag each of their claims was last read against — a stamp reading `v4.2.0` means that claim was checked then and nothing in 4.2.1's four config changes or three new source files disturbs it, not that it was re-read. **4.2.1 is not the newest release:** **4.3.0** shipped three days later (Oct 30 2026) and is the current stable feature release, with **3.5.10** (Nov 22 2026) the oldest line still maintained. 4.3.0 has not been read against this page at all — treat every "New in 4.2.0/4.2.1" callout as the most recent thing the page knows, not as the state of the art. **Maintenance lines:** 4.2.1, 4.1.4, 4.0.5 (all Oct 27 2026), 3.5.10 (Nov 22 2026). Feature releases move to a quarterly cadence from 4.3.0, and the last feature release of each major line is LTS with 18 months of maintenance — so 4.2.x keeps its window regardless of 4.3.0 existing.
 >
@@ -93,7 +93,7 @@ Roughly two thirds of the topics below came from reading the Spark source rather
 | Spark docs | [Apache Spark 4.2.0 documentation](https://spark.apache.org/docs/latest/) | Official docs | Everything factual — cited per topic rather than by key |
 | Delta / Iceberg docs | [docs.delta.io](https://docs.delta.io/latest/) · [iceberg.apache.org](https://iceberg.apache.org/docs/latest/) | Official docs | Table formats — cited per topic rather than by key |
 | **Source map** | [`reference/spark-source-map/`](reference/spark-source-map/index.md) | This project | 21 topic traces, 38 subsystem sweeps, the config catalog |
-| **Feature history** | [`reference/spark-feature-history/`](reference/spark-feature-history/index.md) | This project | 7,190 features across 99 releases, by capability area |
+| **Feature history** | [`reference/spark-feature-history/`](reference/spark-feature-history/index.md) | This project | 7,207 features across 102 releases, by capability area |
 | **Local stack** | `C:\opt\learn\spark\spark-delta-unitycatalog` | This project | Spark + Delta + Unity Catalog + Dagster + MinIO for milestones |
 
 ---
@@ -1218,7 +1218,7 @@ On seeing which case you are in: the *reason* is `logDebug` only, so there is no
 > live session conf — and every reader derived its own answer, so the answer depended on when it was
 > read. The gate could fuse a union whose copy inside the generated stage then answered the other
 > way, at which point `metrics` came back empty and `doProduce` failed asking `metricTerm` for
-> `numOutputRows`. 4.2.1 adds two preparation rules, `SnapshotUnionPreparationConf` (before
+> `numOutputRows`. 4.2.1 adds two preparation rules ([SPARK-59122]), `SnapshotUnionPreparationConf` (before
 > `EnsureRequirements`, recording the three confs only) and `StampUnionDecisions` (after it, freezing
 > the decision), so the exchanges planned around a union and the decision it executes under agree —
 > which is also what both config docs now mean by "the value is read once per physical preparation".
@@ -1288,7 +1288,7 @@ The diagnostic trap worth having straight, because it is the opposite of what yo
 > `BroadcastHashJoinExec` with `isNullAwareAntiJoin`, and through 4.2.0 that decision ignored size
 > entirely: `spark.sql.optimizeNullAwareAntiJoin` (true since 3.1.0) admitted the shape and the
 > right side was broadcast however large it was, so an unlucky `NOT IN` could OOM the driver
-> building the hash relation. 4.2.1 adds `spark.sql.optimizeNullAwareAntiJoin.broadcastThreshold`,
+> building the hash relation. 4.2.1 adds `spark.sql.optimizeNullAwareAntiJoin.broadcastThreshold` ([SPARK-59673], "Floor the NAAJ broadcast threshold"),
 > and the eligibility test in `JoinSelectionHelper.canPlanAsBroadcastHashJoin` is a three-clause OR
 > worth reading rather than paraphrasing: `threshold < 0`, **or** `threshold > 0` and the right
 > side's estimated `sizeInBytes` falls within it, **or** `canBroadcastBySize` says yes anyway.
@@ -2193,14 +2193,14 @@ Nothing in this level is required before anything else in it. Read the strand th
 > **New in 4.2.0 on Kubernetes.** The Kubernetes resource-manager API was promoted to **Stable** with Java-friendly signatures; there is a Deployment API, `NetworkPolicy` support for executor pods, heterogeneous executor management, recovery-mode executors, Volcano pod-group templates, reduced control-plane overhead (patch instead of edit; no cluster-wide LIST in pod polling), and smaller Docker images. If you run Spark on Kubernetes, 4.2.0 is the release where this surface stopped moving.
 
 > **4.2.1 moved two things on Kubernetes, and the headline one is less than it looks.**
-> `spark.kubernetes.executor.resizeInterval` went from `0` (its doc read "to disable, set 0
-> (default)") to **`1m`**, which reads like executor resize turning on by default. It is not:
+> `spark.kubernetes.executor.resizeInterval` ([SPARK-59842]) went from `0` (its doc read "to
+> disable, set 0 (default)") to **`1m`**, which reads like executor resize turning on by default. It is not:
 > `ExecutorResizePlugin` is a `SparkPlugin`, so it runs only if you listed it in `spark.plugins`,
 > and even then it refuses to start unless `spark.kubernetes.allocation.pods.allocator` is
 > `direct`, logging a warning and returning when it is not. So the flip changes the cadence for
 > people who already opted in — alongside `resizeThreshold` (0.9) and `resizeFactor` (0.1), both of
 > which also gained the validated ranges their docs had left out. The one to actually act on is
-> quieter: `spark.kubernetes.driver.annotateExitException` now documents that the annotation it
+> quieter: `spark.kubernetes.driver.annotateExitException` ([SPARK-59641]) now documents that the annotation it
 > writes is **visible to anyone who can `get` the driver pod**, and that only the parts matching
 > `spark.redaction.string.regex` are removed — a regex that is **unset by default**. If you turned
 > that annotation on for post-mortem convenience, an exception message carrying a credential or a
@@ -2212,7 +2212,7 @@ Nothing in this level is required before anything else in it. Read the strand th
 > A maintenance release, so there is nothing here to learn as a *feature*; all three are worth
 > knowing because two of them change a default and the third removes an attack. **(1) The UI's
 > state-changing endpoints.** `spark.ui.killEnabled` has defaulted to `true` since 1.0.0, which
-> means any browser that can reach the UI could kill a job. From 4.2.1 those endpoints require a
+> means any browser that can reach the UI could kill a job. From 4.2.1 ([SPARK-59353]) those endpoints require a
 > **128-bit per-UI random CSRF token** (`JettyUtils.newCsrfToken`, a `SecureRandom` synchronizer
 > token embedded in the forms the UI renders and checked in constant time), and they reject `HEAD`
 > and self-identified prefetch requests (`Sec-Purpose`, `Purpose`, `X-Moz`) — because in GET mode
@@ -2221,7 +2221,7 @@ Nothing in this level is required before anything else in it. Read the strand th
 > `true` only when `spark.master` is `yarn`, since the YARN RM/AM proxy does not forward POST
 > ([SPARK-6846]); everywhere else it is `false`, so the endpoints are POST-only. Note what the
 > prefetch defence rests on: a prefetcher that does not announce itself is not caught by it — the
-> token is the real control. **(2)** `spark.history.fs.eventLog.maxLineLength` (256 MiB, hard-capped
+> token is the real control. **(2)** `spark.history.fs.eventLog.maxLineLength` ([SPARK-59407], 256 MiB, hard-capped
 > at 512 MiB) bounds what replaying a **corrupt or hostile event log** can allocate; longer lines
 > are skipped with a warning, and a rolling log containing one is not compacted until you raise the
 > limit. Its own doc is the interesting part: buffer capacity grows in steps, so lowering 256m to
@@ -2230,6 +2230,16 @@ Nothing in this level is required before anything else in it. Read the strand th
 > used to allocate exactly the length the frame header announced; a negative or oversized length is
 > now rejected. It is stamped `3.5.10` rather than `4.2.1` because it was fixed across every live
 > line at once — which is the tell that it was a security fix, not a tuning knob.
+>
+> **Two of 4.2.1's five config-level changes carry no JIRA ID at all.** Counting them across this
+> page: the redaction-regex expansion and the UI CSRF knob above, these two replay caps, and the
+> Kubernetes `resizeInterval` flip in **E15**'s Kubernetes callout. The redaction expansion and the
+> `rawSocketStream` cap are both `[MINOR]` commits, so neither reaches the
+> [feature history](reference/spark-feature-history/index.md), which keys on `SPARK-*`. A default
+> can change in Spark without a ticket, and that is the one lesson on this page the ledger
+> structurally cannot teach you. Of the three that do have IDs, none is filed under the *security*
+> area either: [SPARK-59353] and [SPARK-59407] are **web-ui**, [SPARK-59673] is **core-rdd** — so
+> scanning `security.md` for 4.2.1's security work finds nothing.
 
 #### ⬜ E16 — Spark on Kubernetes: Identity, RBAC, and Credential Propagation
 
@@ -2853,7 +2863,7 @@ Operate and extend a platform, not a job:
 
 ## Learning against 4.2.1 — what your books cannot know
 
-Every book cited on this page was written against Spark 2.x or 3.x. The [feature history](reference/spark-feature-history/index.md) tracks 7,190 features across 99 releases; **904 of them landed in the 4.x line**, and the ones below are the changes that make a book statement *wrong* rather than merely incomplete. Check this table before trusting any book claim in the affected area.
+Every book cited on this page was written against Spark 2.x or 3.x. The [feature history](reference/spark-feature-history/index.md) tracks 7,207 features across 102 releases; **921 of them landed in the 4.x line**, and the ones below are the changes that make a book statement *wrong* rather than merely incomplete. Check this table before trusting any book claim in the affected area.
 
 | Change | Landed | What the books say | Where it lands here |
 |---|---|---|---|
@@ -2903,27 +2913,27 @@ Every book cited on this page was written against Spark 2.x or 3.x. The [feature
 
 ### What this path covers, and what it deliberately does not
 
-The [feature history](reference/spark-feature-history/index.md) sorts all 7,190 tracked items into 22 capability areas. That makes it possible to state coverage honestly rather than leaving gaps implicit — an area with no topic should be a decision on this page, not an accident. The `4.x` column is the subset that landed in the 4.x line, because that is where a book cannot help you. The two columns sum to exactly the 7,190 and 904 quoted above, so a dropped row shows up as an arithmetic error rather than a silent omission — re-check the sums whenever the feature history is regenerated.
+The [feature history](reference/spark-feature-history/index.md) sorts all 7,207 tracked items into 22 capability areas. That makes it possible to state coverage honestly rather than leaving gaps implicit — an area with no topic should be a decision on this page, not an accident. The `4.x` column is the subset that landed in the 4.x line, because that is where a book cannot help you. The two columns sum to exactly the 7,207 and 921 quoted above, so a dropped row shows up as an arithmetic error rather than a silent omission — re-check the sums whenever the feature history is regenerated.
 
 | Capability area | Items · 4.x | Where it lands |
 |---|---|---|
 | [SQL & Catalyst](reference/spark-feature-history/sql-catalyst.md) | 1,458 · 135 | **B11**, **I40**–**I43**, **I52**, **I53**, **A1**–**A14**, **A17**, **A20**–**A22**, **E9**–**E11** |
-| [Misc / Other](reference/spark-feature-history/misc.md) | 927 · 10 | mostly no single home — a residual bucket, not a subsystem; five rows folded out 2026-08-10, see below |
+| [Misc / Other](reference/spark-feature-history/misc.md) | 934 · 17 | mostly no single home — a residual bucket, not a subsystem; five rows folded out 2026-08-10, see below |
 | [MLlib / ML](reference/spark-feature-history/mllib.md) | 723 · 6 | **A44**, **A54**–**A57**, **E59** |
-| [Connectors](reference/spark-feature-history/connectors.md) | 611 · 62 | **I34**, **I36**, **I44**–**I46**, **A29**, **A30**, **A35**–**A37**, **A46**–**A48**, **E34**, **E40**–**E42**, **E52** |
-| [Build & Language support](reference/spark-feature-history/build-lang.md) | 407 · 37 | **B1** version floors — the rest is **out of scope**, see below |
+| [Connectors](reference/spark-feature-history/connectors.md) | 612 · 63 | **I34**, **I36**, **I44**–**I46**, **A29**, **A30**, **A35**–**A37**, **A46**–**A48**, **E34**, **E40**–**E42**, **E52** |
+| [Build & Language support](reference/spark-feature-history/build-lang.md) | 409 · 39 | **B1** version floors — the rest is **out of scope**, see below |
 | [Data Sources & DSv2](reference/spark-feature-history/datasources-dsv2.md) | 324 · 56 | **I33**, **I48**, **A17**, **A31**, **A38**, **A46**, **A48**, **A50**–**A53**, **E31**, **E32**, **E46**, **E54** |
-| [Core / RDD / Scheduler](reference/spark-feature-history/core-rdd.md) | 298 · 12 | **I16**–**I23**, **I25** (checkpointing), **I47**, **A25**–**A28**, **A49**, **E6**, **E12**–**E14**, **E24** (listener bus), **E53** |
+| [Core / RDD / Scheduler](reference/spark-feature-history/core-rdd.md) | 300 · 14 | **I16**–**I23**, **I25** (checkpointing), **I47**, **A25**–**A28**, **A49**, **E6**, **E12**–**E14**, **E24** (listener bus), **E53** |
 | [PySpark & Python UDFs](reference/spark-feature-history/pyspark.md) | 297 · 96 | **I10**–**I15**, **I50**, **I51**, **A24**, **A31**, **A45** |
-| [Web UI / History / Metrics](reference/spark-feature-history/web-ui.md) | 284 · 65 | **I26**, **I27**, **E15** (UI response controls), **E24**, **E25** |
+| [Web UI / History / Metrics](reference/spark-feature-history/web-ui.md) | 287 · 68 | **I26**, **I27**, **E15** (UI response controls), **E24**, **E25** |
 | [Deploy](reference/spark-feature-history/deploy.md) | 280 · 25 | **I35**, **I49**, **A27**, **A28**, **E15**–**E23**, **E55**–**E58** |
 | [Shuffle / Storage / Memory](reference/spark-feature-history/shuffle-storage.md) | 259 · 25 | **I24**, **I25**, **A18**, **A19**, **A25**, **A26**, **A27**, **A58**, **E1**–**E5** |
 | [Structured Streaming](reference/spark-feature-history/structured-streaming.md) | 234 · 94 | **A32**–**A38**, **A59**, **A60**, **E35**–**E39** |
 | [Built-in Functions](reference/spark-feature-history/builtin-functions.md) | 200 · 36 | **B12** (the catalogue), **B7**, **B5**, **I1**, **I8**, **A21**, **A23** |
-| [Spark Connect](reference/spark-feature-history/spark-connect.md) | 178 · 149 | **B2**, **A45**, **E26**–**E28**, **E60**, and **E59** for ML over Connect |
+| [Spark Connect](reference/spark-feature-history/spark-connect.md) | 179 · 150 | **B2**, **A45**, **E26**–**E28**, **E60**, and **E59** for ML over Connect |
 | [SparkR](reference/spark-feature-history/sparkr.md) | 175 · 1 | **out of scope** — a PySpark path; deprecated in 4.0, and its one 4.x row is an R-version floor |
 | [ANSI & Data Types](reference/spark-feature-history/ansi-types.md) | 159 · 8 | **B4**, **B5**, **I1**–**I7** |
-| [pandas API on Spark](reference/spark-feature-history/pandas-on-spark.md) | 128 · 38 | **I12**, with **I10**/**A24** owning the Pandas-UDF rows |
+| [pandas API on Spark](reference/spark-feature-history/pandas-on-spark.md) | 129 · 39 | **I12**, with **I10**/**A24** owning the Pandas-UDF rows |
 | [DStreams](reference/spark-feature-history/dstreams.md) | 94 · 0 | **E49**, **E50**, **A37** — as history, not as something to build with; **partial by decision**, see below |
 | [Security](reference/spark-feature-history/security.md) | 66 · 16 | **E15** (wire, disk, redaction), **E16**, **E29**, **E42**, **E52** (data at rest) |
 | [Arrow](reference/spark-feature-history/arrow.md) | 45 · 21 | **I10**, **I13**, **I14** |
@@ -2948,7 +2958,7 @@ Below the threshold on purpose: the **image** data source (2.3/2.4, effectively 
 
 **Two things are open rather than decided, both found by the 2026-12-03 move to 4.2.1.** Stating them because "open decision" and "out of scope" are different claims and this section should not blur them.
 
-- **Spark 4.3.0 has not been read against this page.** It shipped 2026-10-30, three days after 4.2.1, and nothing here reflects it — not the topics, not the feature-history audit, not the config catalog. The page says so in its header, and that is the whole of the mitigation so far. The work is a feature release's worth: a capability-area audit in the convention this page uses, then a source-map bump. Until it is done, every "New in 4.2.0/4.2.1" callout is the most recent thing the page knows, not the current state of Spark.
+- **Spark 4.3.0 has not been read against this page.** It shipped 2026-10-30, three days after 4.2.1, and nothing here reflects it — not the topics, not the feature-history audit, not the config catalog. The page says so in its header, and that is the whole of the mitigation so far. The work is a feature release's worth: a capability-area audit in the convention this page uses, then a source-map bump. Until it is done, every "New in 4.2.0/4.2.1" callout is the most recent thing the page knows, not the current state of Spark. **4.1.4, 4.0.5 and 3.5.10 are missing from the feature history** for a smaller reason — they are the same REST-API job 4.2.1 just went through, left undone only because this pass was scoped to 4.2.1.
 - **Secondary `:N` line references in the source map are not mechanically checked.** `refresh_anchors.py` re-resolves anchors — the URL, the `#L`, and the number in the link label — and after the 4.2.1 pass all 6,161 resolve exactly. It does **not** touch a line number written in the prose *after* a link, of the `(:897)` or `at :1398` shape, of which there are roughly 160 concentrated in eight `sql/core` sweep pages. Because 524 anchors moved in this release, an unknown fraction of those is now stale, and three were confirmed stale by hand in the UNION-ALL concept alone and corrected there. Two reasons this is not a quick fix: the pattern is ambiguous in prose (a ratio or a time reads the same way), and a stale secondary reference is only detectable by re-reading the source it claims, which is a per-page re-trace rather than a tool run. The honest status is that link anchors are verified and secondary references are not.
 
 ---
@@ -3203,7 +3213,7 @@ Every v1 topic appears exactly once. The table below lists the seven topics that
 **Built from, in this project**
 
 - [Spark source map](reference/spark-source-map/index.md) — 21 topic traces, 38 subsystem sweeps, the config catalog, all resolved against the local checkout at tag `v4.2.0`
-- [Spark feature history](reference/spark-feature-history/index.md) — 7,190 tracked features across 99 releases in 22 capability areas; 904 of them in the 4.x line
+- [Spark feature history](reference/spark-feature-history/index.md) — 7,207 tracked features across 102 releases in 22 capability areas; 904 of them in the 4.x line
 - [Learning path v1](learning-path.md) — the topic set, scope statements and milestones this page reorganises
 - [`docs/spark-book/`](spark-book/index.md) — the chapters written so far, and the source of the 🔄 staleness flags
 - Local table-format checkouts — `C:\opt\learn\spark\repos\delta` (tag `v4.3.1`) behind **I37** and **A39**, `C:\opt\learn\spark\repos\iceberg` (tag `apache-iceberg-1.11.0`) behind **I38** and **A61**, `C:\opt\learn\spark\repos\paimon` (tag `release-2.0.0`) behind **A62**, and `C:\opt\learn\spark\repos\amoro` (tag `v0.8.1-incubating`) behind **A63**. Every default those six topics quote is read from these trees rather than from the projects' documentation, which states some of them loosely and others not at all — and the Amoro checkout is also where its version lag is visible, since the root `pom.xml` pins the Iceberg and Paimon versions it was built against

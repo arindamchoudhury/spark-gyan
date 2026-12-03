@@ -440,4 +440,6 @@ Build and language support moved fast in the 0.x line as Spark chased the Scala 
 | 4.1.2 | [SPARK-56989](https://issues.apache.org/jira/browse/SPARK-56989) | Improvement | Publish Apache Spark 4.1.2 to docker registry |
 | 4.1.3 | [SPARK-57254](https://issues.apache.org/jira/browse/SPARK-57254) | Improvement | Do not trigger CI when unrelated file is changed |
 | 4.2.0 | [SPARK-51167](https://issues.apache.org/jira/browse/SPARK-51167) | prose | Build and run Spark on Java 25, including the K8s image moving to the 25-jre base and Java 25 support in SparkR |
+| 4.2.1 | [SPARK-58136](https://issues.apache.org/jira/browse/SPARK-58136) | Improvement | Automate downloads.md and versions.json updates in the release script |
+| 4.2.1 | [SPARK-58834](https://issues.apache.org/jira/browse/SPARK-58834) | Improvement | Upgrade docker action version to follow ASF allowlist |
 <!-- AUTO:timeline END -->

@@ -1,4 +1,302 @@
 ================================================================================
+RELEASE: spark-release-4-2-1
+SOURCE: https://spark.apache.org/releases/spark-release-4-2-1.html
+================================================================================
+
+Spark Release 4.2.1
+Apache Spark 4.2.1 is a maintenance release containing security and correctness fixes. This release is based on the branch-4.2 maintenance branch of Spark. We strongly recommend all 4.2 users to upgrade to this stable release.
+You can find the list of resolved issues and detailed changes in the
+JIRA release notes
+.
+We would like to acknowledge all community members for contributing patches to this release.
+Spark News Archive
+
+
+--- JIRA RELEASE NOTES ---
+Release Notes - Spark - Version 4.2.1
+    
+<h2>        Sub-task
+</h2>
+<ul>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-52246'>SPARK-52246</a>] -         SPJ: Support auto-shuffle one side + less join keys than partition keys produces incorrect results
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-55199'>SPARK-55199</a>] -         Improve K8s integration test documentation
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-57234'>SPARK-57234</a>] -         Add documentation RTM stateless support
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-57242'>SPARK-57242</a>] -         Avoid unbounded TaskMemoryManager page allocation retries after allocator OOM
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58152'>SPARK-58152</a>] -         Avoid logging credentials in Kubernetes client config debug log
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58156'>SPARK-58156</a>] -         Escape the executor removal reason in the timeline tooltip
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58158'>SPARK-58158</a>] -         Escape the executor removal reason in `executorspage.js`
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58180'>SPARK-58180</a>] -         Prepare branch-4.2 for CI decoupling
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58326'>SPARK-58326</a>] -         Pin MinIO image version in DepsTestsSuite
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58328'>SPARK-58328</a>] -         Remove stale TODO comments from `DriverKubernetesCredentialsFeatureStep`
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58334'>SPARK-58334</a>] -         Introduce Apache Spark Kubernetes Operator in `running-on-kubernetes.md`
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58335'>SPARK-58335</a>] -         Add `SparkKubernetesClientFactorySuite`
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58521'>SPARK-58521</a>] -         Forward `X-Forwarded-Context` header and skip Master CSP on reverse-proxied UI requests
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58678'>SPARK-58678</a>] -         Add `OpenHashMapBenchmark`
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58682'>SPARK-58682</a>] -         Update outdated `OpenHashMap`/`OpenHashSet` performance claims
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58841'>SPARK-58841</a>] -         Update `YuniKorn` docs with `1.9.0`
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58886'>SPARK-58886</a>] -         Fix Int overflow in `CoarseGrainedSchedulerBackend.requestExecutors`
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58968'>SPARK-58968</a>] -         Fix data correctness issue when SPJ allowKeysSubsetOfPartitionKeys
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59025'>SPARK-59025</a>] -         Fix subset join key grouping when the keyed side reports a PartitioningCollection
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59050'>SPARK-59050</a>] -         SPJ one-side shuffle with out-of-set keys produces wrong results in multi-joins
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59054'>SPARK-59054</a>] -         Fix KeyGroupedPartitioner to compare partition keys by value in storage-partitioned join shuffles
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59066'>SPARK-59066</a>] -         Fix History Server Event Log Download button to use a Bootstrap 5 class
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59067'>SPARK-59067</a>] -         Fix `Download` to be a button aligned with the other buttons
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59080'>SPARK-59080</a>] -         Pick one ShuffleSpecCollection member for the SPJ pushdown and the re-shuffle
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59084'>SPARK-59084</a>] -         Fix anchors styled as buttons to keep the button hover style
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59120'>SPARK-59120</a>] -         Fix ClassCastException in a storage-partitioned join whose partition keys were reduced
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59121'>SPARK-59121</a>] -         Fix wrong results when a storage-partitioned join reduces the partition keys of both sides
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59176'>SPARK-59176</a>] -         Reduced partition keys report the un-reduced data types when the partitioning has no key
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59187'>SPARK-59187</a>] -         SPJ across differently named struct partition keys: a join throws and a union drops rows
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59212'>SPARK-59212</a>] -         K8s integration tests fail because minikube 1.39.0 defaults to the containerd runtime
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59252'>SPARK-59252</a>] -         SPJ scan reports a different partitioning at execution than it did at planning
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59279'>SPARK-59279</a>] -         GroupPartitionsExec re-reads the sorted-merge config at execution and drops join rows
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59316'>SPARK-59316</a>] -         Remove the obsolete `-Pvolcano` build instruction from K8s docs
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59641'>SPARK-59641</a>] -         Redact `spark.exit-exception` annotation with `spark.redaction.string.regex`
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59656'>SPARK-59656</a>] -         Skip `spark.exit-exception` annotation in the submission client of cluster mode
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59688'>SPARK-59688</a>] -         Fix wrong results when a storage-partitioned join skips the reduce on coinciding partition keys
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59798'>SPARK-59798</a>] -         Support `spark.executor.extraLibraryPath` for K8s executors
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59799'>SPARK-59799</a>] -         Support `spark.executor.extraLibraryPath` in `entrypoint.sh.template`
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59819'>SPARK-59819</a>] -         Fix `Resubmitted` task end accounting in `AppStatusListener`
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59828'>SPARK-59828</a>] -         Support `skipFixedLenByteArray` in `VectorizedDeltaByteArrayReader`
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59839'>SPARK-59839</a>] -         Prune PVC usage reports of removed and inactive executors in `ExecutorPVCResizePlugin`
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59840'>SPARK-59840</a>] -         Fix `ExecutorResizePlugin` to exclude inactive executor pods
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59842'>SPARK-59842</a>] -         Fix `spark.kubernetes.executor.resizeInterval` default value and `0` handling
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59843'>SPARK-59843</a>] -         Make `ExecutorResizePlugin` validate `resizeThreshold` and `resizeFactor`
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59899'>SPARK-59899</a>] -         Restrict DSv2 scan output ordering to sort orders that hold over the scan output
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59914'>SPARK-59914</a>] -         Make `ExecutorResizePlugin` skip executor pods with the placeholder `EXECID` label
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59983'>SPARK-59983</a>] -         Fix `StackOverflowError` in `toString` of V2 expressions with unknown names
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-60304'>SPARK-60304</a>] -         Fix PlanMerger losing a shared lower filter when merging into a merged Filter
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-60346'>SPARK-60346</a>] -         Keep the precision of `TIME(p)` in `RowEncoder`
+</li>
+</ul>
+<h2>        Bug
+</h2>
+<ul>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-51830'>SPARK-51830</a>] -         Spark SQL: Error handling for partition datatype conversion
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-55271'>SPARK-55271</a>] -         NullPointerException in Kafka Micro-Batch Streaming Progress Reporting
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-57521'>SPARK-57521</a>] -         SizeEstimator overcounts model size due to model.parent traversing to SparkSession
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-57523'>SPARK-57523</a>] -         Declarative Pipelines should not retry flows that fail due to streaming source changes
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-57635'>SPARK-57635</a>] -         Declarative Pipelines run-termination reason is non-deterministic when multiple flows fail
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-57638'>SPARK-57638</a>] -         Declarative Pipelines flow resolution busy-waits while waiting for in-flight flows
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-57932'>SPARK-57932</a>] -         regexp_instr and regexp_replace treat string positions as UTF-16 code units instead of code points
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58000'>SPARK-58000</a>] -         Fix a flaky test `listener event` in `ClientStreamingQuerySuite`
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58100'>SPARK-58100</a>] -         CPU burn in PartitioningUtils.resolvePartitions for large numbers of partition directories
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58102'>SPARK-58102</a>] -         SQLLastAttemptAccumulator.extractStageRDDScopes does not handle ReusedSubqueryExec
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58120'>SPARK-58120</a>] -         Fix BatchScanExec.doCanonicalize reorders keyGroupedPartitioning expressions
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58153'>SPARK-58153</a>] -         Reject JAR entries escaping the extraction directory in `RPackageUtils`
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58165'>SPARK-58165</a>] -         SubqueryExpression drops nested subquery plans in IN values, breaking IN-over-subquery on Spark Connect
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58223'>SPARK-58223</a>] -         SparkSession.Builder.classic() builds a Connect session instead of a Classic one
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58241'>SPARK-58241</a>] -         Columnar Arrow Python UDF runner writes the input schema in the legacy protocol position, hanging the worker
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58296'>SPARK-58296</a>] -         to_time returns STRING type when the format argument is a foldable NULL
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58323'>SPARK-58323</a>] -         Materialize AliasAware output ordering and partitioning to avoid StackOverflowError
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58341'>SPARK-58341</a>] -         Fix wrong results with 5+ positional parameters in `sql`
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58370'>SPARK-58370</a>] -         Table write privileges are not checked when the write target is also read in the same statement
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58440'>SPARK-58440</a>] -         Sequence codegen puts non-String values into the error message parameter map
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58449'>SPARK-58449</a>] -         PushDownJoinThroughUnion duplicates the probe side when only the Union side is broadcastable
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58627'>SPARK-58627</a>] -         Mark RaiseError as throwable
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58658'>SPARK-58658</a>] -         Do not return redacted configurations from the Config RPC
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58684'>SPARK-58684</a>] -         Make PySpark error sub-conditions inherit the parent condition error state
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58708'>SPARK-58708</a>] -         substring/lpad/rpad mishandle out-of-range length arguments
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58713'>SPARK-58713</a>] -         overlay() returns wrong results for out-of-range position arguments
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58714'>SPARK-58714</a>] -         Fix AdminClient leak in KafkaTokenUtil.obtainToken
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58725'>SPARK-58725</a>] -         spark-submit --kill reports nothing and exits 0 when the driver pod does not exist
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58750'>SPARK-58750</a>] -         Tolerate FileAlreadyExistsException from checkpoint part file rename
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58751'>SPARK-58751</a>] -         TransformWithState leaks Python workers when initialization fails
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58775'>SPARK-58775</a>] -         [UI] Filtering SQL metrics causes rows with total/min/med/max stats to be blank 
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58821'>SPARK-58821</a>] -         sequence() raises INTERNAL_ERROR for BIGINT endpoints whose difference overflows Long
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58836'>SPARK-58836</a>] -         Thread dump flame graph resources return 404 behind a web proxy
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58857'>SPARK-58857</a>] -         LocalDirsFeatureStep discards the result of Utils.randomize, so configured local dirs are never shuffled
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58897'>SPARK-58897</a>] -         vector_norm with degree infinity silently ignores NaN elements
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58932'>SPARK-58932</a>] -         TransformWithStateInPySparkStateServer leaks the accepted socket
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58933'>SPARK-58933</a>] -         Resolve IDENTIFIER clauses in DML target tables
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58985'>SPARK-58985</a>] -         Fix HistoryServerDiskManager double-counting store size on concurrent release and makeRoom
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58994'>SPARK-58994</a>] -         Fix prediction column metadata in GBTRegressionModel
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58996'>SPARK-58996</a>] -         Partially clustered storage-partitioned join duplicates rows when EnsureRequirements re-runs
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59008'>SPARK-59008</a>] -         NullPointerException in ExecutorPodsLifecycleManager when pod is deleted between get() calls
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59009'>SPARK-59009</a>] -         InMemoryRelation.newInstance() does not remap outputOrdering, causing NoSuchElementException during canonicalization
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59011'>SPARK-59011</a>] -         Series.rank with method=&apos;first&apos; and ascending=False gives wrong ranks for tied values
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59019'>SPARK-59019</a>] -         Excluding RewriteWithExpression causes an INTERNAL_ERROR for a legal BETWEEN query
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59045'>SPARK-59045</a>] -         Fix SPJ throw ClassCastException with different data type transforms
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59081'>SPARK-59081</a>] -         HiveSessionStateBuilder does not apply injectHintResolutionRule
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59108'>SPARK-59108</a>] -         Avro positionalFieldMatching resolves fields against the pruned schema, so a pruned read takes the wrong field
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59122'>SPARK-59122</a>] -         UnionExec fused into whole-stage codegen can fail with &quot;key not found: numOutputRows&quot;
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59141'>SPARK-59141</a>] -         Columnar UnionExec ignores outputPartitioning and returns wrong results
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59434'>SPARK-59434</a>] -         Non-deterministic predicates should not be pushed down to CTE definitions
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59439'>SPARK-59439</a>] -         HistoryServerDiskManager double-releases the lease reservation when a failed commit rename triggers rollback
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59562'>SPARK-59562</a>] -         Fix stale values in reused multinomial logistic aggregation buffer
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59572'>SPARK-59572</a>] -         PartitionPredicate evaluation failure must not be reported as a partition match
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59747'>SPARK-59747</a>] -         History Server repeatedly retries compaction of rolled event log files that contain malformed input
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59804'>SPARK-59804</a>] -         Fix UTF-8 byte limits and physical line numbers during event log replay
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59812'>SPARK-59812</a>] -         Validate value lengths and skip amounts in the vectorized PLAIN, DELTA_LENGTH_BYTE_ARRAY and DELTA_BYTE_ARRAY readers
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59825'>SPARK-59825</a>] -         Fix `HiveClientSuites` to work with sbt `testOnly` and `-z` filtering
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59887'>SPARK-59887</a>] -         Fix wrong results when a storage-partitioned join pairs a transform of a join-key expression with one of a column
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59901'>SPARK-59901</a>] -         Storage-partitioned join fails with INTERNAL_ERROR when a one-side shuffle&apos;s join key references two columns
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59905'>SPARK-59905</a>] -         Storage-partitioned join sorts partitions the wrong way for an ORDER BY over a join-key expression
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59929'>SPARK-59929</a>] -         lag/lead return NULL and other window frames silently corrupt results for partitions larger than Int.MaxValue rows
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59995'>SPARK-59995</a>] -         Drop sort orders that hold a partition transform from a V2 scan&apos;s output ordering
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-60023'>SPARK-60023</a>] -         FileFormatWriter throws NPE in setupJob with ManifestCommitter   
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-60044'>SPARK-60044</a>] -         Freeze the k-way merge ordering of GroupPartitionsExec when the merge is planned
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-60158'>SPARK-60158</a>] -         Avoid per-character synchronized reads in the bounded event log line reader
+</li>
+</ul>
+<h2>        Improvement
+</h2>
+<ul>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58136'>SPARK-58136</a>] -         Automate downloads.md and versions.json updates in the release script
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58324'>SPARK-58324</a>] -         Drop unused sameOrderExpressions from GroupPartitionsExec k-way merge ordering
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58386'>SPARK-58386</a>] -         Restore backward compatibility of SupportsRealTimeRead.nextWithTimeout (broken by SPARK-55699)
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58529'>SPARK-58529</a>] -         Unify RESULT_ROWS_MISMATCH message and consolidate row count verification in worker.py
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58601'>SPARK-58601</a>] -         Tighten mapInPandas return-value contract to require a strict Iterator
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58834'>SPARK-58834</a>] -         Upgrade docker action version to follow ASF allowlist
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-58871'>SPARK-58871</a>] -         Add timeout to disk cleanup steps
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59087'>SPARK-59087</a>] -         Run auth intercept first in Spark Connect
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59334'>SPARK-59334</a>] -         Handle invalid application/worker links
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59352'>SPARK-59352</a>] -         Validate prefix lengths on Parquet file reads
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59353'>SPARK-59353</a>] -         Avoid pre-fetch and crawlers triggering actions in UI
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59405'>SPARK-59405</a>] -         Improve &amp; speedup XML validation on read path
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59406'>SPARK-59406</a>] -         Fix UI display on weird custom log names
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59407'>SPARK-59407</a>] -         Skip long lines when handling compressed data in history server
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59508'>SPARK-59508</a>] -         Harden client safety with restricted unpickle serializer
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59602'>SPARK-59602</a>] -         Handle floating-point normalization in array set operations
+</li>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59673'>SPARK-59673</a>] -         Floor the NAAJ broadcast threshold
+</li>
+</ul>
+<h2>        Test
+</h2>
+<ul>
+<li>[<a href='https://issues.apache.org/jira/browse/SPARK-59468'>SPARK-59468</a>] -         Replace dead minio/minio image with alpine/minio
+</li>
+</ul>
+
+================================================================================
 RELEASE: spark-release-4-2-0
 SOURCE: https://spark.apache.org/releases/spark-release-4-2-0.html
 ================================================================================

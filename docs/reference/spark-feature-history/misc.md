@@ -958,4 +958,11 @@ The grab-bag's biggest 4.x item is really a new component: Declarative Pipelines
 | 4.2.0 | [SPARK-55051](https://issues.apache.org/jira/browse/SPARK-55051) | prose | Byte-string configs now accept KiB, MiB, GiB, TiB, and PiB units |
 | 4.2.0 | [SPARK-56298](https://issues.apache.org/jira/browse/SPARK-56298) | prose | Enable spark.master.rest.virtualThread.enabled by default |
 | 4.2.0 | [SPARK-56509](https://issues.apache.org/jira/browse/SPARK-56509) | prose | SparkSQL last-attempt metrics |
+| 4.2.1 | [SPARK-58324](https://issues.apache.org/jira/browse/SPARK-58324) | Improvement | Drop unused sameOrderExpressions from GroupPartitionsExec k-way merge ordering |
+| 4.2.1 | [SPARK-58386](https://issues.apache.org/jira/browse/SPARK-58386) | Improvement | Restore backward compatibility of SupportsRealTimeRead.nextWithTimeout (broken by SPARK-55699) |
+| 4.2.1 | [SPARK-58529](https://issues.apache.org/jira/browse/SPARK-58529) | Improvement | Unify RESULT_ROWS_MISMATCH message and consolidate row count verification in worker.py |
+| 4.2.1 | [SPARK-58871](https://issues.apache.org/jira/browse/SPARK-58871) | Improvement | Add timeout to disk cleanup steps |
+| 4.2.1 | [SPARK-59334](https://issues.apache.org/jira/browse/SPARK-59334) | Improvement | Handle invalid application/worker links |
+| 4.2.1 | [SPARK-59405](https://issues.apache.org/jira/browse/SPARK-59405) | Improvement | Improve & speedup XML validation on read path |
+| 4.2.1 | [SPARK-59602](https://issues.apache.org/jira/browse/SPARK-59602) | Improvement | Handle floating-point normalization in array set operations |
 <!-- AUTO:timeline END -->

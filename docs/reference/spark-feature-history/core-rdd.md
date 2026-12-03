@@ -331,4 +331,6 @@ core-rdd's 4.x footprint is thin — mostly scheduler and driver hot-path fixes 
 | 4.0.0 | [SPARK-48268](https://issues.apache.org/jira/browse/SPARK-48268) | prose | Add spark.checkpoint.dir config |
 | 4.0.1 | [SPARK-52287](https://issues.apache.org/jira/browse/SPARK-52287) | prose | Improve SparkContext not to populate o.a.s.internal.io.cloud.* -related setting if not exist |
 | 4.1.2 | [SPARK-56235](https://issues.apache.org/jira/browse/SPARK-56235) | Improvement | TaskSetManager.executorLost() O(N) scan over taskInfos causes DriverEndpoint thread stall with large task counts |
+| 4.2.1 | [SPARK-59508](https://issues.apache.org/jira/browse/SPARK-59508) | Improvement | Harden client safety with restricted unpickle serializer |
+| 4.2.1 | [SPARK-59673](https://issues.apache.org/jira/browse/SPARK-59673) | Improvement | Floor the NAAJ broadcast threshold |
 <!-- AUTO:timeline END -->

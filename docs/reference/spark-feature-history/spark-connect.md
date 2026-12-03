@@ -197,4 +197,5 @@ Spark Connect did not exist before 3.4.0, which introduced it as a decoupled cli
 | 4.2.0 | [SPARK-56255](https://issues.apache.org/jira/browse/SPARK-56255) | prose | Make spark.read.csv accept DataFrame input |
 | 4.2.0 | [SPARK-56256](https://issues.apache.org/jira/browse/SPARK-56256) | prose | Add emptyDataFrame API to SparkSession |
 | 4.2.0 | [SPARK-57601](https://issues.apache.org/jira/browse/SPARK-57601) | prose | Make the Spark Connect tab available in the History Server |
+| 4.2.1 | [SPARK-59087](https://issues.apache.org/jira/browse/SPARK-59087) | Improvement | Run auth intercept first in Spark Connect |
 <!-- AUTO:timeline END -->

@@ -151,4 +151,5 @@ pandas API on Spark did not exist as such before 3.2.0: the area's earlier 3.0.0
 | 4.2.0 | [SPARK-46168](https://issues.apache.org/jira/browse/SPARK-46168) | prose | Add axis argument to idxmax |
 | 4.2.0 | [SPARK-50111](https://issues.apache.org/jira/browse/SPARK-50111) | prose | Add subplots and layout support for pie charts in the Plotly backend of pandas-on-Spark DataFrames |
 | 4.2.0 | [SPARK-55662](https://issues.apache.org/jira/browse/SPARK-55662) | prose | Support axis=1 in DataFrame.idxmin |
+| 4.2.1 | [SPARK-58601](https://issues.apache.org/jira/browse/SPARK-58601) | Improvement | Tighten mapInPandas return-value contract to require a strict Iterator |
 <!-- AUTO:timeline END -->

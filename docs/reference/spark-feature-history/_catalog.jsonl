@@ -1,3 +1,20 @@
+{"spark_id": "SPARK-58136", "release": "4.2.1", "area": "build-lang", "type": "Improvement", "title": "Automate downloads.md and versions.json updates in the release script"}
+{"spark_id": "SPARK-58324", "release": "4.2.1", "area": "misc", "type": "Improvement", "title": "Drop unused sameOrderExpressions from GroupPartitionsExec k-way merge ordering"}
+{"spark_id": "SPARK-58386", "release": "4.2.1", "area": "misc", "type": "Improvement", "title": "Restore backward compatibility of SupportsRealTimeRead.nextWithTimeout (broken by SPARK-55699)"}
+{"spark_id": "SPARK-58529", "release": "4.2.1", "area": "misc", "type": "Improvement", "title": "Unify RESULT_ROWS_MISMATCH message and consolidate row count verification in worker.py"}
+{"spark_id": "SPARK-58601", "release": "4.2.1", "area": "pandas-on-spark", "type": "Improvement", "title": "Tighten mapInPandas return-value contract to require a strict Iterator"}
+{"spark_id": "SPARK-58834", "release": "4.2.1", "area": "build-lang", "type": "Improvement", "title": "Upgrade docker action version to follow ASF allowlist"}
+{"spark_id": "SPARK-58871", "release": "4.2.1", "area": "misc", "type": "Improvement", "title": "Add timeout to disk cleanup steps"}
+{"spark_id": "SPARK-59087", "release": "4.2.1", "area": "spark-connect", "type": "Improvement", "title": "Run auth intercept first in Spark Connect"}
+{"spark_id": "SPARK-59334", "release": "4.2.1", "area": "misc", "type": "Improvement", "title": "Handle invalid application/worker links"}
+{"spark_id": "SPARK-59352", "release": "4.2.1", "area": "connectors", "type": "Improvement", "title": "Validate prefix lengths on Parquet file reads"}
+{"spark_id": "SPARK-59353", "release": "4.2.1", "area": "web-ui", "type": "Improvement", "title": "Avoid pre-fetch and crawlers triggering actions in UI"}
+{"spark_id": "SPARK-59405", "release": "4.2.1", "area": "misc", "type": "Improvement", "title": "Improve & speedup XML validation on read path"}
+{"spark_id": "SPARK-59406", "release": "4.2.1", "area": "web-ui", "type": "Improvement", "title": "Fix UI display on weird custom log names"}
+{"spark_id": "SPARK-59407", "release": "4.2.1", "area": "web-ui", "type": "Improvement", "title": "Skip long lines when handling compressed data in history server"}
+{"spark_id": "SPARK-59508", "release": "4.2.1", "area": "core-rdd", "type": "Improvement", "title": "Harden client safety with restricted unpickle serializer"}
+{"spark_id": "SPARK-59602", "release": "4.2.1", "area": "misc", "type": "Improvement", "title": "Handle floating-point normalization in array set operations"}
+{"spark_id": "SPARK-59673", "release": "4.2.1", "area": "core-rdd", "type": "Improvement", "title": "Floor the NAAJ broadcast threshold"}
 {"spark_id": "SPARK-56998", "release": "4.1.3", "area": "security", "type": "Improvement", "title": "Add SECURITY.md + AGENTS.md Security section for scan-agent discoverability"}
 {"spark_id": "SPARK-57254", "release": "4.1.3", "area": "build-lang", "type": "Improvement", "title": "Do not trigger CI when unrelated file is changed"}
 {"spark_id": "SPARK-57642", "release": "4.1.3", "area": "datasources-dsv2", "type": "Improvement", "title": "Require predicateSql to be present for the DSv2 CHECK constraint"}

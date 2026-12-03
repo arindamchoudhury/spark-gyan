@@ -638,4 +638,5 @@ The 1.x line built out Spark's data source ecosystem from scratch. 1.0.1 added J
 | 4.2.0 | [SPARK-56588](https://issues.apache.org/jira/browse/SPARK-56588) | prose | Fix PathOutputCommitProtocol dynamic partition overwrite so INSERT OVERWRITE replaces rather than appends partitions |
 | 4.2.0 | [SPARK-57040](https://issues.apache.org/jira/browse/SPARK-57040) | prose | JDBC connector supports pushing down TABLESAMPLE SYSTEM |
 | 4.2.0 | [SPARK-57364](https://issues.apache.org/jira/browse/SPARK-57364) | prose | Fix Oracle TRUNC pushdown to map Spark truncation formats to Oracle equivalents |
+| 4.2.1 | [SPARK-59352](https://issues.apache.org/jira/browse/SPARK-59352) | Improvement | Validate prefix lengths on Parquet file reads |
 <!-- AUTO:timeline END -->

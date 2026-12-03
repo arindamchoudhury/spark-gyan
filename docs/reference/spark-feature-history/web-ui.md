@@ -317,4 +317,7 @@ The web UI began life in 0.7.0 as a simple dashboard for monitoring RDD memory u
 | 4.2.0 | [SPARK-56528](https://issues.apache.org/jira/browse/SPARK-56528) | prose | Make Jetty SniHostCheck configurable via spark.ui.jetty.sniHostCheckEnabled |
 | 4.2.0 | [SPARK-56792](https://issues.apache.org/jira/browse/SPARK-56792) | prose | Support pan and zoom for SQL plan visualization |
 | 4.2.0 | [SPARK-56799](https://issues.apache.org/jira/browse/SPARK-56799) | prose | Search and highlight nodes in SQL plan visualization |
+| 4.2.1 | [SPARK-59353](https://issues.apache.org/jira/browse/SPARK-59353) | Improvement | Avoid pre-fetch and crawlers triggering actions in UI |
+| 4.2.1 | [SPARK-59406](https://issues.apache.org/jira/browse/SPARK-59406) | Improvement | Fix UI display on weird custom log names |
+| 4.2.1 | [SPARK-59407](https://issues.apache.org/jira/browse/SPARK-59407) | Improvement | Skip long lines when handling compressed data in history server |
 <!-- AUTO:timeline END -->
