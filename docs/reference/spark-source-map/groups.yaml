@@ -5,8 +5,8 @@
 # Group scopes are package hints for a human or a sweeper subagent, not
 # resolvable paths — verify them against the checkout when bumping the version.
 _meta:
-  spark_version: "4.2.0"
-  verified_at: 2026-08-08
+  spark_version: "4.2.1"
+  verified_at: 2026-12-03
   source_root: C:/opt/learn/spark/repos/spark
   # Packages deliberately left without a group, so --coverage stops re-raising
   # them every run. Only add an entry once you have looked and judged: these are
@@ -155,7 +155,22 @@ _meta:
     lists now match what the pages actually found — kafka-0-10 to A12/A40/E40,
     kafka-0-10-sql to A12/A7/A8/A41/E41.
 
-    State: every class and package named here resolves in v4.2.0; every package in every
+    Re-walked against v4.2.1 (2026-12-03). A maintenance release moves nothing between
+    modules, and nothing did: every scope resolved unchanged on the first run, --coverage
+    raised no unclaimed package, and --sweeps turned no complete page into an overclaim.
+    The release adds three files under src/main, and only one is a concept:
+    sql/core execution/StampUnionDecisions.scala, now named in query-execution's scope
+    along with UnionConfSnapshot. It is the fix behind 4.2.1's union-codegen doc changes —
+    UnionExec used to derive its partitioning decision and read its codegen confs
+    separately at each phase, so the gate could fuse a union whose copy inside the
+    generated stage answered the other way, leaving metrics empty and doProduce failing on
+    metricTerm("numOutputRows"). The rule now stamps the decision once, right after
+    EnsureRequirements, and again behind the injected columnar and query-stage rules.
+    The other two are helpers, left unnamed: core api/python/CloseShieldOutputStream (a
+    stream wrapper) and mllib-local ml/linalg/LAPACKInitializer (mllib-local is not a
+    swept subsystem).
+
+    State: every class and package named here resolves in v4.2.1; every package in every
     swept module is either claimed by a group or recorded as plumbing; every topics: code
     resolves in learning-path-v2.md. Re-check with:
       python tools/spark_source_map/check_drift.py
@@ -379,7 +394,7 @@ sql/core:
     name: query-execution
     title: "Query execution & planning"
     topics: [A1, I7, B8, I6, E5]
-    scope: "execution/ (QueryExecution, SparkPlan, SQLExecution, SparkOptimizer, ExplainUtils, WholeStageCodegenExec), catalyst/analysis/ (ResolveSessionCatalog, ResolveDataSource — the analyzer rules that live in sql/core), catalyst/plans/logical/ (CommandResult, SQLFunctionNode, UnresolvedDataSource — the three logical nodes sql/core defines itself)"
+    scope: "execution/ (QueryExecution, SparkPlan, SQLExecution, SparkOptimizer, ExplainUtils, WholeStageCodegenExec, StampUnionDecisions and UnionConfSnapshot — the 4.2.1 preparation barrier that fixes a union's partitioning and codegen decision once per preparation), catalyst/analysis/ (ResolveSessionCatalog, ResolveDataSource — the analyzer rules that live in sql/core), catalyst/plans/logical/ (CommandResult, SQLFunctionNode, UnresolvedDataSource — the three logical nodes sql/core defines itself)"
     description: "Physical planning entry point, the plan lifecycle behind EXPLAIN, and whole-stage code generation"
   - number: 2
     name: joins-exec

@@ -1,6 +1,6 @@
 ---
 subsystem: core
-spark_version: "4.2.0"
+spark_version: "4.2.1"
 swept_at: 2026-07-25
 group: rpc-resources
 all_groups: [rdd-layer, execution-engine, shuffle-memory, storage-serializer, submit-standalone, monitoring, config-security, rpc-resources, api-bridge]
@@ -71,12 +71,12 @@ flowchart LR
 
 **Anchor files:**
 
-- [RpcEnv.scala:37](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/RpcEnv.scala#L37) — `RpcEnv.create` → `NettyRpcEnvFactory`
-- [RpcEnv.scala:91](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/RpcEnv.scala#L91) — `setupEndpoint`
-- [RpcEndpoint.scala:46](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/RpcEndpoint.scala#L46) — endpoint lifecycle + `receive`/`receiveAndReply`
-- [RpcEndpoint.scala:148](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/RpcEndpoint.scala#L148) — `ThreadSafeRpcEndpoint` / `IsolatedRpcEndpoint` / `IsolatedThreadSafeRpcEndpoint`
-- [NettyRpcEnv.scala:138](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/NettyRpcEnv.scala#L138) — `NettyRpcEnv.setupEndpoint`
-- [NettyRpcEnv.scala:489](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/NettyRpcEnv.scala#L489) — `NettyRpcEnvFactory.create`
+- [RpcEnv.scala:37](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/RpcEnv.scala#L37) — `RpcEnv.create` → `NettyRpcEnvFactory`
+- [RpcEnv.scala:91](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/RpcEnv.scala#L91) — `setupEndpoint`
+- [RpcEndpoint.scala:46](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/RpcEndpoint.scala#L46) — endpoint lifecycle + `receive`/`receiveAndReply`
+- [RpcEndpoint.scala:148](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/RpcEndpoint.scala#L148) — `ThreadSafeRpcEndpoint` / `IsolatedRpcEndpoint` / `IsolatedThreadSafeRpcEndpoint`
+- [NettyRpcEnv.scala:138](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/NettyRpcEnv.scala#L138) — `NettyRpcEnv.setupEndpoint`
+- [NettyRpcEnv.scala:489](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/NettyRpcEnv.scala#L489) — `NettyRpcEnvFactory.create`
 
 **Configs:** none directly (wiring). Threading is sized by `numUsableCores` passed to the env.
 
@@ -91,20 +91,20 @@ flowchart LR
 
 **Anchor files:**
 
-- [Dispatcher.scala:56](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/Dispatcher.scala#L56) — `registerRpcEndpoint`: `IsolatedRpcEndpoint` → `DedicatedMessageLoop`, else `sharedLoop.register`
-- [Dispatcher.scala:172](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/Dispatcher.scala#L172) — `postMessage` (bounces with `RpcEnvStoppedException` when stopped, `SparkException("Could not find …")` when no loop)
-- [MessageLoop.scala:35](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/MessageLoop.scala#L35) — abstract loop + `receiveLoop`/`PoisonPill`
-- [MessageLoop.scala:103](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/MessageLoop.scala#L103) — `SharedMessageLoop` + `getNumOfThreads`
-- [MessageLoop.scala:160](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/MessageLoop.scala#L160) — `DedicatedMessageLoop`
-- [Inbox.scala:86](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/Inbox.scala#L86) — `Inbox.process` (concurrency gating, `OnStart`/`OnStop` handling)
+- [Dispatcher.scala:56](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/Dispatcher.scala#L56) — `registerRpcEndpoint`: `IsolatedRpcEndpoint` → `DedicatedMessageLoop`, else `sharedLoop.register`
+- [Dispatcher.scala:172](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/Dispatcher.scala#L172) — `postMessage` (bounces with `RpcEnvStoppedException` when stopped, `SparkException("Could not find …")` when no loop)
+- [MessageLoop.scala:35](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/MessageLoop.scala#L35) — abstract loop + `receiveLoop`/`PoisonPill`
+- [MessageLoop.scala:103](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/MessageLoop.scala#L103) — `SharedMessageLoop` + `getNumOfThreads`
+- [MessageLoop.scala:160](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/MessageLoop.scala#L160) — `DedicatedMessageLoop`
+- [Inbox.scala:86](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/Inbox.scala#L86) — `Inbox.process` (concurrency gating, `OnStart`/`OnStop` handling)
 
 **Configs:**
 
-- `spark.rpc.netty.dispatcher.numThreads` — shared-loop pool size; falls back to `max(2, availableCores)`, then can be overridden per-role by `spark.{driver,executor}.rpc.netty.dispatcher.numThreads` ([MessageLoop.scala:111](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/MessageLoop.scala#L111)).
+- `spark.rpc.netty.dispatcher.numThreads` — shared-loop pool size; falls back to `max(2, availableCores)`, then can be overridden per-role by `spark.{driver,executor}.rpc.netty.dispatcher.numThreads` ([MessageLoop.scala:111](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/MessageLoop.scala#L111)).
 
 !!! note "Silent/edge paths"
 
-    On dispatcher `stop()` every endpoint is unregistered and a `PoisonPill` inbox is queued so worker threads exit cleanly ([MessageLoop.scala:53](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/MessageLoop.scala#L53)). Messages posted after stop are dropped and logged at debug (`RpcEnvStoppedException`). If a non-`ThreadSafeRpcEndpoint` finishes `OnStart`, the inbox enables concurrent processing — meaning its `receive` can run on multiple threads at once.
+    On dispatcher `stop()` every endpoint is unregistered and a `PoisonPill` inbox is queued so worker threads exit cleanly ([MessageLoop.scala:53](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/MessageLoop.scala#L53)). Messages posted after stop are dropped and logged at debug (`RpcEnvStoppedException`). If a non-`ThreadSafeRpcEndpoint` finishes `OnStart`, the inbox enables concurrent processing — meaning its `receive` can run on multiple threads at once.
 
 **Maps to topics:** E1
 
@@ -117,16 +117,16 @@ flowchart LR
 
 **Anchor files:**
 
-- [RpcEndpointRef.scala:45](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/RpcEndpointRef.scala#L45) — `send`/`ask`/`askSync`/`askAbortable` API
-- [NettyRpcEnv.scala:191](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/NettyRpcEnv.scala#L191) — `send`: local-address shortcut vs `postToOutbox`
-- [NettyRpcEnv.scala:210](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/NettyRpcEnv.scala#L210) — `askAbortable`: local `postLocalMessage` vs remote `RpcOutboxMessage`, plus the timeout-scheduler
-- [Outbox.scala:125](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/Outbox.scala#L125) — `Outbox.send` / `drainOutbox` / `launchConnectTask`
-- [Outbox.scala:229](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/Outbox.scala#L229) — `handleNetworkFailure`
+- [RpcEndpointRef.scala:45](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/RpcEndpointRef.scala#L45) — `send`/`ask`/`askSync`/`askAbortable` API
+- [NettyRpcEnv.scala:191](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/NettyRpcEnv.scala#L191) — `send`: local-address shortcut vs `postToOutbox`
+- [NettyRpcEnv.scala:210](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/NettyRpcEnv.scala#L210) — `askAbortable`: local `postLocalMessage` vs remote `RpcOutboxMessage`, plus the timeout-scheduler
+- [Outbox.scala:125](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/Outbox.scala#L125) — `Outbox.send` / `drainOutbox` / `launchConnectTask`
+- [Outbox.scala:229](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/Outbox.scala#L229) — `handleNetworkFailure`
 
 **Configs:**
 
-- `spark.rpc.connect.threads` — size of the cached `clientConnectionExecutor` used to open outbound connections ([NettyRpcEnv.scala:97](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/NettyRpcEnv.scala#L97)).
-- `spark.rpc.io.numConnectionsPerPeer` — is in the slice but **forced to 1** for the RPC module: `NettyRpcEnv` clones the conf with `RPC_IO_NUM_CONNECTIONS_PER_PEER = 1` before building `transportConf` ([NettyRpcEnv.scala:56](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/NettyRpcEnv.scala#L56)). The knob still governs the shuffle/block transports; for RPC it is effectively pinned.
+- `spark.rpc.connect.threads` — size of the cached `clientConnectionExecutor` used to open outbound connections ([NettyRpcEnv.scala:97](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/NettyRpcEnv.scala#L97)).
+- `spark.rpc.io.numConnectionsPerPeer` — is in the slice but **forced to 1** for the RPC module: `NettyRpcEnv` clones the conf with `RPC_IO_NUM_CONNECTIONS_PER_PEER = 1` before building `transportConf` ([NettyRpcEnv.scala:56](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/NettyRpcEnv.scala#L56)). The knob still governs the shuffle/block transports; for RPC it is effectively pinned.
 
 !!! warning "Connection-failure edge paths"
 
@@ -143,18 +143,18 @@ flowchart LR
 
 **Anchor files:**
 
-- [RpcTimeout.scala:42](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/RpcTimeout.scala#L42) — `RpcTimeout` + `addMessageIfTimeout`
-- [RpcTimeout.scala:120](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/RpcTimeout.scala#L120) — prioritized-key `apply` (the fallback list)
-- [RpcUtils.scala:47](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/util/RpcUtils.scala#L47) — `askRpcTimeout`
-- [RpcUtils.scala:52](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/util/RpcUtils.scala#L52) — `lookupRpcTimeout`
-- [NettyRpcEnv.scala:258](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/NettyRpcEnv.scala#L258) — the scheduled `TimeoutException` that fires the failure
+- [RpcTimeout.scala:42](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/RpcTimeout.scala#L42) — `RpcTimeout` + `addMessageIfTimeout`
+- [RpcTimeout.scala:120](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/RpcTimeout.scala#L120) — prioritized-key `apply` (the fallback list)
+- [RpcUtils.scala:47](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/util/RpcUtils.scala#L47) — `askRpcTimeout`
+- [RpcUtils.scala:52](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/util/RpcUtils.scala#L52) — `lookupRpcTimeout`
+- [NettyRpcEnv.scala:258](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/NettyRpcEnv.scala#L258) — the scheduled `TimeoutException` that fires the failure
 
 **Configs:**
 
 - `spark.rpc.askTimeout` (default None → falls to `spark.network.timeout`)
 - `spark.rpc.lookupTimeout` (default None → falls to `spark.network.timeout`)
-- `spark.network.timeout` (default `120s`) — the base both fall back to; also the transport `connectionTimeoutMs` ([TransportConf.java:102](https://github.com/apache/spark/blob/v4.2.0/common/network-common/src/main/java/org/apache/spark/network/util/TransportConf.java#L102)).
-- `spark.network.timeoutInterval` (default = `STORAGE_BLOCKMANAGER_TIMEOUTINTERVAL`) — the *check* interval, consumed by `HeartbeatReceiver.checkTimeoutIntervalMs` to expire dead executors ([HeartbeatReceiver.scala:88](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/HeartbeatReceiver.scala#L88)).
+- `spark.network.timeout` (default `120s`) — the base both fall back to; also the transport `connectionTimeoutMs` ([TransportConf.java:102](https://github.com/apache/spark/blob/v4.2.1/common/network-common/src/main/java/org/apache/spark/network/util/TransportConf.java#L102)).
+- `spark.network.timeoutInterval` (default = `STORAGE_BLOCKMANAGER_TIMEOUTINTERVAL`) — the *check* interval, consumed by `HeartbeatReceiver.checkTimeoutIntervalMs` to expire dead executors ([HeartbeatReceiver.scala:88](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/HeartbeatReceiver.scala#L88)).
 
 !!! info "What a timeout actually throws"
 
@@ -171,9 +171,9 @@ flowchart LR
 
 **Anchor files:**
 
-- [RpcUtils.scala:59](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/util/RpcUtils.scala#L59) — `maxMessageSizeBytes` + the `IllegalArgumentException` guard
-- [MapOutputTracker.scala:740](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/MapOutputTracker.scala#L740) — `maxRpcMessageSize` consumer
-- [CoarseGrainedSchedulerBackend.scala:65](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/cluster/CoarseGrainedSchedulerBackend.scala#L65) — task-launch size check
+- [RpcUtils.scala:59](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/util/RpcUtils.scala#L59) — `maxMessageSizeBytes` + the `IllegalArgumentException` guard
+- [MapOutputTracker.scala:740](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/MapOutputTracker.scala#L740) — `maxRpcMessageSize` consumer
+- [CoarseGrainedSchedulerBackend.scala:65](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/cluster/CoarseGrainedSchedulerBackend.scala#L65) — task-launch size check
 
 **Configs:** `spark.rpc.message.maxSize`
 
@@ -188,10 +188,10 @@ flowchart LR
 
 **Anchor files:**
 
-- [NettyRpcEnv.scala:142](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/NettyRpcEnv.scala#L142) — `asyncSetupEndpointRefByURI` + the not-found failure
-- [RpcEndpointVerifier.scala:27](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/RpcEndpointVerifier.scala#L27) — the verifier endpoint
-- [RpcEndpointAddress.scala:60](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/RpcEndpointAddress.scala#L60) — `spark://name@host:port` URL parsing
-- [RpcUtils.scala:30](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/util/RpcUtils.scala#L30) — `makeDriverRef` (the common lookup helper)
+- [NettyRpcEnv.scala:142](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/NettyRpcEnv.scala#L142) — `asyncSetupEndpointRefByURI` + the not-found failure
+- [RpcEndpointVerifier.scala:27](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/RpcEndpointVerifier.scala#L27) — the verifier endpoint
+- [RpcEndpointAddress.scala:60](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/RpcEndpointAddress.scala#L60) — `spark://name@host:port` URL parsing
+- [RpcUtils.scala:30](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/util/RpcUtils.scala#L30) — `makeDriverRef` (the common lookup helper)
 
 **Configs:** lookup uses the `spark.rpc.lookupTimeout` → `spark.network.timeout` chain (see above).
 
@@ -206,17 +206,17 @@ flowchart LR
 
 **Anchor files:**
 
-- [SparkTransportConf.scala:43](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/network/netty/SparkTransportConf.scala#L43) — `fromSparkConf`; role > module > default thread precedence
-- [NettyRpcEnv.scala:56](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/NettyRpcEnv.scala#L56) — the RPC `transportConf` (forces `numConnectionsPerPeer=1`, wires `spark.rpc.io.threads`)
-- [TransportContext.java:157](https://github.com/apache/spark/blob/v4.2.0/common/network-common/src/main/java/org/apache/spark/network/TransportContext.java#L157) — `createClientFactory` / `createServer`
-- [TransportClientFactory.java:234](https://github.com/apache/spark/blob/v4.2.0/common/network-common/src/main/java/org/apache/spark/network/client/TransportClientFactory.java#L234) — `createClient` (pool, connect, timeout)
-- [TransportConf.java:119](https://github.com/apache/spark/blob/v4.2.0/common/network-common/src/main/java/org/apache/spark/network/util/TransportConf.java#L119) — `numConnectionsPerPeer` / `serverThreads` / `clientThreads`
+- [SparkTransportConf.scala:43](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/network/netty/SparkTransportConf.scala#L43) — `fromSparkConf`; role > module > default thread precedence
+- [NettyRpcEnv.scala:56](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/NettyRpcEnv.scala#L56) — the RPC `transportConf` (forces `numConnectionsPerPeer=1`, wires `spark.rpc.io.threads`)
+- [TransportContext.java:157](https://github.com/apache/spark/blob/v4.2.1/common/network-common/src/main/java/org/apache/spark/network/TransportContext.java#L157) — `createClientFactory` / `createServer`
+- [TransportClientFactory.java:234](https://github.com/apache/spark/blob/v4.2.1/common/network-common/src/main/java/org/apache/spark/network/client/TransportClientFactory.java#L234) — `createClient` (pool, connect, timeout)
+- [TransportConf.java:119](https://github.com/apache/spark/blob/v4.2.1/common/network-common/src/main/java/org/apache/spark/network/util/TransportConf.java#L119) — `numConnectionsPerPeer` / `serverThreads` / `clientThreads`
 
 **Configs:**
 
 - `spark.rpc.io.threads` (default None → `numUsableCores`) — thread count seed for the RPC transport.
 - `spark.rpc.io.numConnectionsPerPeer` (default 1; pinned to 1 for RPC as noted).
-- `spark.network.crypto.enabled` / `spark.network.crypto.saslFallback` — transport-setup only here: they select `AuthClientBootstrap`/`AuthServerBootstrap` when `securityManager.isAuthenticationEnabled()` ([NettyRpcEnv.scala:71](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/NettyRpcEnv.scala#L71)).
+- `spark.network.crypto.enabled` / `spark.network.crypto.saslFallback` — transport-setup only here: they select `AuthClientBootstrap`/`AuthServerBootstrap` when `securityManager.isAuthenticationEnabled()` ([NettyRpcEnv.scala:71](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/NettyRpcEnv.scala#L71)).
 
 !!! info "`spark.network.crypto.*` is owned by the config-security sweep"
 
@@ -233,12 +233,12 @@ flowchart LR
 
 **Anchor files:**
 
-- [TransportConf.java:102](https://github.com/apache/spark/blob/v4.2.0/common/network-common/src/main/java/org/apache/spark/network/util/TransportConf.java#L102) — `connectionTimeoutMs` reads `spark.network.timeout`
-- [ShuffleBlockFetcherIterator.scala:345](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L345) — `OutOfDirectMemoryError` retry gate on `maxAttemptsOnNettyOOM`
-- [ShuffleBlockFetcherIterator.scala:1456](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L1456) — `resetNettyOOMFlagIfPossible`
-- [CoarseGrainedExecutorBackend.scala:90](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/CoarseGrainedExecutorBackend.scala#L90) — startup check of `maxRemoteBlockSizeFetchToMem` vs direct memory
-- [BlockManager.scala:218](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L218) — `remoteReadNioBufferConversion` read site
-- [SparkConf.scala:720](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkConf.scala#L720) — deprecation of `spark.network.remoteReadNioBufferConversion` (3.5.2)
+- [TransportConf.java:102](https://github.com/apache/spark/blob/v4.2.1/common/network-common/src/main/java/org/apache/spark/network/util/TransportConf.java#L102) — `connectionTimeoutMs` reads `spark.network.timeout`
+- [ShuffleBlockFetcherIterator.scala:345](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L345) — `OutOfDirectMemoryError` retry gate on `maxAttemptsOnNettyOOM`
+- [ShuffleBlockFetcherIterator.scala:1456](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L1456) — `resetNettyOOMFlagIfPossible`
+- [CoarseGrainedExecutorBackend.scala:90](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/CoarseGrainedExecutorBackend.scala#L90) — startup check of `maxRemoteBlockSizeFetchToMem` vs direct memory
+- [BlockManager.scala:218](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L218) — `remoteReadNioBufferConversion` read site
+- [SparkConf.scala:720](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkConf.scala#L720) — deprecation of `spark.network.remoteReadNioBufferConversion` (3.5.2)
 
 **Configs:** `spark.network.timeout`, `spark.network.maxRemoteBlockSizeFetchToMem`, `spark.shuffle.maxAttemptsOnNettyOOM` (internal), `spark.network.remoteReadNioBufferConversion` (deprecated 3.5.2).
 
@@ -253,12 +253,12 @@ flowchart LR
 
 **Anchor files:**
 
-- [ResourceProfile.scala:50](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/resource/ResourceProfile.scala#L50) — the class + `validate`
-- [ResourceProfile.scala:326](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/resource/ResourceProfile.scala#L326) — built-in resource names + `getOrCreateDefaultProfile`
-- [ResourceProfile.scala:402](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/resource/ResourceProfile.scala#L402) — `getDefaultTaskResources` / `getDefaultExecutorResources`
-- [ResourceProfileBuilder.scala:37](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/resource/ResourceProfileBuilder.scala#L37) — the builder
-- [ExecutorResourceRequest.scala:54](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/resource/ExecutorResourceRequest.scala#L54) — executor request (`amount` is a whole `Long`)
-- [TaskResourceRequest.scala:114](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/resource/TaskResourceRequest.scala#L114) — task request (`amount` is a `Double`; `≤ 1.0` or whole)
+- [ResourceProfile.scala:50](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/resource/ResourceProfile.scala#L50) — the class + `validate`
+- [ResourceProfile.scala:326](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/resource/ResourceProfile.scala#L326) — built-in resource names + `getOrCreateDefaultProfile`
+- [ResourceProfile.scala:402](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/resource/ResourceProfile.scala#L402) — `getDefaultTaskResources` / `getDefaultExecutorResources`
+- [ResourceProfileBuilder.scala:37](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/resource/ResourceProfileBuilder.scala#L37) — the builder
+- [ExecutorResourceRequest.scala:54](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/resource/ExecutorResourceRequest.scala#L54) — executor request (`amount` is a whole `Long`)
+- [TaskResourceRequest.scala:40](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/resource/TaskResourceRequest.scala#L40) — task request (`amount` is a `Double`; `≤ 1.0` or whole)
 
 **Configs:** `spark.executor.cores` (default 1), `spark.task.cpus` (default 1) — the built-ins baked into the default profile.
 
@@ -273,15 +273,15 @@ flowchart LR
 
 **Anchor files:**
 
-- [ResourceProfileManager.scala:40](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/resource/ResourceProfileManager.scala#L40) — the manager + lock
-- [ResourceProfileManager.scala:69](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/resource/ResourceProfileManager.scala#L69) — `isSupported` (cluster-manager gating)
-- [ResourceProfileManager.scala:128](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/resource/ResourceProfileManager.scala#L128) — `addResourceProfile`
-- [ResourceProfileManager.scala:168](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/resource/ResourceProfileManager.scala#L168) — `getEquivalentProfile` (dedup)
+- [ResourceProfileManager.scala:40](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/resource/ResourceProfileManager.scala#L40) — the manager + lock
+- [ResourceProfileManager.scala:69](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/resource/ResourceProfileManager.scala#L69) — `isSupported` (cluster-manager gating)
+- [ResourceProfileManager.scala:128](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/resource/ResourceProfileManager.scala#L128) — `addResourceProfile`
+- [ResourceProfileManager.scala:168](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/resource/ResourceProfileManager.scala#L168) — `getEquivalentProfile` (dedup)
 
 **Configs:**
 
 - `spark.scheduler.resource.profileMergeConflicts` (default false) — throw vs merge on conflicting profiles into one stage.
-- `spark.testing.resourceProfileManager` (default false) — test-only: forces the unsupported-profile exception even under unit tests ([ResourceProfileManager.scala:57](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/resource/ResourceProfileManager.scala#L57)).
+- `spark.testing.resourceProfileManager` (default false) — test-only: forces the unsupported-profile exception even under unit tests ([ResourceProfileManager.scala:57](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/resource/ResourceProfileManager.scala#L57)).
 
 **Maps to topics:** E2 (merge/gating), and the stage-level-scheduling proposal below.
 
@@ -294,12 +294,12 @@ flowchart LR
 
 **Anchor files:**
 
-- [ResourceUtils.scala:46](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/resource/ResourceUtils.scala#L46) — `ResourceID` (the `{component}.resource.{name}.{amount|discoveryScript|vendor}` shape)
-- [ResourceUtils.scala:142](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/resource/ResourceUtils.scala#L142) — `parseResourceRequest` (`getAllWithPrefix`, throws if no `amount`)
-- [ResourceUtils.scala:323](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/resource/ResourceUtils.scala#L323) — `getOrDiscoverAllResources`
-- [ResourceUtils.scala:391](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/resource/ResourceUtils.scala#L391) — `discoverResource` (plugin chain, script last)
-- [ResourceDiscoveryScriptPlugin.scala:41](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/resource/ResourceDiscoveryScriptPlugin.scala#L41) — script execution + failure paths
-- [ResourceDiscoveryPlugin.java:38](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/api/resource/ResourceDiscoveryPlugin.java#L38) — the plugin SPI (`Optional<ResourceInformation> discoverResource(...)`)
+- [ResourceUtils.scala:46](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/resource/ResourceUtils.scala#L46) — `ResourceID` (the `{component}.resource.{name}.{amount|discoveryScript|vendor}` shape)
+- [ResourceUtils.scala:142](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/resource/ResourceUtils.scala#L142) — `parseResourceRequest` (`getAllWithPrefix`, throws if no `amount`)
+- [ResourceUtils.scala:323](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/resource/ResourceUtils.scala#L323) — `getOrDiscoverAllResources`
+- [ResourceUtils.scala:391](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/resource/ResourceUtils.scala#L391) — `discoverResource` (plugin chain, script last)
+- [ResourceDiscoveryScriptPlugin.scala:41](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/resource/ResourceDiscoveryScriptPlugin.scala#L41) — script execution + failure paths
+- [ResourceDiscoveryPlugin.java:38](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/api/resource/ResourceDiscoveryPlugin.java#L38) — the plugin SPI (`Optional<ResourceInformation> discoverResource(...)`)
 
 **Configs:**
 
@@ -328,17 +328,17 @@ flowchart LR
 
 **Anchor files:**
 
-- [ResourceAllocator.scala:71](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/resource/ResourceAllocator.scala#L71) — the allocator trait, `acquire`/`release`, availability map
-- [ResourceAllocator.scala:25](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/resource/ResourceAllocator.scala#L25) — `ResourceAmountUtils` fixed-point (`ONE_ENTIRE_RESOURCE`)
-- [ResourceProfile.scala:195](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/resource/ResourceProfile.scala#L195) — `calculateTasksAndLimitingResource` (the fit arithmetic)
-- [ResourceUtils.scala:178](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/resource/ResourceUtils.scala#L178) — `calculateAmountAndPartsForFraction` (fractional amounts)
-- [ResourceUtils.scala:410](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/resource/ResourceUtils.scala#L410) — `validateTaskCpusLargeEnough`
-- [ResourceUtils.scala:421](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/resource/ResourceUtils.scala#L421) — `warnOnWastedResources`
+- [ResourceAllocator.scala:71](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/resource/ResourceAllocator.scala#L71) — the allocator trait, `acquire`/`release`, availability map
+- [ResourceAllocator.scala:25](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/resource/ResourceAllocator.scala#L25) — `ResourceAmountUtils` fixed-point (`ONE_ENTIRE_RESOURCE`)
+- [ResourceProfile.scala:195](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/resource/ResourceProfile.scala#L195) — `calculateTasksAndLimitingResource` (the fit arithmetic)
+- [ResourceUtils.scala:178](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/resource/ResourceUtils.scala#L178) — `calculateAmountAndPartsForFraction` (fractional amounts)
+- [ResourceUtils.scala:410](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/resource/ResourceUtils.scala#L410) — `validateTaskCpusLargeEnough`
+- [ResourceUtils.scala:421](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/resource/ResourceUtils.scala#L421) — `warnOnWastedResources`
 
 **Configs:**
 
 - `spark.executor.cores`, `spark.task.cpus` — the CPU side of the slot arithmetic.
-- `spark.resources.warnings.testing` (default false) — test-only: turns the "wasted resources" warning into a thrown `SparkException` ([ResourceUtils.scala:465](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/resource/ResourceUtils.scala#L465)).
+- `spark.resources.warnings.testing` (default false) — test-only: turns the "wasted resources" warning into a thrown `SparkException` ([ResourceUtils.scala:465](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/resource/ResourceUtils.scala#L465)).
 - prefix-read per-resource amounts (above) drive the custom-resource side.
 
 !!! warning "Fractional and mismatch edge paths"
@@ -356,9 +356,9 @@ flowchart LR
 
 **Anchor files:**
 
-- [ResourceProfile.scala:287](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/resource/ResourceProfile.scala#L287) — `TaskResourceProfile` (stage-level task scheduling without DA)
-- [ResourceProfileManager.scala:117](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/resource/ResourceProfileManager.scala#L117) — `canBeScheduled` (task-profile ↔ executor-profile matching)
-- [ResourceUtils.scala:356](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/resource/ResourceUtils.scala#L356) — `getOrDiscoverAllResourcesForResourceProfile`
+- [ResourceProfile.scala:287](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/resource/ResourceProfile.scala#L287) — `TaskResourceProfile` (stage-level task scheduling without DA)
+- [ResourceProfileManager.scala:117](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/resource/ResourceProfileManager.scala#L117) — `canBeScheduled` (task-profile ↔ executor-profile matching)
+- [ResourceUtils.scala:356](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/resource/ResourceUtils.scala#L356) — `getOrDiscoverAllResourcesForResourceProfile`
 
 **Configs:** `spark.scheduler.resource.profileMergeConflicts`, `spark.executor.cores`, `spark.task.cpus`, and the prefix-read `spark.{executor,task,driver}.resource.{name}.*` family.
 
@@ -377,13 +377,13 @@ flowchart LR
 
 **Anchor files:**
 
-- [BlockTransferService.scala:36](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/network/BlockTransferService.scala#L36) — the abstract contract, extending `BlockStoreClient`; `fetchBlockSync` and `uploadBlockSync` are the blocking wrappers over the async API
-- [NettyBlockTransferService.scala:69](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/network/netty/NettyBlockTransferService.scala#L69) — `init(blockDataManager)`: this service cannot start until the `BlockManager` exists, which is the other half of the initialization ordering the [storage sweep](core-storage-serializer.md) describes
-- [NettyBlockTransferService.scala:97](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/network/netty/NettyBlockTransferService.scala#L97) — `createServer`: its **own** `TransportServer`, separate from the RPC env's
-- [NettyBlockTransferService.scala:130](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/network/netty/NettyBlockTransferService.scala#L130) — `transportConf.maxIORetries()`, i.e. `spark.<module>.io.maxRetries` — a retry layer *below* the fetch-failure handling the [execution-engine sweep](core-execution-engine.md) traces, so a `FetchFailed` reaching the driver has already exhausted these
-- [NettyBlockTransferService.scala:137](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/network/netty/NettyBlockTransferService.scala#L137) — `createClient(host, port, maxRetries > 0)`: the third argument turns on connection retry only when block retries are enabled
-- [NettyBlockRpcServer.scala:79](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/network/netty/NettyBlockRpcServer.scala#L79) — the server-side message vocabulary: `OpenBlocks`, `FetchShuffleBlocks`, `UploadBlock`
-- [NettyBlockRpcServer.scala:172](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/network/netty/NettyBlockRpcServer.scala#L172) — `receiveStream` for `UploadBlockStream`: a replicated block above the size threshold streams rather than materialising in memory on the receiver
+- [BlockTransferService.scala:36](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/network/BlockTransferService.scala#L36) — the abstract contract, extending `BlockStoreClient`; `fetchBlockSync` and `uploadBlockSync` are the blocking wrappers over the async API
+- [NettyBlockTransferService.scala:69](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/network/netty/NettyBlockTransferService.scala#L69) — `init(blockDataManager)`: this service cannot start until the `BlockManager` exists, which is the other half of the initialization ordering the [storage sweep](core-storage-serializer.md) describes
+- [NettyBlockTransferService.scala:97](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/network/netty/NettyBlockTransferService.scala#L97) — `createServer`: its **own** `TransportServer`, separate from the RPC env's
+- [NettyBlockTransferService.scala:130](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/network/netty/NettyBlockTransferService.scala#L130) — `transportConf.maxIORetries()`, i.e. `spark.<module>.io.maxRetries` — a retry layer *below* the fetch-failure handling the [execution-engine sweep](core-execution-engine.md) traces, so a `FetchFailed` reaching the driver has already exhausted these
+- [NettyBlockTransferService.scala:137](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/network/netty/NettyBlockTransferService.scala#L137) — `createClient(host, port, maxRetries > 0)`: the third argument turns on connection retry only when block retries are enabled
+- [NettyBlockRpcServer.scala:79](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/network/netty/NettyBlockRpcServer.scala#L79) — the server-side message vocabulary: `OpenBlocks`, `FetchShuffleBlocks`, `UploadBlock`
+- [NettyBlockRpcServer.scala:172](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/network/netty/NettyBlockRpcServer.scala#L172) — `receiveStream` for `UploadBlockStream`: a replicated block above the size threshold streams rather than materialising in memory on the receiver
 
 !!! info "Two servers, two ports, two sets of thread configs"
 
@@ -405,11 +405,11 @@ flowchart LR
 
 **Anchor files:**
 
-- [NettyStreamManager.scala:39](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/NettyStreamManager.scala#L39) — the dual role, and the three registries: `files`, `jars`, `dirs`
-- [NettyStreamManager.scala:54](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/NettyStreamManager.scala#L54) — `openStream` parses `<type>/<name>` out of the URI; an unknown type is a `require` failure, and a directory registered via `addDirectory` is resolved relative to its base
-- [NettyStreamManager.scala:50](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/NettyStreamManager.scala#L50) — `getChunk` throws `UnsupportedOperationException`: this server is **stream-only**, unlike the block transfer service, so files are read sequentially and cannot be range-fetched
-- [NettyStreamManager.scala:65](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/NettyStreamManager.scala#L65) — a missing or non-regular file returns `null` rather than raising, so the failure surfaces on the fetching side
-- [RpcEnv.scala:168](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/RpcEnv.scala#L168) — the `RpcEnvFileServer` contract: `addFile`, `addJar`, `addDirectory`, `addDirectoryIfAbsent`
+- [NettyStreamManager.scala:39](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/NettyStreamManager.scala#L39) — the dual role, and the three registries: `files`, `jars`, `dirs`
+- [NettyStreamManager.scala:54](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/NettyStreamManager.scala#L54) — `openStream` parses `<type>/<name>` out of the URI; an unknown type is a `require` failure, and a directory registered via `addDirectory` is resolved relative to its base
+- [NettyStreamManager.scala:50](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/NettyStreamManager.scala#L50) — `getChunk` throws `UnsupportedOperationException`: this server is **stream-only**, unlike the block transfer service, so files are read sequentially and cannot be range-fetched
+- [NettyStreamManager.scala:65](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/NettyStreamManager.scala#L65) — a missing or non-regular file returns `null` rather than raising, so the failure surfaces on the fetching side
+- [RpcEnv.scala:168](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/RpcEnv.scala#L168) — the `RpcEnvFileServer` contract: `addFile`, `addJar`, `addDirectory`, `addDirectoryIfAbsent`
 
 !!! info "This is why `addFile` scales badly and `--files` on a cluster FS does not"
 
@@ -425,10 +425,10 @@ flowchart LR
 
 **Anchor files:**
 
-- [RpcCallContext.scala:24](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/RpcCallContext.scala#L24) — the whole trait
-- [NettyRpcCallContext.scala:31](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/NettyRpcCallContext.scala#L31) — `reply` and `sendFailure` both funnel into one abstract `send`
-- [NettyRpcCallContext.scala:44](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/NettyRpcCallContext.scala#L44) — the local context: no serialization, which is the same local shortcut the send/ask concept describes
-- [NettyRpcCallContext.scala:57](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rpc/netty/NettyRpcCallContext.scala#L57) — the remote context
+- [RpcCallContext.scala:24](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/RpcCallContext.scala#L24) — the whole trait
+- [NettyRpcCallContext.scala:31](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/NettyRpcCallContext.scala#L31) — `reply` and `sendFailure` both funnel into one abstract `send`
+- [NettyRpcCallContext.scala:44](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/NettyRpcCallContext.scala#L44) — the local context: no serialization, which is the same local shortcut the send/ask concept describes
+- [NettyRpcCallContext.scala:57](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rpc/netty/NettyRpcCallContext.scala#L57) — the remote context
 
 !!! warning "An endpoint that neither replies nor fails hangs the caller until the timeout"
 

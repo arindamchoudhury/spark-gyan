@@ -1,6 +1,6 @@
 ---
 subsystem: connector/kafka-0-10-token-provider
-spark_version: "4.2.0"
+spark_version: "4.2.1"
 swept_at: 2026-08-08
 group: auth
 all_groups: [auth]
@@ -102,17 +102,17 @@ one token per cluster to the credentials.
 
 - `META-INF/services/org.apache.spark.security.HadoopDelegationTokenProvider` — the one-line
   registration; nothing else names this class
-- [KafkaDelegationTokenProvider.scala:34](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaDelegationTokenProvider.scala#L34) — `serviceName = "kafka"`, which is what makes the enable key `spark.security.credentials.kafka.enabled`
-- [KafkaDelegationTokenProvider.scala:42](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaDelegationTokenProvider.scala#L42) — one token per configured cluster, each in its own `try`
-- [KafkaDelegationTokenProvider.scala:49](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaDelegationTokenProvider.scala#L49) — the return value is the **lowest** next-renewal date across all clusters, so the renewal thread wakes for whichever token expires first
-- [KafkaDelegationTokenProvider.scala:83](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaDelegationTokenProvider.scala#L83) — a cluster needs a token only when its protocol is `SASL_SSL`, `SSL` or `SASL_PLAINTEXT`; `PLAINTEXT` is skipped
-- [HadoopDelegationTokenManager.scala:296](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/security/HadoopDelegationTokenManager.scala#L296) — core's `"spark.security.credentials.%s.enabled"`, built by `String.format`, which is why the per-service enable key is absent from the config catalog too
+- [KafkaDelegationTokenProvider.scala:34](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaDelegationTokenProvider.scala#L34) — `serviceName = "kafka"`, which is what makes the enable key `spark.security.credentials.kafka.enabled`
+- [KafkaDelegationTokenProvider.scala:42](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaDelegationTokenProvider.scala#L42) — one token per configured cluster, each in its own `try`
+- [KafkaDelegationTokenProvider.scala:49](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaDelegationTokenProvider.scala#L49) — the return value is the **lowest** next-renewal date across all clusters, so the renewal thread wakes for whichever token expires first
+- [KafkaDelegationTokenProvider.scala:83](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaDelegationTokenProvider.scala#L83) — a cluster needs a token only when its protocol is `SASL_SSL`, `SSL` or `SASL_PLAINTEXT`; `PLAINTEXT` is skipped
+- [HadoopDelegationTokenManager.scala:296](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/security/HadoopDelegationTokenManager.scala#L296) — core's `"spark.security.credentials.%s.enabled"`, built by `String.format`, which is why the per-service enable key is absent from the config catalog too
 
 !!! warning "Every failure in this path is a warning, and submission continues"
 
     Two nested `try`/`catch NonFatal` blocks: one per cluster
-    ([:57](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaDelegationTokenProvider.scala#L57)) and one around the whole
-    loop ([:65](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaDelegationTokenProvider.scala#L65)). A broker that
+    ([:57](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaDelegationTokenProvider.scala#L57)) and one around the whole
+    loop ([:65](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaDelegationTokenProvider.scala#L65)). A broker that
     refuses to mint a token, a bad keytab, an unreachable `auth.bootstrap.servers` — all produce
     **`logWarning` and no token**, and the application starts anyway. The failure resurfaces much
     later as an authentication error on the first connection from an executor. The warning is at
@@ -131,13 +131,13 @@ by prefix; nothing is declared.
 
 **Anchor files:**
 
-- [KafkaTokenSparkConf.scala:61](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L61) — `CLUSTERS_CONFIG_PREFIX = "spark.kafka.clusters."`; the segment after it is your cluster identifier
-- [KafkaTokenSparkConf.scala:67](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L67) — `getClusterConfig` reads two prefixes: the cluster's own keys, and a nested `kafka.` sub-prefix passed straight to the admin client
-- [KafkaTokenSparkConf.scala:76](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L76) — `auth.bootstrap.servers` is the **only** required key, and a missing one throws a bare `NoSuchElementException` naming the full config path
-- [KafkaTokenSparkConf.scala:62](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L62) — the four defaults: `target.bootstrap.servers.regex = ".*"`, `security.protocol = SASL_SSL`, `sasl.kerberos.service.name = "kafka"`, `sasl.token.mechanism = "SCRAM-SHA-512"`
-- [KafkaTokenSparkConf.scala:84](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L84) — the seven optional SSL keys: truststore type/location/password, keystore type/location/password, key password
-- [KafkaTokenSparkConf.scala:99](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L99) — `getAllClusterConfigs` derives the identifier set by splitting every matching key on `.` and taking the first segment
-- [KafkaTokenSparkConf.scala:43](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L43) — the case class's own `toString` **redacts all four password fields** and routes `specifiedKafkaParams` through `KafkaRedactionUtil`, because it is logged at DEBUG
+- [KafkaTokenSparkConf.scala:61](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L61) — `CLUSTERS_CONFIG_PREFIX = "spark.kafka.clusters."`; the segment after it is your cluster identifier
+- [KafkaTokenSparkConf.scala:67](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L67) — `getClusterConfig` reads two prefixes: the cluster's own keys, and a nested `kafka.` sub-prefix passed straight to the admin client
+- [KafkaTokenSparkConf.scala:76](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L76) — `auth.bootstrap.servers` is the **only** required key, and a missing one throws a bare `NoSuchElementException` naming the full config path
+- [KafkaTokenSparkConf.scala:62](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L62) — the four defaults: `target.bootstrap.servers.regex = ".*"`, `security.protocol = SASL_SSL`, `sasl.kerberos.service.name = "kafka"`, `sasl.token.mechanism = "SCRAM-SHA-512"`
+- [KafkaTokenSparkConf.scala:84](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L84) — the seven optional SSL keys: truststore type/location/password, keystore type/location/password, key password
+- [KafkaTokenSparkConf.scala:99](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L99) — `getAllClusterConfigs` derives the identifier set by splitting every matching key on `.` and taking the first segment
+- [KafkaTokenSparkConf.scala:43](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L43) — the case class's own `toString` **redacts all four password fields** and routes `specifiedKafkaParams` through `KafkaRedactionUtil`, because it is logged at DEBUG
 
 !!! warning "A cluster identifier containing a dot silently becomes two clusters"
 
@@ -165,12 +165,12 @@ config, and matching that config's `target.bootstrap.servers.regex` against the 
 
 **Anchor files:**
 
-- [KafkaTokenUtil.scala:242](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L242) — the matcher; it starts from the **tokens in the UGI**, not from the configs, so a cluster with no token is never considered
-- [KafkaTokenUtil.scala:49](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L49) / [:55](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L55) — the token's Hadoop *service* is `kafka.server.delegation.token.<identifier>`, and the identifier is recovered by string-replacing that prefix away
-- [KafkaTokenUtil.scala:252](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L252) — the regex is applied with `matches()` — a **full-string** match — against each comma-separated entry of `bootstrap.servers`
-- [KafkaTokenUtil.scala:255](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L255) — **`require(clusterConfigs.size <= 1)`**: two matching tokens is a hard failure, not a preference order
-- [KafkaTokenUtil.scala:260](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L260) — the matched token becomes a `ScramLoginModule` JAAS string with `tokenauth=true`, username = token id, password = token HMAC
-- [KafkaTokenUtil.scala:263](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L263) — a second `require`: the token for that identifier must still exist in the credentials
+- [KafkaTokenUtil.scala:246](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L246) — the matcher; it starts from the **tokens in the UGI**, not from the configs, so a cluster with no token is never considered
+- [KafkaTokenUtil.scala:49](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L49) / [:55](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L55) — the token's Hadoop *service* is `kafka.server.delegation.token.<identifier>`, and the identifier is recovered by string-replacing that prefix away
+- [KafkaTokenUtil.scala:256](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L256) — the regex is applied with `matches()` — a **full-string** match — against each comma-separated entry of `bootstrap.servers`
+- [KafkaTokenUtil.scala:259](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L259) — **`require(clusterConfigs.size <= 1)`**: two matching tokens is a hard failure, not a preference order
+- [KafkaTokenUtil.scala:264](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L264) — the matched token becomes a `ScramLoginModule` JAAS string with `tokenauth=true`, username = token id, password = token HMAC
+- [KafkaTokenUtil.scala:267](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L267) — a second `require`: the token for that identifier must still exist in the credentials
 
 !!! warning "The default regex matches everything, so adding a second cluster breaks the first"
 
@@ -200,15 +200,15 @@ you*, asks it for a delegation token, and wraps the result in a Hadoop `Token`.
 
 **Anchor files:**
 
-- [KafkaTokenUtil.scala:65](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L65) — `obtainToken`: create admin client, `createDelegationToken()`, wrap the token id and the base64 HMAC as a Hadoop `Token`
-- [KafkaTokenUtil.scala:84](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L84) — `checkProxyUser`: obtaining a token **as a proxy user is not supported** and `require`-fails, pointing at KAFKA-6945
-- [KafkaTokenUtil.scala:117](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L117) — the login precedence, stated as a comment and implemented immediately below: **JVM-global JAAS → keytab → ticket cache**
-- [KafkaTokenUtil.scala:157](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L157) — "is a global JAAS config provided" is implemented as *try to load one and see if it throws*
-- [KafkaTokenUtil.scala:126](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L126) — the reason a dynamic JAAS string is built at all: the Kafka client cannot reuse a JVM subject that already logged in to the KDC (KAFKA-7677)
-- [KafkaTokenUtil.scala:109](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L109) / [:112](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L112) — two protocol warnings: `SSL` asks you to configure two-way authentication broker-side, `SASL_PLAINTEXT` warns that the token is being fetched over a **plain channel**
-- [KafkaTokenUtil.scala:147](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L147) — the per-cluster `kafka.*` params are applied **last**, so they override everything Spark just set, including the JAAS config
-- [KafkaTokenUtil.scala:197](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L197) / [:214](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L214) — the keytab and ticket-cache JAAS builders, both honouring `sun.security.krb5.debug`
-- [KafkaTokenUtil.scala:226](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L226) — `printToken` logs the token id, owner, renewers and all three dates at DEBUG, with the **HMAC replaced by the redaction text**
+- [KafkaTokenUtil.scala:65](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L65) — `obtainToken`: create admin client, `createDelegationToken()`, wrap the token id and the base64 HMAC as a Hadoop `Token`
+- [KafkaTokenUtil.scala:88](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L88) — `checkProxyUser`: obtaining a token **as a proxy user is not supported** and `require`-fails, pointing at KAFKA-6945
+- [KafkaTokenUtil.scala:121](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L121) — the login precedence, stated as a comment and implemented immediately below: **JVM-global JAAS → keytab → ticket cache**
+- [KafkaTokenUtil.scala:161](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L161) — "is a global JAAS config provided" is implemented as *try to load one and see if it throws*
+- [KafkaTokenUtil.scala:130](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L130) — the reason a dynamic JAAS string is built at all: the Kafka client cannot reuse a JVM subject that already logged in to the KDC (KAFKA-7677)
+- [KafkaTokenUtil.scala:113](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L113) / [:116](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L116) — two protocol warnings: `SSL` asks you to configure two-way authentication broker-side, `SASL_PLAINTEXT` warns that the token is being fetched over a **plain channel**
+- [KafkaTokenUtil.scala:151](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L151) — the per-cluster `kafka.*` params are applied **last**, so they override everything Spark just set, including the JAAS config
+- [KafkaTokenUtil.scala:201](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L201) / [:218](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L218) — the keytab and ticket-cache JAAS builders, both honouring `sun.security.krb5.debug`
+- [KafkaTokenUtil.scala:230](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L230) — `printToken` logs the token id, owner, renewers and all three dates at DEBUG, with the **HMAC replaced by the redaction text**
 
 !!! warning "Fetching a delegation token over `SASL_PLAINTEXT` sends your credentials in the clear"
 
@@ -237,14 +237,14 @@ driver reader, executor consumer, and producer — is constructed from a map tha
 
 **Anchor files:**
 
-- [KafkaConfigUpdater.scala:33](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaConfigUpdater.scala#L33) — the case class; `module` is a label used **only for logging** (`"source"`, `"executor"`)
-- [KafkaConfigUpdater.scala:37](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaConfigUpdater.scala#L37) / [:48](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaConfigUpdater.scala#L48) — `set` and `setIfUnset`, each logging the old and new value **redacted** at DEBUG
-- [KafkaConfigUpdater.scala:59](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaConfigUpdater.scala#L59) — the no-arg overload resolves the cluster itself and **throws `MISSING_KAFKA_OPTION`** when `bootstrap.servers` is absent
-- [KafkaConfigUpdater.scala:71](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaConfigUpdater.scala#L71) — the explicit-cluster overload, used on the hot path by the SQL connector's `InternalKafkaConsumer` so the match is not redone per consumer
-- [KafkaConfigUpdater.scala:78](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaConfigUpdater.scala#L78) — **a JVM-global JAAS configuration wins and the token is not used at all**
-- [KafkaConfigUpdater.scala:81](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaConfigUpdater.scala#L81) — with no matching cluster the `foreach` body never runs, so the params are returned **untouched**: no token, no error
-- [KafkaConfigUpdater.scala:86](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaConfigUpdater.scala#L86) — `require(tokenMechanism.startsWith("SCRAM"))`: delegation tokens only work with SCRAM
-- [KafkaConfigUpdater.scala:83](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaConfigUpdater.scala#L83) — the protocol is applied with `setIfUnset`, so a user-supplied `kafka.security.protocol` survives, while the JAAS config two lines below ([:85](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaConfigUpdater.scala#L85)) uses `set` and does not
+- [KafkaConfigUpdater.scala:33](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaConfigUpdater.scala#L33) — the case class; `module` is a label used **only for logging** (`"source"`, `"executor"`)
+- [KafkaConfigUpdater.scala:37](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaConfigUpdater.scala#L37) / [:48](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaConfigUpdater.scala#L48) — `set` and `setIfUnset`, each logging the old and new value **redacted** at DEBUG
+- [KafkaConfigUpdater.scala:59](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaConfigUpdater.scala#L59) — the no-arg overload resolves the cluster itself and **throws `MISSING_KAFKA_OPTION`** when `bootstrap.servers` is absent
+- [KafkaConfigUpdater.scala:71](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaConfigUpdater.scala#L71) — the explicit-cluster overload, used on the hot path by the SQL connector's `InternalKafkaConsumer` so the match is not redone per consumer
+- [KafkaConfigUpdater.scala:78](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaConfigUpdater.scala#L78) — **a JVM-global JAAS configuration wins and the token is not used at all**
+- [KafkaConfigUpdater.scala:81](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaConfigUpdater.scala#L81) — with no matching cluster the `foreach` body never runs, so the params are returned **untouched**: no token, no error
+- [KafkaConfigUpdater.scala:86](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaConfigUpdater.scala#L86) — `require(tokenMechanism.startsWith("SCRAM"))`: delegation tokens only work with SCRAM
+- [KafkaConfigUpdater.scala:83](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaConfigUpdater.scala#L83) — the protocol is applied with `setIfUnset`, so a user-supplied `kafka.security.protocol` survives, while the JAAS config two lines below ([:85](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaConfigUpdater.scala#L85)) uses `set` and does not
 
 !!! info "The five call sites, and why the two connectors label them differently"
 
@@ -275,9 +275,9 @@ consumer caches hold clients built with the *old* JAAS string. This is the check
 
 **Anchor files:**
 
-- [KafkaTokenUtil.scala:281](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L281) — `needTokenUpdate` **rebuilds the current JAAS string and compares it to the cached one**; there is no expiry timestamp involved
-- [consumer/KafkaDataConsumer.scala:707](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-sql/src/main/scala/org/apache/spark/sql/kafka010/consumer/KafkaDataConsumer.scala#L707) — the only caller: on every consumer borrow, and a mismatch invalidates **both** the consumer pool and the fetched-data pool for that key
-- [consumer/KafkaDataConsumer.scala:56](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-sql/src/main/scala/org/apache/spark/sql/kafka010/consumer/KafkaDataConsumer.scala#L56) — each `InternalKafkaConsumer` stores its resolved cluster config and the params it was built with, precisely so this comparison is possible
+- [KafkaTokenUtil.scala:285](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L285) — `needTokenUpdate` **rebuilds the current JAAS string and compares it to the cached one**; there is no expiry timestamp involved
+- [consumer/KafkaDataConsumer.scala:707](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-sql/src/main/scala/org/apache/spark/sql/kafka010/consumer/KafkaDataConsumer.scala#L707) — the only caller: on every consumer borrow, and a mismatch invalidates **both** the consumer pool and the fetched-data pool for that key
+- [consumer/KafkaDataConsumer.scala:56](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-sql/src/main/scala/org/apache/spark/sql/kafka010/consumer/KafkaDataConsumer.scala#L56) — each `InternalKafkaConsumer` stores its resolved cluster config and the params it was built with, precisely so this comparison is possible
 
 !!! warning "Only the Structured Streaming connector renews cached credentials"
 
@@ -300,11 +300,11 @@ contain passwords and token HMACs. One utility decides what those lines actually
 
 **Anchor files:**
 
-- [KafkaRedactionUtil.scala:28](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaRedactionUtil.scala#L28) — `redactParams` routes everything through core's `spark.redaction.regex` (`Utils.redact`), **except** `sasl.jaas.config`
-- [KafkaRedactionUtil.scala:45](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaRedactionUtil.scala#L45) — the JAAS case gets a dedicated regex: `param.replaceAll("password=\".*\"", …)`
-- [config/package.scala:1301](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/package.scala#L1301) — `spark.redaction.regex`, whose doc scopes it to "the environment UI and various logs like YARN and event logs"
-- [KafkaTokenSparkConf.scala:51](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L51) — the four password fields in `KafkaTokenClusterConf.toString` are replaced by construction, not by regex
-- [KafkaTokenUtil.scala:233](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L233) — the token dump replaces the HMAC column with the redaction text
+- [KafkaRedactionUtil.scala:28](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaRedactionUtil.scala#L28) — `redactParams` routes everything through core's `spark.redaction.regex` (`Utils.redact`), **except** `sasl.jaas.config`
+- [KafkaRedactionUtil.scala:45](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaRedactionUtil.scala#L45) — the JAAS case gets a dedicated regex: `param.replaceAll("password=\".*\"", …)`
+- [config/package.scala:1301](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/package.scala#L1301) — `spark.redaction.regex`, whose doc scopes it to "the environment UI and various logs like YARN and event logs"
+- [KafkaTokenSparkConf.scala:51](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L51) — the four password fields in `KafkaTokenClusterConf.toString` are replaced by construction, not by regex
+- [KafkaTokenUtil.scala:237](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L237) — the token dump replaces the HMAC column with the redaction text
 
 !!! warning "The JAAS redaction is a greedy regex over one line, and it hides only `password=`"
 
@@ -314,8 +314,8 @@ contain passwords and token HMACs. One utility decides what those lines actually
     the **token id** — an identifier, not a secret, but one that identifies the credential. And
     `getKeytabJaasParams` / `getTicketCacheJaasParams` log their output at DEBUG through plain
     `logDebug(s"…")` with **no redaction at all**
-    ([:210](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L210),
-    [:222](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L222)) — those strings contain a keytab
+    ([:214](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L214),
+    [:226](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenUtil.scala#L226)) — those strings contain a keytab
     *path* and principal rather than a secret, but it is worth knowing that DEBUG logging on this
     module prints the full JAAS configuration of your Kerberos login.
 
@@ -332,9 +332,9 @@ its own `ErrorClassesJsonReader`.
 
 - `error/kafka-token-provider-error-conditions.json` — one class, `MISSING_KAFKA_OPTION`:
   "Kafka option `<option>` is not set. Please make sure it is set and retry."
-- [KafkaTokenProviderException.scala:22](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenProviderException.scala#L22) — a private helper holding the reader; the module cannot use core's registry because its conditions file is its own resource
-- [KafkaTokenProviderException.scala:32](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenProviderException.scala#L32) — the only factory, raised from `KafkaConfigUpdater` when `bootstrap.servers` is missing
-- [KafkaTokenProviderException.scala:27](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenProviderException.scala#L27) — a standing note that "error classes" should be called "error conditions" (SPARK-47429)
+- [KafkaTokenProviderException.scala:22](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenProviderException.scala#L22) — a private helper holding the reader; the module cannot use core's registry because its conditions file is its own resource
+- [KafkaTokenProviderException.scala:32](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenProviderException.scala#L32) — the only factory, raised from `KafkaConfigUpdater` when `bootstrap.servers` is missing
+- [KafkaTokenProviderException.scala:27](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenProviderException.scala#L27) — a standing note that "error classes" should be called "error conditions" (SPARK-47429)
 
 !!! info "Every other failure in this module is a `require` or a raw exception"
 
@@ -356,14 +356,14 @@ for `getAllWithPrefix` and the `CLUSTERS_CONFIG_PREFIX` constant:
 
 | Config | Required | Default | Read at |
 |---|---|---|---|
-| `spark.kafka.clusters.<id>.auth.bootstrap.servers` | **yes** | — | [KafkaTokenSparkConf.scala:76](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L76) |
-| `spark.kafka.clusters.<id>.target.bootstrap.servers.regex` | no | `.*` | [:78](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L78) |
-| `spark.kafka.clusters.<id>.security.protocol` | no | `SASL_SSL` | [:80](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L80) |
-| `spark.kafka.clusters.<id>.sasl.kerberos.service.name` | no | `kafka` | [:82](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L82) |
-| `spark.kafka.clusters.<id>.sasl.token.mechanism` | no | `SCRAM-SHA-512` | [:91](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L91) |
-| `…ssl.truststore.{type,location,password}` | no | unset | [:84](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L84) |
-| `…ssl.keystore.{type,location,password}`, `…ssl.key.password` | no | unset | [:87](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L87) |
-| `spark.kafka.clusters.<id>.kafka.<anything>` | no | — | [:93](https://github.com/apache/spark/blob/v4.2.0/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L93) — passed to the admin client **last**, overriding Spark's own settings |
+| `spark.kafka.clusters.<id>.auth.bootstrap.servers` | **yes** | — | [KafkaTokenSparkConf.scala:76](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L76) |
+| `spark.kafka.clusters.<id>.target.bootstrap.servers.regex` | no | `.*` | [:78](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L78) |
+| `spark.kafka.clusters.<id>.security.protocol` | no | `SASL_SSL` | [:80](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L80) |
+| `spark.kafka.clusters.<id>.sasl.kerberos.service.name` | no | `kafka` | [:82](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L82) |
+| `spark.kafka.clusters.<id>.sasl.token.mechanism` | no | `SCRAM-SHA-512` | [:91](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L91) |
+| `…ssl.truststore.{type,location,password}` | no | unset | [:84](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L84) |
+| `…ssl.keystore.{type,location,password}`, `…ssl.key.password` | no | unset | [:87](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L87) |
+| `spark.kafka.clusters.<id>.kafka.<anything>` | no | — | [:93](https://github.com/apache/spark/blob/v4.2.1/connector/kafka-0-10-token-provider/src/main/scala/org/apache/spark/kafka010/KafkaTokenSparkConf.scala#L93) — passed to the admin client **last**, overriding Spark's own settings |
 
 **Thirteen keys plus an open-ended passthrough, none of them a `ConfigEntry`.** They appear in
 `docs/structured-streaming-kafka-integration.md` prose but in no generated configuration table, in
@@ -374,7 +374,7 @@ Configs owned elsewhere that this group's behaviour depends on:
 
 - `spark.security.credentials.kafka.enabled` (**core**) — the SPI gate, built by
   `String.format("spark.security.credentials.%s.enabled", serviceName)` at
-  [HadoopDelegationTokenManager.scala:296](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/security/HadoopDelegationTokenManager.scala#L296), so it is absent from the catalog for the same reason
+  [HadoopDelegationTokenManager.scala:296](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/security/HadoopDelegationTokenManager.scala#L296), so it is absent from the catalog for the same reason
 - `spark.kerberos.keytab` / `spark.kerberos.principal` (**core**) — the second login path
 - `spark.redaction.regex` (**core**) — what every DEBUG line here is filtered through
 - `java.security.auth.login.config` (**JVM system property**) — the first login path, and the one

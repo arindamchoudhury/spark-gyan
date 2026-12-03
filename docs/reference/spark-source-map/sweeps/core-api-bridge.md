@@ -1,6 +1,6 @@
 ---
 subsystem: core
-spark_version: "4.2.0"
+spark_version: "4.2.1"
 swept_at: 2026-08-09
 group: api-bridge
 all_groups: [rdd-layer, execution-engine, shuffle-memory, storage-serializer, submit-standalone, monitoring, config-security, rpc-resources, api-bridge]
@@ -92,11 +92,11 @@ flowchart TB
 
 **Anchor files:**
 
-- [PythonRDD.scala:54](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L54) — `class PythonRDD`
-- [PythonRDD.scala:82](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L82) — `PythonFunction` trait (`broadcastVars`, `accumulator`)
-- [PythonRDD.scala:127](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L127) — `ChainedPythonFunctions`
-- [PythonRDD.scala:163](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L163) — `PairwiseRDD` (key/value split for shuffle)
-- [PythonRDD.scala:231](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L231) — `collectAndServe`
+- [PythonRDD.scala:54](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L54) — `class PythonRDD`
+- [PythonRDD.scala:82](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L82) — `PythonFunction` trait (`broadcastVars`, `accumulator`)
+- [PythonRDD.scala:127](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L127) — `ChainedPythonFunctions`
+- [PythonRDD.scala:163](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L163) — `PairwiseRDD` (key/value split for shuffle)
+- [PythonRDD.scala:231](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L231) — `collectAndServe`
 
 **Configs:** `spark.buffer.size` (the JVM↔worker transfer buffer — see the runner concept for the confirmation).
 
@@ -126,14 +126,14 @@ The **ReaderIterator.read** loop switches on a framing length: `>=0` → that ma
 
 **Anchor files:**
 
-- [PythonRunner.scala:189](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L189) — `abstract class BasePythonRunner`
-- [PythonRunner.scala:275](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L275) — `compute()` (env setup, worker acquire, monitor start)
-- [PythonRunner.scala:418](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L418) — `Writer.open` (the exact wire order)
-- [PythonRunner.scala:49](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L49) — `PythonEvalType` (batched/Arrow/pandas dispatch integers)
-- [PythonRunner.scala:582](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L582) — `ReaderIterator` (`read()` framing switch, `SpecialLengths`)
-- [PythonRunner.scala:1080](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L1080) — `SpecialLengths` (protocol sentinels)
-- [Python.scala:59](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/Python.scala#L59) — `spark.python.authenticate.socketTimeout`
-- [package.scala:2208](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/package.scala#L2208) — `spark.buffer.size`
+- [PythonRunner.scala:189](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L189) — `abstract class BasePythonRunner`
+- [PythonRunner.scala:275](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L275) — `compute()` (env setup, worker acquire, monitor start)
+- [PythonRunner.scala:418](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L418) — `Writer.open` (the exact wire order)
+- [PythonRunner.scala:49](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L49) — `PythonEvalType` (batched/Arrow/pandas dispatch integers)
+- [PythonRunner.scala:582](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L582) — `ReaderIterator` (`read()` framing switch, `SpecialLengths`)
+- [PythonRunner.scala:1102](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L1102) — `SpecialLengths` (protocol sentinels)
+- [Python.scala:59](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/Python.scala#L59) — `spark.python.authenticate.socketTimeout`
+- [package.scala:2209](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/package.scala#L2209) — `spark.buffer.size`
 
 **Configs:** `spark.buffer.size`, `spark.python.authenticate.socketTimeout`, `spark.python.worker.reuse` (read here to set `SPARK_REUSE_WORKER` and gate worker release).
 
@@ -160,14 +160,14 @@ The **ReaderIterator.read** loop switches on a framing length: `>=0` → that ma
 
 **Anchor files:**
 
-- [PythonWorkerFactory.scala:74](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonWorkerFactory.scala#L74) — `class PythonWorkerFactory`
-- [PythonWorkerFactory.scala:132](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonWorkerFactory.scala#L132) — `create()` (idle-pool drain vs daemon vs simple)
-- [PythonWorkerFactory.scala:163](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonWorkerFactory.scala#L163) — `createThroughDaemon`
-- [PythonWorkerFactory.scala:229](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonWorkerFactory.scala#L229) — `createSimpleWorker` (Windows / non-daemon fork)
-- [PythonWorkerFactory.scala:313](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonWorkerFactory.scala#L313) — `startDaemon`
-- [PythonWorkerFactory.scala:512](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonWorkerFactory.scala#L512) — `releaseWorker` (idle pool + LRU eviction)
-- [PythonWorkerFactory.scala:440](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonWorkerFactory.scala#L440) — idle-worker `MonitorThread` (fixed 1-min)
-- [PythonRunner.scala:800](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L800) — per-task idle-timeout selector logic
+- [PythonWorkerFactory.scala:74](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonWorkerFactory.scala#L74) — `class PythonWorkerFactory`
+- [PythonWorkerFactory.scala:132](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonWorkerFactory.scala#L132) — `create()` (idle-pool drain vs daemon vs simple)
+- [PythonWorkerFactory.scala:163](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonWorkerFactory.scala#L163) — `createThroughDaemon`
+- [PythonWorkerFactory.scala:229](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonWorkerFactory.scala#L229) — `createSimpleWorker` (Windows / non-daemon fork)
+- [PythonWorkerFactory.scala:313](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonWorkerFactory.scala#L313) — `startDaemon`
+- [PythonWorkerFactory.scala:512](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonWorkerFactory.scala#L512) — `releaseWorker` (idle pool + LRU eviction)
+- [PythonWorkerFactory.scala:440](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonWorkerFactory.scala#L440) — idle-worker `MonitorThread` (fixed 1-min)
+- [PythonRunner.scala:806](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L806) — per-task idle-timeout selector logic
 
 **Configs:** `spark.python.use.daemon`, `spark.python.daemon.module`, `spark.python.worker.module`, `spark.python.worker.reuse`, `spark.python.factory.idleWorkerMaxPoolSize`, `spark.python.worker.idleTimeoutSeconds`, `spark.python.worker.killOnIdleTimeout`, `spark.python.unix.domain.socket.enabled`, `spark.python.unix.domain.socket.dir`, and `spark.executor.python.worker.log.details` (gates `PythonUtils.logPythonInfo`, which shells out to log the worker's Python version/executable at first use).
 
@@ -197,12 +197,12 @@ The **ReaderIterator.read** loop switches on a framing length: `>=0` → that ma
 
 **Anchor files:**
 
-- [PythonRunner.scala:661](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L661) — `handlePythonException` → `PythonException`
-- [PythonRunner.scala:686](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L686) — `handleException` (interrupt / crash / faulthandler branches)
-- [PythonRunner.scala:130](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L130) — `tryReadFaultHandlerLog`
-- [PythonRunner.scala:720](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L720) — `MonitorThread` (task-kill timeout)
-- [PythonRunner.scala:271](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L271) — `getWorkerMemoryMb` (per-core divide)
-- [worker_util.py:95](https://github.com/apache/spark/blob/v4.2.0/python/pyspark/worker_util.py#L95) — `setup_memory_limits` (`setrlimit`, platform caveat)
+- [PythonRunner.scala:661](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L661) — `handlePythonException` → `PythonException`
+- [PythonRunner.scala:686](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L686) — `handleException` (interrupt / crash / faulthandler branches)
+- [PythonRunner.scala:130](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L130) — `tryReadFaultHandlerLog`
+- [PythonRunner.scala:720](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L720) — `MonitorThread` (task-kill timeout)
+- [PythonRunner.scala:271](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L271) — `getWorkerMemoryMb` (per-core divide)
+- [worker_util.py:95](https://github.com/apache/spark/blob/v4.2.1/python/pyspark/worker_util.py#L95) — `setup_memory_limits` (`setrlimit`, platform caveat)
 
 **Configs:** `spark.python.worker.faulthandler.enabled`, `spark.python.worker.tracebackDumpIntervalSeconds`, `spark.python.task.killTimeout`, `spark.python.daemon.killWorkerOnFlushFailure`, `spark.executor.pyspark.memory`.
 
@@ -218,10 +218,10 @@ The **ReaderIterator.read** loop switches on a framing length: `>=0` → that ma
 
 **Anchor files:**
 
-- [PythonRDD.scala:747](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L747) — `PythonAccumulatorV2` (socket-back-channel merge, UDS-aware)
-- [PythonRDD.scala:824](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L824) — `PythonBroadcast`
-- [PythonRDD.scala:989](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L989) — `EncryptedPythonBroadcastServer`
-- [PythonRunner.scala:671](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L671) — `handleEndOfDataSection` (accumulator receive + worker release)
+- [PythonRDD.scala:747](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L747) — `PythonAccumulatorV2` (socket-back-channel merge, UDS-aware)
+- [PythonRDD.scala:824](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L824) — `PythonBroadcast`
+- [PythonRDD.scala:989](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L989) — `EncryptedPythonBroadcastServer`
+- [PythonRunner.scala:671](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L671) — `handleEndOfDataSection` (accumulator receive + worker release)
 
 **Configs:** `spark.buffer.size` (accumulator socket buffer), `spark.python.unix.domain.socket.enabled` (chooses UDS vs TCP for the accumulator server).
 
@@ -237,12 +237,12 @@ The **ReaderIterator.read** loop switches on a framing length: `>=0` → that ma
 
 **Anchor files:**
 
-- [Py4JServer.scala:31](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/Py4JServer.scala#L31) — `Py4JServer` (ClientServer vs GatewayServer, secret)
-- [PythonGatewayServer.scala:34](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonGatewayServer.scala#L34) — gateway `main` (writes port+secret to conn-info file)
-- [deploy/PythonRunner.scala:41](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/PythonRunner.scala#L41) — the `spark-submit` app entry
-- [deploy/PythonRunner.scala:47](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/PythonRunner.scala#L47) — `pythonExec` resolution order
-- [package.scala:1159](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/package.scala#L1159) — `spark.pyspark.driver.python` / `spark.pyspark.python`
-- [package.scala:716](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/package.scala#L716) — `spark.yarn.isPython`
+- [Py4JServer.scala:31](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/Py4JServer.scala#L31) — `Py4JServer` (ClientServer vs GatewayServer, secret)
+- [PythonGatewayServer.scala:34](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonGatewayServer.scala#L34) — gateway `main` (writes port+secret to conn-info file)
+- [deploy/PythonRunner.scala:41](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/PythonRunner.scala#L41) — the `spark-submit` app entry
+- [deploy/PythonRunner.scala:47](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/PythonRunner.scala#L47) — `pythonExec` resolution order
+- [package.scala:1159](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/package.scala#L1159) — `spark.pyspark.driver.python` / `spark.pyspark.python`
+- [package.scala:716](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/package.scala#L716) — `spark.yarn.isPython`
 
 **Configs:** `spark.pyspark.python`, `spark.pyspark.driver.python`, `spark.yarn.isPython`.
 
@@ -258,8 +258,8 @@ The **ReaderIterator.read** loop switches on a framing length: `>=0` → that ma
 
 **Anchor files:**
 
-- [package.scala:2930](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/package.scala#L2930) — `spark.api.mode` definition
-- [deploy/PythonRunner.scala:56](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/PythonRunner.scala#L56) — mode branching at the entry point
+- [package.scala:2931](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/package.scala#L2931) — `spark.api.mode` definition
+- [deploy/PythonRunner.scala:56](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/PythonRunner.scala#L56) — mode branching at the entry point
 
 **Configs:** `spark.api.mode`.
 
@@ -279,12 +279,12 @@ The **ReaderIterator.read** loop switches on a framing length: `>=0` → that ma
 
 **Anchor files:**
 
-- [RBackend.scala:39](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/r/RBackend.scala#L39) — `RBackend` (Netty server, thread/timeout wiring at L48)
-- [BaseRRunner.scala:37](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/r/BaseRRunner.scala#L37) — `BaseRRunner` (two-socket `compute` at L51)
-- [BaseRRunner.scala:291](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/r/BaseRRunner.scala#L291) — `createRProcess` (`spark.r.command`/`spark.sparkr.r.command` resolution)
-- [BaseRRunner.scala:323](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/r/BaseRRunner.scala#L323) — `createRWorker` (daemon vs direct)
-- [RRDD.scala:35](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/r/RRDD.scala#L35) — `BaseRRDD` / `RRDD`
-- [R.scala:21](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/R.scala#L21) — the five `spark.r.*` configs
+- [RBackend.scala:39](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/r/RBackend.scala#L39) — `RBackend` (Netty server, thread/timeout wiring at L48)
+- [BaseRRunner.scala:37](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/r/BaseRRunner.scala#L37) — `BaseRRunner` (two-socket `compute` at L51)
+- [BaseRRunner.scala:291](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/r/BaseRRunner.scala#L291) — `createRProcess` (`spark.r.command`/`spark.sparkr.r.command` resolution)
+- [BaseRRunner.scala:323](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/r/BaseRRunner.scala#L323) — `createRWorker` (daemon vs direct)
+- [RRDD.scala:35](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/r/RRDD.scala#L35) — `BaseRRDD` / `RRDD`
+- [R.scala:21](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/R.scala#L21) — the five `spark.r.*` configs
 
 **Configs:** `spark.r.backendConnectionTimeout`, `spark.r.numRBackendThreads`, `spark.r.heartBeatInterval`, `spark.r.command`, `spark.sparkr.r.command`. (`spark.r.heartBeatInterval` is passed through to the R side to keep the connection alive; `spark.sparkr.r.command` is deprecated in favour of `spark.r.command`.)
 
@@ -298,9 +298,9 @@ The **ReaderIterator.read** loop switches on a framing length: `>=0` → that ma
 
 **Anchor files:**
 
-- [JavaRDD.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/java/JavaRDD.scala) — `JavaRDD` wrapper
-- [JavaSparkContext.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/java/JavaSparkContext.scala) — Java entry point
-- [JavaPairRDD.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/java/JavaPairRDD.scala) — key/value wrapper
+- [JavaRDD.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/java/JavaRDD.scala) — `JavaRDD` wrapper
+- [JavaSparkContext.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/java/JavaSparkContext.scala) — Java entry point
+- [JavaPairRDD.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/java/JavaPairRDD.scala) — key/value wrapper
 
 **Configs:** none.
 
@@ -316,11 +316,11 @@ The **ReaderIterator.read** loop switches on a framing length: `>=0` → that ma
 
 **Anchor files:**
 
-- [PythonWorkerFactory.scala:420](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonWorkerFactory.scala#L420) — capture exists **only if `PYSPARK_SPARK_SESSION_UUID` is in the worker env**; without it the `Option` is `None` and the stream is unwrapped
-- [PythonWorkerFactory.scala:428](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonWorkerFactory.scala#L428) — the wrap is applied to **stdout only**; stderr is redirected raw, so a Python traceback still goes to the executor log rather than into a block
-- [PythonWorkerLogCapture.scala:39](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonWorkerLogCapture.scala#L39) — one capture per session, with a `ConcurrentHashMap` of writers keyed by worker PID
-- [PythonWorkerLogCapture.scala:113](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonWorkerLogCapture.scala#L113) — the marker search: `line.indexOf("PYTHON_WORKER_LOGGING:")`
-- [PythonWorkerLogCapture.scala:148](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonWorkerLogCapture.scala#L148) — `CaptureWorkerLogsInputStream`, a line-buffered `InputStream` wrapper
+- [PythonWorkerFactory.scala:420](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonWorkerFactory.scala#L420) — capture exists **only if `PYSPARK_SPARK_SESSION_UUID` is in the worker env**; without it the `Option` is `None` and the stream is unwrapped
+- [PythonWorkerFactory.scala:428](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonWorkerFactory.scala#L428) — the wrap is applied to **stdout only**; stderr is redirected raw, so a Python traceback still goes to the executor log rather than into a block
+- [PythonWorkerLogCapture.scala:39](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonWorkerLogCapture.scala#L39) — one capture per session, with a `ConcurrentHashMap` of writers keyed by worker PID
+- [PythonWorkerLogCapture.scala:113](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonWorkerLogCapture.scala#L113) — the marker search: `line.indexOf("PYTHON_WORKER_LOGGING:")`
+- [PythonWorkerLogCapture.scala:148](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonWorkerLogCapture.scala#L148) — `CaptureWorkerLogsInputStream`, a line-buffered `InputStream` wrapper
 
 !!! info "It is a text protocol over stdout, not a side channel"
 
@@ -338,11 +338,11 @@ The **ReaderIterator.read** loop switches on a framing length: `>=0` → that ma
 
 **Anchor files:**
 
-- [SerDeUtil.scala:82](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/SerDeUtil.scala#L82) — `AutoBatchedPickler`
-- [SerDeUtil.scala:97](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/SerDeUtil.scala#L97) — the whole adaptive rule: `< 1 MB` → `batch *= 2`, `> 10 MB` → `batch /= 2`. Not a config, and it adapts per partition from a cold start of 1
-- [SerDeUtil.scala:83](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/SerDeUtil.scala#L83) — `useMemo = true`: the pickler memoises repeated object references *within a batch*, so batch size changes compression as well as framing
-- [SerDeUtil.scala:55](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/SerDeUtil.scala#L55) — constructors registered for both `__builtin__` and `builtins`, the Python 2/3 split still present in the unpickler
-- [SerDeUtil.scala:118](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/SerDeUtil.scala#L118) — `pythonToJava(rdd, batched)`: the reverse direction, where the caller must know whether the stream was batched
+- [SerDeUtil.scala:82](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/SerDeUtil.scala#L82) — `AutoBatchedPickler`
+- [SerDeUtil.scala:97](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/SerDeUtil.scala#L97) — the whole adaptive rule: `< 1 MB` → `batch *= 2`, `> 10 MB` → `batch /= 2`. Not a config, and it adapts per partition from a cold start of 1
+- [SerDeUtil.scala:83](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/SerDeUtil.scala#L83) — `useMemo = true`: the pickler memoises repeated object references *within a batch*, so batch size changes compression as well as framing
+- [SerDeUtil.scala:55](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/SerDeUtil.scala#L55) — constructors registered for both `__builtin__` and `builtins`, the Python 2/3 split still present in the unpickler
+- [SerDeUtil.scala:118](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/SerDeUtil.scala#L118) — `pythonToJava(rdd, batched)`: the reverse direction, where the caller must know whether the stream was batched
 
 !!! info "This is the path Arrow replaced, and it still runs"
 
@@ -358,10 +358,10 @@ The **ReaderIterator.read** loop switches on a framing length: `>=0` → that ma
 
 **Anchor files:**
 
-- [StreamingPythonRunner.scala:43](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/StreamingPythonRunner.scala#L43) — the class
-- [StreamingPythonRunner.scala:63](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/StreamingPythonRunner.scala#L63) — `init()` returns the raw `(DataOutputStream, DataInputStream)` pair after a handshake
-- [StreamingPythonRunner.scala:74](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/StreamingPythonRunner.scala#L74) — `SPARK_CONNECT_LOCAL_URL`: the worker talks Connect back to the same JVM
-- [StreamingPythonRunner.scala:135](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/StreamingPythonRunner.scala#L135) — three distinct initialization failures: a communication exception, a **timeout**, and a non-zero response from Python
+- [StreamingPythonRunner.scala:43](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/StreamingPythonRunner.scala#L43) — the class
+- [StreamingPythonRunner.scala:63](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/StreamingPythonRunner.scala#L63) — `init()` returns the raw `(DataOutputStream, DataInputStream)` pair after a handshake
+- [StreamingPythonRunner.scala:74](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/StreamingPythonRunner.scala#L74) — `SPARK_CONNECT_LOCAL_URL`: the worker talks Connect back to the same JVM
+- [StreamingPythonRunner.scala:135](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/StreamingPythonRunner.scala#L135) — three distinct initialization failures: a communication exception, a **timeout**, and a non-zero response from Python
 
 !!! info "Why `foreachBatch` in Python can use the full DataFrame API"
 
@@ -379,11 +379,11 @@ The **ReaderIterator.read** loop switches on a framing length: `>=0` → that ma
 
 **Anchor files:**
 
-- [rdd.py:5104](https://github.com/apache/spark/blob/v4.2.0/python/pyspark/core/rdd.py#L5104) — `_prepare_for_python_RDD`
-- [rdd.py:5109](https://github.com/apache/spark/blob/v4.2.0/python/pyspark/core/rdd.py#L5109) — the threshold test, with the comment `# Default 1M`
-- [PythonUtils.scala:92](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonUtils.scala#L92) — `getBroadcastThreshold`, the Py4J accessor Python calls
-- [package.scala:2271](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/package.scala#L2271) — `spark.broadcast.UDFCompressionThreshold` (`1L * 1024 * 1024`, since 3.0.0)
-- [PythonWorkerUtils.scala:191](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonWorkerUtils.scala#L191) — `writePythonFunction`
+- [rdd.py:5104](https://github.com/apache/spark/blob/v4.2.1/python/pyspark/core/rdd.py#L5104) — `_prepare_for_python_RDD`
+- [rdd.py:5109](https://github.com/apache/spark/blob/v4.2.1/python/pyspark/core/rdd.py#L5109) — the threshold test, with the comment `# Default 1M`
+- [PythonUtils.scala:92](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonUtils.scala#L92) — `getBroadcastThreshold`, the Py4J accessor Python calls
+- [package.scala:2272](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/package.scala#L2272) — `spark.broadcast.UDFCompressionThreshold` (`1L * 1024 * 1024`, since 3.0.0)
+- [PythonWorkerUtils.scala:191](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonWorkerUtils.scala#L191) — `writePythonFunction`
 
 !!! info "Why a fat closure changes shape rather than just getting slower"
 
@@ -405,13 +405,13 @@ The **ReaderIterator.read** loop switches on a framing length: `>=0` → that ma
 
 **Anchor files:**
 
-- [PythonWorkerUtils.scala:43](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonWorkerUtils.scala#L43) — `writeUTF` / `writeBytes`, the framing every other call is built on
-- [PythonWorkerUtils.scala:73](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonWorkerUtils.scala#L73) — `writeTaskContext` (JSON, including `localProperties`)
-- [PythonWorkerUtils.scala:103](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonWorkerUtils.scala#L103) — `writeSparkFiles` (root dir scoped by `jobArtifactUUID`, then the `.zip`/`.egg` includes)
-- [PythonWorkerUtils.scala:125](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonWorkerUtils.scala#L125) — `writeBroadcasts`, the add/remove diff
-- [PythonWorkerUtils.scala:143](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonWorkerUtils.scala#L143) — `dataOut.writeLong(-bid - 1)`, the removal encoding
-- [PythonWorkerUtils.scala:147](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonWorkerUtils.scala#L147) — the `needsDecryptionServer` branch
-- [PythonWorkerUtils.scala:245](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonWorkerUtils.scala#L245) — `receiveAccumulatorUpdates`, the return leg
+- [PythonWorkerUtils.scala:43](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonWorkerUtils.scala#L43) — `writeUTF` / `writeBytes`, the framing every other call is built on
+- [PythonWorkerUtils.scala:73](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonWorkerUtils.scala#L73) — `writeTaskContext` (JSON, including `localProperties`)
+- [PythonWorkerUtils.scala:103](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonWorkerUtils.scala#L103) — `writeSparkFiles` (root dir scoped by `jobArtifactUUID`, then the `.zip`/`.egg` includes)
+- [PythonWorkerUtils.scala:125](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonWorkerUtils.scala#L125) — `writeBroadcasts`, the add/remove diff
+- [PythonWorkerUtils.scala:143](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonWorkerUtils.scala#L143) — `dataOut.writeLong(-bid - 1)`, the removal encoding
+- [PythonWorkerUtils.scala:147](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonWorkerUtils.scala#L147) — the `needsDecryptionServer` branch
+- [PythonWorkerUtils.scala:245](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonWorkerUtils.scala#L245) — `receiveAccumulatorUpdates`, the return leg
 
 **Configs:** `spark.io.encryption.enabled` (read via `env.serializerManager.encryptionEnabled`; the key itself is owned by the [config & security sweep](core-config-security.md)).
 
@@ -427,12 +427,12 @@ The **ReaderIterator.read** loop switches on a framing length: `>=0` → that ma
 
 **Anchor files:**
 
-- [PythonRunner.scala:432](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L432) — the barrier-only socket bind (UDS vs loopback)
-- [PythonRunner.scala:445](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L445) — the `accept-connections` daemon thread
-- [PythonRunner.scala:454](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L454) — 10 s handshake timeout, then `setSoTimeout(0)` at L460 for the call itself
-- [PythonRunner.scala:489](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L489) — task-completion listener closes the socket and deletes the UDS file
-- [PythonRunner.scala:553](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L553) — `barrierAndServe`, and the `SparkException` → plain-message reply at L570
-- [PythonRunner.scala:1090](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L1090) — `BarrierTaskContextMessageProtocol` (the two function ids, the success string, the unrecognized-function error)
+- [PythonRunner.scala:432](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L432) — the barrier-only socket bind (UDS vs loopback)
+- [PythonRunner.scala:445](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L445) — the `accept-connections` daemon thread
+- [PythonRunner.scala:454](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L454) — 10 s handshake timeout, then `setSoTimeout(0)` at L460 for the call itself
+- [PythonRunner.scala:489](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L489) — task-completion listener closes the socket and deletes the UDS file
+- [PythonRunner.scala:553](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L553) — `barrierAndServe`, and the `SparkException` → plain-message reply at L570
+- [PythonRunner.scala:1112](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L1112) — `BarrierTaskContextMessageProtocol` (the two function ids, the success string, the unrecognized-function error)
 
 !!! warning "A barrier failure reaches Python as a message, not an exception type"
 
@@ -452,11 +452,11 @@ The **ReaderIterator.read** loop switches on a framing length: `>=0` → that ma
 
 **Anchor files:**
 
-- [PythonRunner.scala:626](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L626) — `handleTimingData`
-- [PythonRunner.scala:651](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L651) — the four `metrics.get("python…")` adds
-- [PythonRunner.scala:657](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L657) — Python spill folded into `taskMetrics`
-- [PythonRunner.scala:194](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L194) — `metrics: Map[String, AccumulatorV2[Long, Long]]`, supplied by the caller
-- [shuffle.py:382](https://github.com/apache/spark/blob/v4.2.0/python/pyspark/shuffle.py#L382) — where those spill bytes are counted, on the Python side
+- [PythonRunner.scala:626](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L626) — `handleTimingData`
+- [PythonRunner.scala:651](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L651) — the four `metrics.get("python…")` adds
+- [PythonRunner.scala:657](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L657) — Python spill folded into `taskMetrics`
+- [PythonRunner.scala:194](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRunner.scala#L194) — `metrics: Map[String, AccumulatorV2[Long, Long]]`, supplied by the caller
+- [shuffle.py:382](https://github.com/apache/spark/blob/v4.2.1/python/pyspark/shuffle.py#L382) — where those spill bytes are counted, on the Python side
 
 !!! info "`metrics` is empty for RDD-path UDFs"
 
@@ -472,9 +472,9 @@ The **ReaderIterator.read** loop switches on a framing length: `>=0` → that ma
 
 **Anchor files:**
 
-- [PythonErrorUtils.scala:32](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonErrorUtils.scala#L32) — the object and its stated reason for existing
-- [PythonErrorUtils.scala:33](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonErrorUtils.scala#L33) — `getCondition`, with `getErrorClass` kept as an alias of the same method
-- [PythonErrorUtils.scala:37](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonErrorUtils.scala#L37) — `getBreakingChangeInfo`, the 4.x migration-hint channel
+- [PythonErrorUtils.scala:32](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonErrorUtils.scala#L32) — the object and its stated reason for existing
+- [PythonErrorUtils.scala:33](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonErrorUtils.scala#L33) — `getCondition`, with `getErrorClass` kept as an alias of the same method
+- [PythonErrorUtils.scala:37](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonErrorUtils.scala#L37) — `getBreakingChangeInfo`, the 4.x migration-hint channel
 
 **Maps to topics:** I3
 
@@ -486,10 +486,10 @@ The **ReaderIterator.read** loop switches on a framing length: `>=0` → that ma
 
 **Anchor files:**
 
-- [PythonPartitioner.scala:34](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonPartitioner.scala#L34) — the class, with the id-reuse caveat in its doc comment
-- [PythonPartitioner.scala:39](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonPartitioner.scala#L39) — `getPartition`: null → 0, `Long` key → `toInt` then modulo
-- [PythonPartitioner.scala:47](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonPartitioner.scala#L47) — `equals` on `(numPartitions, pyPartitionFunctionId)`
-- [PythonRDD.scala:163](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L163) — `PairwiseRDD`, which produces the `(Long, Array[Byte])` pairs it partitions
+- [PythonPartitioner.scala:34](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonPartitioner.scala#L34) — the class, with the id-reuse caveat in its doc comment
+- [PythonPartitioner.scala:39](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonPartitioner.scala#L39) — `getPartition`: null → 0, `Long` key → `toInt` then modulo
+- [PythonPartitioner.scala:47](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonPartitioner.scala#L47) — `equals` on `(numPartitions, pyPartitionFunctionId)`
+- [PythonRDD.scala:163](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L163) — `PairwiseRDD`, which produces the `(Long, Array[Byte])` pairs it partitions
 
 **Maps to topics:** I5, I4
 
@@ -503,10 +503,10 @@ The **ReaderIterator.read** loop switches on a framing length: `>=0` → that ma
 
 **Anchor files:**
 
-- [rdd.py:3971](https://github.com/apache/spark/blob/v4.2.0/python/pyspark/core/rdd.py#L3971) — `_memory_limit`, reading `spark.python.worker.memory`
-- [shuffle.py:175](https://github.com/apache/spark/blob/v4.2.0/python/pyspark/shuffle.py#L175) — `ExternalMerger`
-- [shuffle.py:471](https://github.com/apache/spark/blob/v4.2.0/python/pyspark/shuffle.py#L471) — `ExternalSorter`
-- [rdd.py:5320](https://github.com/apache/spark/blob/v4.2.0/python/pyspark/core/rdd.py#L5320) — `spark.python.profile` gating `profiler_collector.new_profiler`
+- [rdd.py:3971](https://github.com/apache/spark/blob/v4.2.1/python/pyspark/core/rdd.py#L3971) — `_memory_limit`, reading `spark.python.worker.memory`
+- [shuffle.py:175](https://github.com/apache/spark/blob/v4.2.1/python/pyspark/shuffle.py#L175) — `ExternalMerger`
+- [shuffle.py:471](https://github.com/apache/spark/blob/v4.2.1/python/pyspark/shuffle.py#L471) — `ExternalSorter`
+- [rdd.py:5320](https://github.com/apache/spark/blob/v4.2.1/python/pyspark/core/rdd.py#L5320) — `spark.python.profile` gating `profiler_collector.new_profiler`
 
 !!! warning "Three different Python memory limits, and only one of them is in the catalog"
 
@@ -528,14 +528,14 @@ The **ReaderIterator.read** loop switches on a framing length: `>=0` → that ma
 
 **Anchor files:**
 
-- [PythonRDD.scala:231](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L231) — `collectAndServe`, and `collectAndServeWithJobGroup` at L240 (the job-group/`interruptOnCancel` variant behind PySpark's job cancellation)
-- [PythonRDD.scala:211](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L211) — `runJob`, the partition-subset collect
-- [PythonRDD.scala:262](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L262) — `toLocalIteratorAndServe`, one job per partition
-- [PythonRDD.scala:284](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L284) — the request int; `0` from the client stops iteration
-- [PythonRDD.scala:311](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L311) — `out.writeInt(-1)` on failure, before the exception is re-thrown
-- [PythonRDD.scala:559](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L559) — `serveIterator`, the common exit
-- [PythonRDD.scala:1029](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L1029) — `PythonRDDServer`, and `PythonParallelizeServer` at L1042
-- [PythonRDD.scala:926](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L926) — `DechunkedInputStream`, which unwraps the length-chunked framing used for encrypted broadcast/parallelize payloads
+- [PythonRDD.scala:231](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L231) — `collectAndServe`, and `collectAndServeWithJobGroup` at L240 (the job-group/`interruptOnCancel` variant behind PySpark's job cancellation)
+- [PythonRDD.scala:211](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L211) — `runJob`, the partition-subset collect
+- [PythonRDD.scala:262](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L262) — `toLocalIteratorAndServe`, one job per partition
+- [PythonRDD.scala:284](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L284) — the request int; `0` from the client stops iteration
+- [PythonRDD.scala:311](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L311) — `out.writeInt(-1)` on failure, before the exception is re-thrown
+- [PythonRDD.scala:559](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L559) — `serveIterator`, the common exit
+- [PythonRDD.scala:1029](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L1029) — `PythonRDDServer`, and `PythonParallelizeServer` at L1042
+- [PythonRDD.scala:926](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L926) — `DechunkedInputStream`, which unwraps the length-chunked framing used for encrypted broadcast/parallelize payloads
 
 !!! warning "`collect()` materializes twice; `toLocalIterator` submits N jobs"
 
@@ -553,14 +553,14 @@ The **ReaderIterator.read** loop switches on a framing length: `>=0` → that ma
 
 **Anchor files:**
 
-- [PythonHadoopUtil.scala:37](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonHadoopUtil.scala#L37) — the `Converter` trait users implement
-- [PythonHadoopUtil.scala:43](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonHadoopUtil.scala#L43) — `getInstance`: reflective load, and a load failure is re-thrown, not defaulted
-- [PythonHadoopUtil.scala:64](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonHadoopUtil.scala#L64) — `WritableToJavaConverter`, the per-`Writable` unwrap table
-- [PythonHadoopUtil.scala:86](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonHadoopUtil.scala#L86) — the erasure caveat: `ArrayWritable` always becomes a Python tuple, never a typed array
-- [PythonHadoopUtil.scala:118](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonHadoopUtil.scala#L118) — `JavaToWritableConverter`, whose `convertToWritable` **throws** on any type it does not know
-- [PythonRDD.scala:382](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L382) — `sequenceFile`; `newAPIHadoopFile` L408, `newAPIHadoopRDD` L435, `hadoopFile` L477, `hadoopRDD` L504
-- [PythonRDD.scala:642](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L642) — `saveAsSequenceFile`; `saveAsHadoopFile` L661, `saveAsNewAPIHadoopFile` L692, `saveAsHadoopDataset` L720
-- [PythonRDD.scala:593](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L593) — `inferKeyValueTypes`, used when the caller names no classes
+- [PythonHadoopUtil.scala:37](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonHadoopUtil.scala#L37) — the `Converter` trait users implement
+- [PythonHadoopUtil.scala:43](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonHadoopUtil.scala#L43) — `getInstance`: reflective load, and a load failure is re-thrown, not defaulted
+- [PythonHadoopUtil.scala:64](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonHadoopUtil.scala#L64) — `WritableToJavaConverter`, the per-`Writable` unwrap table
+- [PythonHadoopUtil.scala:86](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonHadoopUtil.scala#L86) — the erasure caveat: `ArrayWritable` always becomes a Python tuple, never a typed array
+- [PythonHadoopUtil.scala:118](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonHadoopUtil.scala#L118) — `JavaToWritableConverter`, whose `convertToWritable` **throws** on any type it does not know
+- [PythonRDD.scala:382](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L382) — `sequenceFile`; `newAPIHadoopFile` L408, `newAPIHadoopRDD` L435, `hadoopFile` L477, `hadoopRDD` L504
+- [PythonRDD.scala:642](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L642) — `saveAsSequenceFile`; `saveAsHadoopFile` L661, `saveAsNewAPIHadoopFile` L692, `saveAsHadoopDataset` L720
+- [PythonRDD.scala:593](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonRDD.scala#L593) — `inferKeyValueTypes`, used when the caller names no classes
 
 **Maps to topics:** [] — proposed as **I37**. `saveAsHadoopDataset` also makes this the only place in the group that touches the output-commit machinery the [execution-engine sweep](core-execution-engine.md) covers.
 
@@ -625,8 +625,8 @@ print(len(sel)); [print(k) for k in sel]
 
 | Config | Where it is read | Why it is invisible |
 |---|---|---|
-| `spark.python.worker.memory` (default `512m`) | [rdd.py:3971](https://github.com/apache/spark/blob/v4.2.0/python/pyspark/core/rdd.py#L3971) → `ExternalMerger` spill budget | a bare `_conf.get(...)` string lookup on the Python side; no `ConfigEntry` exists |
-| `spark.python.profile` | [rdd.py:5320](https://github.com/apache/spark/blob/v4.2.0/python/pyspark/core/rdd.py#L5320) | same — Python-only, gates the cProfile UDF profiler |
+| `spark.python.worker.memory` (default `512m`) | [rdd.py:3971](https://github.com/apache/spark/blob/v4.2.1/python/pyspark/core/rdd.py#L3971) → `ExternalMerger` spill budget | a bare `_conf.get(...)` string lookup on the Python side; no `ConfigEntry` exists |
+| `spark.python.profile` | [rdd.py:5320](https://github.com/apache/spark/blob/v4.2.1/python/pyspark/core/rdd.py#L5320) | same — Python-only, gates the cProfile UDF profiler |
 | `spark.io.encryption.enabled` | `PythonWorkerUtils.writeBroadcasts` via `serializerManager.encryptionEnabled` | in the catalog, but under the security prefix; owned by [config-security](core-config-security.md) |
 
 Env-var-only switches with no config key at all, worth knowing because they change behaviour silently: `PYSPARK_SPARK_SESSION_UUID` (gates worker log capture), `PYSPARK_UDS_MODE` (the UDS default), `SPARK_CONNECT_MODE`, `SPARK_HIDE_TRACEBACK` / `SPARK_SIMPLIFIED_TRACEBACK`, `SPARK_PREFER_IPV6`.

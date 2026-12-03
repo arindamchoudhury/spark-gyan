@@ -1,6 +1,6 @@
 ---
 subsystem: connector/profiler
-spark_version: "4.2.0"
+spark_version: "4.2.1"
 swept_at: 2026-07-27
 group: async-profiler
 all_groups: [async-profiler]
@@ -66,10 +66,10 @@ returns a driver plugin and an executor plugin; each independently decides wheth
 
 **Anchor files:**
 
-- [ProfilerPlugin.scala:32](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/ProfilerPlugin.scala#L32) — the plugin, four lines: `driverPlugin()` and `executorPlugin()`
-- [ProfilerPlugin.scala:45](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/ProfilerPlugin.scala#L45) — `ProfilerDriverPlugin.init`, gated on `spark.profiler.driver.enabled` (**false**), returning an empty extra-conf map
-- [ProfilerPlugin.scala:75](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/ProfilerPlugin.scala#L75) — `ProfilerExecutorPlugin.init`, gated on `spark.profiler.executor.enabled` (**false**) *and* the sampling draw below
-- [ProfilerPlugin.scala:58](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/ProfilerPlugin.scala#L58) and [:91](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/ProfilerPlugin.scala#L91) — both `shutdown()` methods null-check the profiler, because it is only constructed when enabled and selected
+- [ProfilerPlugin.scala:32](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/ProfilerPlugin.scala#L32) — the plugin, four lines: `driverPlugin()` and `executorPlugin()`
+- [ProfilerPlugin.scala:45](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/ProfilerPlugin.scala#L45) — `ProfilerDriverPlugin.init`, gated on `spark.profiler.driver.enabled` (**false**), returning an empty extra-conf map
+- [ProfilerPlugin.scala:75](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/ProfilerPlugin.scala#L75) — `ProfilerExecutorPlugin.init`, gated on `spark.profiler.executor.enabled` (**false**) *and* the sampling draw below
+- [ProfilerPlugin.scala:58](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/ProfilerPlugin.scala#L58) and [:91](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/ProfilerPlugin.scala#L91) — both `shutdown()` methods null-check the profiler, because it is only constructed when enabled and selected
 
 !!! info "Driver and executor profiling are independent switches"
 
@@ -92,10 +92,10 @@ arithmetic in that line has two consequences worth knowing before you trust the 
 
 **Anchor files:**
 
-- [ProfilerPlugin.scala:80](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/ProfilerPlugin.scala#L80) — reading the fraction, validated into `[0, 1]` by the config builder ([package.scala:44](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/package.scala#L44))
-- [ProfilerPlugin.scala:81](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/ProfilerPlugin.scala#L81) — the draw itself: `if (rand.nextInt(100) * 0.01 < executorProfilerFraction)`
-- [ProfilerPlugin.scala:73](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/ProfilerPlugin.scala#L73) — `new Random(System.currentTimeMillis())`, constructed per executor-plugin instance
-- [ProfilerPlugin.scala:82](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/ProfilerPlugin.scala#L82) — a selected executor logs `Executor id N selected for profiling`; an unselected one logs **nothing**
+- [ProfilerPlugin.scala:80](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/ProfilerPlugin.scala#L80) — reading the fraction, validated into `[0, 1]` by the config builder ([package.scala:44](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/package.scala#L44))
+- [ProfilerPlugin.scala:81](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/ProfilerPlugin.scala#L81) — the draw itself: `if (rand.nextInt(100) * 0.01 < executorProfilerFraction)`
+- [ProfilerPlugin.scala:73](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/ProfilerPlugin.scala#L73) — `new Random(System.currentTimeMillis())`, constructed per executor-plugin instance
+- [ProfilerPlugin.scala:82](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/ProfilerPlugin.scala#L82) — a selected executor logs `Executor id N selected for profiling`; an unselected one logs **nothing**
 
 !!! warning "The fraction is quantised to whole percent, with a floor"
 
@@ -133,11 +133,11 @@ live JVM. Everything after that is command strings.
 
 **Anchor files:**
 
-- [SparkAsyncProfiler.scala:35](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L35) — the class, constructed with the conf and the executor id
-- [SparkAsyncProfiler.scala:70](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L70) — the load: `if (AsyncProfilerLoader.isSupported) … else null`, wrapped in an `Option`
-- [SparkAsyncProfiler.scala:67](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L67) — the extraction directory, created under `Utils.getLocalDir(conf)` so it follows Spark's local-dir configuration rather than `/tmp`
-- [SparkAsyncProfiler.scala:47](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L47) — the file name: `profile-$executorId.jfr` on the driver, `profile-exec-$executorId.jfr` on an executor, discriminated by `SparkContext.isDriver`
-- [SparkAsyncProfiler.scala:89](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L89) — `start()`'s catch arms: an `IllegalArgumentException`/`IllegalStateException`/`IOException` from the native code logs `Profiling aborted…` at ERROR; anything else logs at WARN. **Nothing is rethrown**
+- [SparkAsyncProfiler.scala:35](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L35) — the class, constructed with the conf and the executor id
+- [SparkAsyncProfiler.scala:70](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L70) — the load: `if (AsyncProfilerLoader.isSupported) … else null`, wrapped in an `Option`
+- [SparkAsyncProfiler.scala:67](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L67) — the extraction directory, created under `Utils.getLocalDir(conf)` so it follows Spark's local-dir configuration rather than `/tmp`
+- [SparkAsyncProfiler.scala:47](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L47) — the file name: `profile-$executorId.jfr` on the driver, `profile-exec-$executorId.jfr` on an executor, discriminated by `SparkContext.isDriver`
+- [SparkAsyncProfiler.scala:89](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L89) — `start()`'s catch arms: an `IllegalArgumentException`/`IllegalStateException`/`IOException` from the native code logs `Profiling aborted…` at ERROR; anything else logs at WARN. **Nothing is rethrown**
 
 !!! warning "An unsupported platform is a silent no-op"
 
@@ -168,9 +168,9 @@ handed to the native agent. Reading them tells you exactly what Spark does and d
 
 **Anchor files:**
 
-- [SparkAsyncProfiler.scala:53](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L53) — `start`, `stop`, `dump` and `resume`, each `"<verb>,$profilerOptions,file=$profilerLocalDir/$profileFile"`
-- [package.scala:63](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/package.scala#L63) — the default arguments: **`event=wall,interval=10ms,alloc=2m,lock=10ms,chunktime=300s`**
-- [package.scala:55](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/package.scala#L55) — `spark.profiler.localDir`, defaulting to `.` (the executor's working directory)
+- [SparkAsyncProfiler.scala:53](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L53) — `start`, `stop`, `dump` and `resume`, each `"<verb>,$profilerOptions,file=$profilerLocalDir/$profileFile"`
+- [package.scala:63](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/package.scala#L63) — the default arguments: **`event=wall,interval=10ms,alloc=2m,lock=10ms,chunktime=300s`**
+- [package.scala:55](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/package.scala#L55) — `spark.profiler.localDir`, defaulting to `.` (the executor's working directory)
 - The README's config table documents that start/stop/format/output-file arguments "do not have to be specified" — Spark supplies them, and you supply everything else
 
 !!! info "The default profile is wall-clock, not CPU"
@@ -210,14 +210,14 @@ available bytes in 8 MB blocks → `finishWriting()` shuts the pool down and cal
 
 **Anchor files:**
 
-- [SparkAsyncProfiler.scala:115](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L115) — `startWriting`, a no-op unless `spark.profiler.dfsDir` is set
-- [SparkAsyncProfiler.scala:121](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L121) — `scheduleWithFixedDelay` on a single daemon thread named `profilerOutputThread`
-- [SparkAsyncProfiler.scala:174](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L174) — the stop/dump/resume cycle, with the comment that states the trade-off outright: *"This is not ideal as we miss the events while the file is being dumped, but that is the only way to make sure that the chunk of data we are copying to dfs is in a consistent state."*
-- [SparkAsyncProfiler.scala:151](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L151) — the writer **blocks in a `Thread.sleep(1000)` loop until `spark.app.id` exists**, because the driver plugin initialises before the application id is assigned ([:43](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L43) says so)
-- [SparkAsyncProfiler.scala:155](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L155) — the output path: `dfsDir/{appId}[_{attemptId}]/profile-exec-N.jfr`, via `Utils.nameForAppAndAttempt`
-- [SparkAsyncProfiler.scala:58](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L58) — directory permissions **770** and file permissions **660**, created with `FileSystem.mkdirs(fs, path, perms)` rather than the plain form, citing SPARK-30860: *"use the class method to avoid the umask causing permission issues"*
-- [SparkAsyncProfiler.scala:60](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L60) — `UPLOAD_SIZE = 8 MB`, and at [:63](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L63) an 8 MB `dataBuffer` allocated **per profiler instance**, for the life of the executor
-- [SparkAsyncProfiler.scala:189](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L189) — every failure in the copy path is logged and swallowed; a chunk that fails to write is simply missing
+- [SparkAsyncProfiler.scala:115](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L115) — `startWriting`, a no-op unless `spark.profiler.dfsDir` is set
+- [SparkAsyncProfiler.scala:121](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L121) — `scheduleWithFixedDelay` on a single daemon thread named `profilerOutputThread`
+- [SparkAsyncProfiler.scala:174](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L174) — the stop/dump/resume cycle, with the comment that states the trade-off outright: *"This is not ideal as we miss the events while the file is being dumped, but that is the only way to make sure that the chunk of data we are copying to dfs is in a consistent state."*
+- [SparkAsyncProfiler.scala:151](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L151) — the writer **blocks in a `Thread.sleep(1000)` loop until `spark.app.id` exists**, because the driver plugin initialises before the application id is assigned ([:43](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L43) says so)
+- [SparkAsyncProfiler.scala:155](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L155) — the output path: `dfsDir/{appId}[_{attemptId}]/profile-exec-N.jfr`, via `Utils.nameForAppAndAttempt`
+- [SparkAsyncProfiler.scala:58](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L58) — directory permissions **770** and file permissions **660**, created with `FileSystem.mkdirs(fs, path, perms)` rather than the plain form, citing SPARK-30860: *"use the class method to avoid the umask causing permission issues"*
+- [SparkAsyncProfiler.scala:60](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L60) — `UPLOAD_SIZE = 8 MB`, and at [:63](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L63) an 8 MB `dataBuffer` allocated **per profiler instance**, for the life of the executor
+- [SparkAsyncProfiler.scala:189](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L189) — every failure in the copy path is logged and swallowed; a chunk that fails to write is simply missing
 
 !!! warning "Every DFS sync creates a blind spot in the profile"
 
@@ -250,10 +250,10 @@ cluster manager that reclaims containers eagerly, that is not guaranteed.
 
 **Anchor files:**
 
-- [SparkAsyncProfiler.scala:97](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L97) — `stop()`: execute the stop command, then `finishWriting()`
-- [SparkAsyncProfiler.scala:198](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L198) — `finishWriting`: shut the pool down, **wait up to 30 seconds**, flush a final chunk, close both streams
-- [SparkAsyncProfiler.scala:209](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L209) — an `InterruptedException` re-sets the interrupt flag and gives up on the flush
-- [ProfilerPlugin.scala:58](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/ProfilerPlugin.scala#L58) / [:91](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/ProfilerPlugin.scala#L91) — the two `shutdown()` hooks the plugin container calls, covered from the container side by the [core monitoring sweep](core-monitoring.md)
+- [SparkAsyncProfiler.scala:97](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L97) — `stop()`: execute the stop command, then `finishWriting()`
+- [SparkAsyncProfiler.scala:198](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L198) — `finishWriting`: shut the pool down, **wait up to 30 seconds**, flush a final chunk, close both streams
+- [SparkAsyncProfiler.scala:209](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L209) — an `InterruptedException` re-sets the interrupt flag and gives up on the flush
+- [ProfilerPlugin.scala:58](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/ProfilerPlugin.scala#L58) / [:91](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/ProfilerPlugin.scala#L91) — the two `shutdown()` hooks the plugin container calls, covered from the container side by the [core monitoring sweep](core-monitoring.md)
 
 !!! warning "On Kubernetes, set `spark.kubernetes.executor.deleteOnTermination=false`"
 
@@ -279,10 +279,10 @@ config change.
 
 **Anchor files:**
 
-- [pom.xml](https://github.com/apache/spark/blob/v4.2.0/pom.xml) — `connector/profiler` sits inside the **`jvm-profiler` Maven profile**, so a default `mvn package` does not build it
-- [project/SparkBuild.scala:74](https://github.com/apache/spark/blob/v4.2.0/project/SparkBuild.scala#L74) — in SBT it is in `optionallyEnabledProjects`, alongside `kubernetes`, `yarn`, `ganglia-lgpl` and `streaming-kinesis-asl`
-- [connector/profiler/pom.xml](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/pom.xml) — `me.bechberger:ap-loader-all` at **`provided`** scope, so the multi-platform native bundle is *not* packaged into the module jar
-- [README.md](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/README.md) — the build commands (`-Pjvm-profiler`), the platform support list, the required JVM flags and a complete `spark-submit` example
+- [pom.xml](https://github.com/apache/spark/blob/v4.2.1/pom.xml) — `connector/profiler` sits inside the **`jvm-profiler` Maven profile**, so a default `mvn package` does not build it
+- [project/SparkBuild.scala:74](https://github.com/apache/spark/blob/v4.2.1/project/SparkBuild.scala#L74) — in SBT it is in `optionallyEnabledProjects`, alongside `kubernetes`, `yarn`, `ganglia-lgpl` and `streaming-kinesis-asl`
+- [connector/profiler/pom.xml](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/pom.xml) — `me.bechberger:ap-loader-all` at **`provided`** scope, so the multi-platform native bundle is *not* packaged into the module jar
+- [README.md](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/README.md) — the build commands (`-Pjvm-profiler`), the platform support list, the required JVM flags and a complete `spark-submit` example
 
 !!! warning "Three things must line up before a single sample is taken"
 
@@ -308,7 +308,7 @@ config change.
 ## Breadth check 1 — the config slice
 
 `connector/profiler` has **7 configs in the catalog**, all added in **4.0.0**, and all seven are
-declared in one file — [package.scala](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/package.scala).
+declared in one file — [package.scala](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/package.scala).
 This is the only group in the map where the config surface can be verified by reading a single
 78-line file, so the usual namespace-slice caveat does not apply. Every key is attributed above:
 
@@ -325,7 +325,7 @@ This is the only group in the map where the config surface can be verified by re
 Grepping the module for reads confirms all seven are consumed within it and that it reads **no
 other config by name** — `spark.local.dir` reaches it indirectly through `Utils.getLocalDir`, and
 `spark.app.id` / `spark.app.attempt.id` are read with `conf.getOption` rather than a typed entry
-([SparkAsyncProfiler.scala:44](https://github.com/apache/spark/blob/v4.2.0/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L44)).
+([SparkAsyncProfiler.scala:44](https://github.com/apache/spark/blob/v4.2.1/connector/profiler/src/main/scala/org/apache/spark/profiler/SparkAsyncProfiler.scala#L44)).
 
 !!! info "`spark.profiler.*`, not `spark.executor.profiler.*`"
 

@@ -1,6 +1,6 @@
 ---
 subsystem: sql/catalyst
-spark_version: "4.2.0"
+spark_version: "4.2.1"
 swept_at: 2026-07-25
 group: planner
 all_groups: [analysis, optimizer, planner, expressions, types-parser, framework]
@@ -58,12 +58,12 @@ its children will be executed.
 
 **Anchor files:**
 
-- [QueryPlanner.scala:29](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/QueryPlanner.scala#L29) — `GenericStrategy`, with `planLater` as a `protected` method subclasses call
-- [QueryPlanner.scala:55](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/QueryPlanner.scala#L55) — `QueryPlanner`, whose entire contract is `strategies`, `collectPlaceholders` and `prunePlans`
-- [QueryPlanner.scala:59](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/QueryPlanner.scala#L59) — `plan` returns an **`Iterator`**, not a plan: candidates are produced lazily and the caller takes what it wants
-- [QueryPlanner.scala:63](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/QueryPlanner.scala#L63) — strategy order is significant: the first strategy that matches contributes its candidate first
-- [QueryPlanner.scala:75](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/QueryPlanner.scala#L75) — the placeholder fold, which is a **cartesian product**: N placeholders each with M candidate sub-plans yields Mᴺ combinations
-- [QueryPlanner.scala:60](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/QueryPlanner.scala#L60) — the in-source `// Obviously a lot to do here still...`, unchanged for years and the honest summary of how much cost-based choice happens here
+- [QueryPlanner.scala:29](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/QueryPlanner.scala#L29) — `GenericStrategy`, with `planLater` as a `protected` method subclasses call
+- [QueryPlanner.scala:55](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/QueryPlanner.scala#L55) — `QueryPlanner`, whose entire contract is `strategies`, `collectPlaceholders` and `prunePlans`
+- [QueryPlanner.scala:59](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/QueryPlanner.scala#L59) — `plan` returns an **`Iterator`**, not a plan: candidates are produced lazily and the caller takes what it wants
+- [QueryPlanner.scala:63](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/QueryPlanner.scala#L63) — strategy order is significant: the first strategy that matches contributes its candidate first
+- [QueryPlanner.scala:75](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/QueryPlanner.scala#L75) — the placeholder fold, which is a **cartesian product**: N placeholders each with M candidate sub-plans yields Mᴺ combinations
+- [QueryPlanner.scala:60](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/QueryPlanner.scala#L60) — the in-source `// Obviously a lot to do here still...`, unchanged for years and the honest summary of how much cost-based choice happens here
 
 !!! info "Spark plans by taking the first candidate, not the best one"
 
@@ -96,16 +96,16 @@ tree walk. This is where the shape-recognition logic that decides what a join or
 
 **Anchor files:**
 
-- [patterns.scala:175](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/patterns.scala#L175) — `ExtractEquiJoinKeys`, the extractor behind every join strategy
-- [patterns.scala:194](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/patterns.scala#L194) — an `EqualTo` with **no references on one side** is not a join key: `a.id = 5` is a filter, not an equi-join predicate
-- [patterns.scala:195](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/patterns.scala#L195) — keys are matched in both orders, so `a.k = b.k` and `b.k = a.k` are the same join
-- [patterns.scala:179](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/patterns.scala#L179) — the returned `otherCondition` is the residual, *not* the original condition — a distinction that has caused bugs in downstream rules
-- [patterns.scala:132](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/patterns.scala#L132) — `ScanOperation`: collapses projects and filters above a relation into "final projects, filters to keep, filters to push down"
-- [patterns.scala:140](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/patterns.scala#L140) — the nondeterminism rule: only the bottom-most filter can be pushed once a nondeterministic filter is in the stack
-- [patterns.scala:288](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/patterns.scala#L288) — `PhysicalAggregation`, which separates grouping expressions, aggregate expressions and result expressions — the split the [analysis sweep](sql-catalyst-analysis.md) shows `RewriteWithExpression` reusing
-- [patterns.scala:361](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/patterns.scala#L361) — `PhysicalWindow`
-- [patterns.scala:390](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/patterns.scala#L390) — `ExtractSingleColumnNullAwareAntiJoin`, the special case behind `NOT IN` with nulls
-- [patterns.scala:435](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/patterns.scala#L435) — `GroupBasedRowLevelOperation` and, at :461, `DeltaBasedRowLevelOperation`: the planner-side counterpart of the MERGE/UPDATE/DELETE rewrite the [analysis sweep](sql-catalyst-analysis.md) traces
+- [patterns.scala:175](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/patterns.scala#L175) — `ExtractEquiJoinKeys`, the extractor behind every join strategy
+- [patterns.scala:194](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/patterns.scala#L194) — an `EqualTo` with **no references on one side** is not a join key: `a.id = 5` is a filter, not an equi-join predicate
+- [patterns.scala:195](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/patterns.scala#L195) — keys are matched in both orders, so `a.k = b.k` and `b.k = a.k` are the same join
+- [patterns.scala:179](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/patterns.scala#L179) — the returned `otherCondition` is the residual, *not* the original condition — a distinction that has caused bugs in downstream rules
+- [patterns.scala:132](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/patterns.scala#L132) — `ScanOperation`: collapses projects and filters above a relation into "final projects, filters to keep, filters to push down"
+- [patterns.scala:140](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/patterns.scala#L140) — the nondeterminism rule: only the bottom-most filter can be pushed once a nondeterministic filter is in the stack
+- [patterns.scala:288](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/patterns.scala#L288) — `PhysicalAggregation`, which separates grouping expressions, aggregate expressions and result expressions — the split the [analysis sweep](sql-catalyst-analysis.md) shows `RewriteWithExpression` reusing
+- [patterns.scala:361](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/patterns.scala#L361) — `PhysicalWindow`
+- [patterns.scala:390](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/patterns.scala#L390) — `ExtractSingleColumnNullAwareAntiJoin`, the special case behind `NOT IN` with nulls
+- [patterns.scala:435](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/planning/patterns.scala#L435) — `GroupBasedRowLevelOperation` and, at :461, `DeltaBasedRowLevelOperation`: the planner-side counterpart of the MERGE/UPDATE/DELETE rewrite the [analysis sweep](sql-catalyst-analysis.md) traces
 
 !!! info "`ExtractEquiJoinKeys` is why a join with no equality is a different animal"
 
@@ -130,14 +130,14 @@ of DSv2 — deliberately split, with the 87 physical exec files in `sql/core`.
 
 **Anchor files:**
 
-- [DataSourceV2Relation.scala:109](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/execution/datasources/v2/DataSourceV2Relation.scala#L109) — `DataSourceV2Relation`: the table *before* a scan is built
-- [DataSourceV2Relation.scala:164](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/execution/datasources/v2/DataSourceV2Relation.scala#L164) — `DataSourceV2ScanRelation`: after, carrying the concrete `Scan`
-- [DataSourceV2Relation.scala:86](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/execution/datasources/v2/DataSourceV2Relation.scala#L86) — `computeStats` asks the connector via `SupportsReportStatistics`; a connector that does not implement it gets the default estimate, which is what starves the CBO
-- [DataSourceV2Relation.scala:233](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/execution/datasources/v2/DataSourceV2Relation.scala#L233) — `StreamingDataSourceV2Relation`, the streaming counterpart
-- [DataSourceV2Relation.scala:121](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/execution/datasources/v2/DataSourceV2Relation.scala#L121) — `newInstance()`, the `MultiInstanceRelation` contract that makes self-joins on a V2 table work
-- [DataSourceV2Implicits.scala:32](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/execution/datasources/v2/DataSourceV2Implicits.scala#L32) — `TableHelper`: `asReadable` / `asWritable` / `asPartitionable`, each throwing a typed error when the table lacks the mixin
-- [DataSourceV2Implicits.scala:100](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/execution/datasources/v2/DataSourceV2Implicits.scala#L100) — `supports(capability)`: the whole DSv2 capability model is a `Set[TableCapability]` lookup
-- [ChangelogTable.scala](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/execution/datasources/v2/ChangelogTable.scala) — the CDC read table
+- [DataSourceV2Relation.scala:109](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/execution/datasources/v2/DataSourceV2Relation.scala#L109) — `DataSourceV2Relation`: the table *before* a scan is built
+- [DataSourceV2Relation.scala:164](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/execution/datasources/v2/DataSourceV2Relation.scala#L164) — `DataSourceV2ScanRelation`: after, carrying the concrete `Scan`
+- [DataSourceV2Relation.scala:86](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/execution/datasources/v2/DataSourceV2Relation.scala#L86) — `computeStats` asks the connector via `SupportsReportStatistics`; a connector that does not implement it gets the default estimate, which is what starves the CBO
+- [DataSourceV2Relation.scala:233](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/execution/datasources/v2/DataSourceV2Relation.scala#L233) — `StreamingDataSourceV2Relation`, the streaming counterpart
+- [DataSourceV2Relation.scala:121](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/execution/datasources/v2/DataSourceV2Relation.scala#L121) — `newInstance()`, the `MultiInstanceRelation` contract that makes self-joins on a V2 table work
+- [DataSourceV2Implicits.scala:32](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/execution/datasources/v2/DataSourceV2Implicits.scala#L32) — `TableHelper`: `asReadable` / `asWritable` / `asPartitionable`, each throwing a typed error when the table lacks the mixin
+- [DataSourceV2Implicits.scala:100](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/execution/datasources/v2/DataSourceV2Implicits.scala#L100) — `supports(capability)`: the whole DSv2 capability model is a `Set[TableCapability]` lookup
+- [ChangelogTable.scala](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/execution/datasources/v2/ChangelogTable.scala) — the CDC read table
 
 !!! info "A connector's capabilities are declared, not inferred"
 
@@ -162,11 +162,11 @@ answerable rather than a guess, and it is the source of the timings the SQL tab 
 
 **Anchor files:**
 
-- [QueryPlanningTracker.scala:40](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/QueryPlanningTracker.scala#L40) — the four phase names: `parsing`, `analysis`, `optimization`, `planning`
-- [QueryPlanningTracker.scala:127](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/QueryPlanningTracker.scala#L127) — the tracker, holding a `rulesMap` of per-rule summaries
-- [QueryPlanningTracker.scala:146](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/QueryPlanningTracker.scala#L146) — `measurePhase`, the wrapper each phase is run inside
-- [QueryPlanningTracker.scala:223](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/QueryPlanningTracker.scala#L223) — `topRulesByTime(k)`, a bounded priority queue — the direct answer to "which optimizer rule is slow on my query"
-- [QueryPlanningTracker.scala:96](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/QueryPlanningTracker.scala#L96) — `QueryPlanningTrackerCallback`, the hook Spark Connect and instrumentation use
+- [QueryPlanningTracker.scala:40](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/QueryPlanningTracker.scala#L40) — the four phase names: `parsing`, `analysis`, `optimization`, `planning`
+- [QueryPlanningTracker.scala:127](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/QueryPlanningTracker.scala#L127) — the tracker, holding a `rulesMap` of per-rule summaries
+- [QueryPlanningTracker.scala:146](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/QueryPlanningTracker.scala#L146) — `measurePhase`, the wrapper each phase is run inside
+- [QueryPlanningTracker.scala:223](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/QueryPlanningTracker.scala#L223) — `topRulesByTime(k)`, a bounded priority queue — the direct answer to "which optimizer rule is slow on my query"
+- [QueryPlanningTracker.scala:96](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/QueryPlanningTracker.scala#L96) — `QueryPlanningTrackerCallback`, the hook Spark Connect and instrumentation use
 
 !!! info "Four phases, and `planning` is usually the smallest"
 

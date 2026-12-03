@@ -1,7 +1,7 @@
 # Chapter 01 — Introduction to Spark
 
 > *Learning-path topic: B1 (Beginner)*
-> *Written: 2026-06-05 · Revised: 2026-08-10 · Spark 4.2.0 / Python 3.10+*
+> *Written: 2026-06-05 · Revised: 2026-08-10 · re-verified against 4.2.1 on 2026-12-03 · Spark 4.2.1 / Python 3.10+*
 
 ---
 
@@ -269,6 +269,8 @@ The 2010 paper describes a research prototype. Everything a reader uses today �
 | 2025-05-23 | **Spark 4.0.0** — ANSI mode on by default, Spark Connect enabled in its own distribution, the `VARIANT` type, the Python Data Source API |
 | 2025-12-16 | **Spark 4.1.0** |
 | 2026-07-14 | **Spark 4.2.0** — native geospatial types, Change Data Capture, Arrow-optimized Python UDFs on by default |
+| 2026-10-27 | **Spark 4.2.1** — a maintenance release, listed because two of its fixes change a default: `spark.redaction.regex` now also matches `credential`, and the web UI's kill endpoints require a CSRF token |
+| 2026-10-30 | **Spark 4.3.0** — the first release on the new quarterly cadence. Not covered by this book; every chapter here is written against the 4.2 line |
 
 Three of these turns matter more than the rest.
 
@@ -276,7 +278,7 @@ Three of these turns matter more than the rest.
 
 **Spark 2.0 unified the entry point.** Before it, `SparkContext`, `SQLContext`, and `HiveContext` were separate objects with overlapping responsibilities. `SparkSession` replaced all three. Old tutorials still open with `sc = SparkContext(...)`; that is the pre-2.0 idiom. **Chapter 04 (B2 — SparkSession and Entry Points)** covers what `getOrCreate()` actually returns and how a session is configured.
 
-**Spark 4.0 changed the defaults.** ANSI mode means a numeric overflow or a division by zero raises an error instead of silently returning `null`. The config is `spark.sql.ansi.enabled` — added in 3.0.0 with default `false`, flipped to `true` in 4.0. In 4.2.0 the default is computed from the environment: it is `true` unless `SPARK_ANSI_SQL_MODE` is set to `false`. Code written against Spark 3.x that relied on silent nulls will now fail loudly. That is the intended behavior, not a regression.
+**Spark 4.0 changed the defaults.** ANSI mode means a numeric overflow or a division by zero raises an error instead of silently returning `null`. The config is `spark.sql.ansi.enabled` — added in 3.0.0 with default `false`, flipped to `true` in 4.0. From 4.2.0 the default is computed from the environment: it is `true` unless `SPARK_ANSI_SQL_MODE` is set to `false`. Code written against Spark 3.x that relied on silent nulls will now fail loudly. That is the intended behavior, not a regression.
 
 ---
 
@@ -290,7 +292,7 @@ Spark itself is written in Scala and runs on the JVM. It exposes four language A
 - **R (SparkR / sparklyr)** — smallest surface area, least active
 - **SQL** — not a client library but a first-class dialect; `spark.sql("SELECT …")` returns a DataFrame identical to one built through the Python API
 
-Spark 4.2.0 requires **Java 17 or later**, **Scala 2.13**, and **Python 3.10 or later** (3.10 through 3.14 are declared supported).
+Spark 4.2.1 requires **Java 17 or later**, **Scala 2.13**, and **Python 3.10 or later** (3.10 through 3.14 are declared supported) — unchanged from 4.2.0, re-checked at tag `v4.2.1` in `pom.xml` (`java.version` 17, `scala.version` 2.13.18) and `python/packaging/classic/setup.py` (`python_requires=">=3.10"`).
 
 The important point for a Python user is where the language boundary actually sits. A PySpark DataFrame operation does not process data in Python. `df.filter(F.col("x") > 10)` builds a Catalyst expression tree in the JVM and returns immediately; the rows are read, filtered, and written entirely inside JVM executors. Python holds a handle to a plan, not to data. So DataFrame code in Python runs at the same speed as the equivalent Scala code — the optimizer sees the same tree either way.
 
@@ -440,7 +442,7 @@ Spark is genuinely excellent for large-scale distributed batch processing, itera
 
 5. **Extend** — The chapter claims lineage removes the need to replicate intermediate results. Find the failure mode where lineage-based recovery is *more* expensive than a replica would have been, and describe what Spark offers to escape it. (Hint: consider a lineage chain a hundred stages long, and see **Chapter 17 (I25 — Caching and Persistence)**.)
 
-6. **Extend** — `spark.sql.ansi.enabled` flipped to `true` in Spark 4.0. Find one expression that returns `null` under Spark 3.5 and raises an error under 4.2.0, and decide whether the new behavior would have caught a bug or broken a pipeline in work you have done.
+6. **Extend** — `spark.sql.ansi.enabled` flipped to `true` in Spark 4.0. Find one expression that returns `null` under Spark 3.5 and raises an error under 4.2.x, and decide whether the new behavior would have caught a bug or broken a pipeline in work you have done.
 
 ---
 
@@ -468,7 +470,8 @@ Spark is genuinely excellent for large-scale distributed batch processing, itera
 - [Spark Release 1.3.0 — the DataFrame API](https://spark.apache.org/releases/spark-release-1-3-0.html)
 - [Spark Release 4.0.0 — ANSI by default, Spark Connect, VARIANT, Python Data Source API](https://spark.apache.org/releases/spark-release-4-0-0.html)
 - [Spark Release 4.2.0 — geospatial types, CDC, Arrow-optimized Python UDFs](https://spark.apache.org/releases/spark-release-4-2-0.html)
-- `spark.sql.ansi.enabled` — verified in `sql/catalyst/src/main/scala/org/apache/spark/sql/internal/SQLConf.scala:5180` at tag `v4.2.0` (`.version("3.0.0")`, default derived from `SPARK_ANSI_SQL_MODE`)
+- [Spark Release 4.2.1](https://spark.apache.org/releases/spark-release-4-2-1.html) — the maintenance release this chapter is now verified against
+- `spark.sql.ansi.enabled` — verified in `sql/catalyst/src/main/scala/org/apache/spark/sql/internal/SQLConf.scala:5186` at tag `v4.2.1` (`.version("3.0.0")`, default derived from `SPARK_ANSI_SQL_MODE`; the declaration moved six lines between 4.2.0 and 4.2.1 without changing)
 - [TechTarget — 5 Vs of Big Data](https://www.techtarget.com/searchdatamanagement/definition/5-Vs-of-big-data)
 - [Integrate.io — 7 Vs of Big Data](https://www.integrate.io/blog/7-vs-big-data/)
 - [AWS — Hadoop vs Spark](https://aws.amazon.com/compare/the-difference-between-hadoop-vs-spark/)

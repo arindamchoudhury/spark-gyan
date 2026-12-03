@@ -1,6 +1,6 @@
 ---
 subsystem: core
-spark_version: "4.2.0"
+spark_version: "4.2.1"
 swept_at: 2026-07-25
 group: shuffle-memory
 all_groups: [rdd-layer, execution-engine, shuffle-memory, storage-serializer,
@@ -105,9 +105,9 @@ Where shuffle data is written, how it is read back, and the memory system both s
 
 **Anchor files:**
 
-- [ShuffleManager.scala:112](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/shuffle/ShuffleManager.scala#L112) — the alias map; `sort` and `tungsten-sort` both map to `SortShuffleManager`
-- [ShuffleManager.scala:117](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/shuffle/ShuffleManager.scala#L117) — `getOrElse(shuffleMgrName)`: unknown names are treated as class names
-- [SortShuffleManager.scala:84](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/shuffle/sort/SortShuffleManager.scala#L84) — one resolver instance, shared per executor
+- [ShuffleManager.scala:112](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/shuffle/ShuffleManager.scala#L112) — the alias map; `sort` and `tungsten-sort` both map to `SortShuffleManager`
+- [ShuffleManager.scala:117](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/shuffle/ShuffleManager.scala#L117) — `getOrElse(shuffleMgrName)`: unknown names are treated as class names
+- [SortShuffleManager.scala:84](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/shuffle/sort/SortShuffleManager.scala#L84) — one resolver instance, shared per executor
 
 **Configs:** `spark.shuffle.manager`, `spark.shuffle.sort.io.plugin.class`
 
@@ -123,11 +123,11 @@ Where shuffle data is written, how it is read back, and the memory system both s
 
 **Anchor files:**
 
-- [SortShuffleManager.scala:93](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/shuffle/sort/SortShuffleManager.scala#L93) — the if/else-if/else that fixes the choice; bypass wins ties
-- [SortShuffleWriter.scala:118](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/shuffle/sort/SortShuffleWriter.scala#L118) — `shouldBypassMergeSort`: no map-side combine and `numPartitions <= bypassMergeThreshold`
-- [SortShuffleManager.scala:227](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/shuffle/sort/SortShuffleManager.scala#L227) — `canUseSerializedShuffle`: relocatable serializer, no map-side combine, `numPartitions <= 16777216`
-- [PackedRecordPointer.java:43](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/shuffle/sort/PackedRecordPointer.java#L43) — `MAXIMUM_PARTITION_ID = (1 << 24) - 1`, the source of that ceiling
-- [SortShuffleManager.scala:154](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/shuffle/sort/SortShuffleManager.scala#L154) — `getWriter`'s match on handle type
+- [SortShuffleManager.scala:93](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/shuffle/sort/SortShuffleManager.scala#L93) — the if/else-if/else that fixes the choice; bypass wins ties
+- [SortShuffleWriter.scala:118](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/shuffle/sort/SortShuffleWriter.scala#L118) — `shouldBypassMergeSort`: no map-side combine and `numPartitions <= bypassMergeThreshold`
+- [SortShuffleManager.scala:227](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/shuffle/sort/SortShuffleManager.scala#L227) — `canUseSerializedShuffle`: relocatable serializer, no map-side combine, `numPartitions <= 16777216`
+- [PackedRecordPointer.java:43](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/shuffle/sort/PackedRecordPointer.java#L43) — `MAXIMUM_PARTITION_ID = (1 << 24) - 1`, the source of that ceiling
+- [SortShuffleManager.scala:154](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/shuffle/sort/SortShuffleManager.scala#L154) — `getWriter`'s match on handle type
 
 !!! warning "The biggest write-path cliff in Spark is logged at debug"
 
@@ -149,10 +149,10 @@ Where shuffle data is written, how it is read back, and the memory system both s
 
 **Anchor files:**
 
-- [BypassMergeSortShuffleWriter.java:162](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/shuffle/sort/BypassMergeSortShuffleWriter.java#L162) — `numPartitions` writers allocated up front
-- [BypassMergeSortShuffleWriter.java:132](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/shuffle/sort/BypassMergeSortShuffleWriter.java#L132) — `spark.shuffle.file.buffer` × 1024, **per writer**
-- [BypassMergeSortShuffleWriter.java:241](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/shuffle/sort/BypassMergeSortShuffleWriter.java#L241) — `spark.file.transferTo` gates NIO channel vs stream copy
-- [BypassMergeSortShuffleWriter.java:253](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/shuffle/sort/BypassMergeSortShuffleWriter.java#L253) — a temp-file delete failure is logged as error and otherwise ignored; the file leaks until the shuffle is unregistered
+- [BypassMergeSortShuffleWriter.java:162](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/shuffle/sort/BypassMergeSortShuffleWriter.java#L162) — `numPartitions` writers allocated up front
+- [BypassMergeSortShuffleWriter.java:132](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/shuffle/sort/BypassMergeSortShuffleWriter.java#L132) — `spark.shuffle.file.buffer` × 1024, **per writer**
+- [BypassMergeSortShuffleWriter.java:241](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/shuffle/sort/BypassMergeSortShuffleWriter.java#L241) — `spark.file.transferTo` gates NIO channel vs stream copy
+- [BypassMergeSortShuffleWriter.java:253](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/shuffle/sort/BypassMergeSortShuffleWriter.java#L253) — a temp-file delete failure is logged as error and otherwise ignored; the file leaks until the shuffle is unregistered
 
 **Configs:** `spark.shuffle.file.buffer`, `spark.file.transferTo`, `spark.shuffle.checksum.enabled`
 
@@ -166,12 +166,12 @@ Where shuffle data is written, how it is read back, and the memory system both s
 
 **Anchor files:**
 
-- [UnsafeShuffleWriter.java:255](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/shuffle/sort/UnsafeShuffleWriter.java#L255) — serialize, then insert bytes with partition id
-- [UnsafeShuffleWriter.java:317](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/shuffle/sort/UnsafeShuffleWriter.java#L317) — the merge-strategy decision
-- [UnsafeShuffleWriter.java:319](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/shuffle/sort/UnsafeShuffleWriter.java#L319) — fast merge needs compression off *or* a concatenable codec
-- [UnsafeShuffleWriter.java:339](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/shuffle/sort/UnsafeShuffleWriter.java#L339) — transferTo merge needs `spark.file.transferTo` **and** encryption off
-- [UnsafeShuffleWriter.java:348](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/shuffle/sort/UnsafeShuffleWriter.java#L348) — the slow merge: full decompress/recompress per partition per spill
-- [ShuffleExternalSorter.java:209](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/shuffle/sort/ShuffleExternalSorter.java#L209) — spill files here obey `spark.shuffle.compress`, **not** `spark.shuffle.spill.compress` (SPARK-3426)
+- [UnsafeShuffleWriter.java:255](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/shuffle/sort/UnsafeShuffleWriter.java#L255) — serialize, then insert bytes with partition id
+- [UnsafeShuffleWriter.java:317](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/shuffle/sort/UnsafeShuffleWriter.java#L317) — the merge-strategy decision
+- [UnsafeShuffleWriter.java:319](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/shuffle/sort/UnsafeShuffleWriter.java#L319) — fast merge needs compression off *or* a concatenable codec
+- [UnsafeShuffleWriter.java:339](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/shuffle/sort/UnsafeShuffleWriter.java#L339) — transferTo merge needs `spark.file.transferTo` **and** encryption off
+- [UnsafeShuffleWriter.java:348](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/shuffle/sort/UnsafeShuffleWriter.java#L348) — the slow merge: full decompress/recompress per partition per spill
+- [ShuffleExternalSorter.java:209](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/shuffle/sort/ShuffleExternalSorter.java#L209) — spill files here obey `spark.shuffle.compress`, **not** `spark.shuffle.spill.compress` (SPARK-3426)
 
 !!! warning "IO encryption silently demotes the merge strategy"
 
@@ -189,8 +189,8 @@ Where shuffle data is written, how it is read back, and the memory system both s
 
 **Anchor files:**
 
-- [SortShuffleWriter.scala:66](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/shuffle/sort/SortShuffleWriter.scala#L66) — two `ExternalSorter` constructions, with an aggregator iff `mapSideCombine`
-- [SortShuffleWriter.scala:71](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/shuffle/sort/SortShuffleWriter.scala#L71) — no ordering is passed; per-partition sorting is deferred to the reduce side
+- [SortShuffleWriter.scala:66](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/shuffle/sort/SortShuffleWriter.scala#L66) — two `ExternalSorter` constructions, with an aggregator iff `mapSideCombine`
+- [SortShuffleWriter.scala:71](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/shuffle/sort/SortShuffleWriter.scala#L71) — no ordering is passed; per-partition sorting is deferred to the reduce side
 
 **Maps to topics:** E1, A4, I5
 
@@ -202,10 +202,10 @@ Where shuffle data is written, how it is read back, and the memory system both s
 
 **Anchor files:**
 
-- [IndexShuffleBlockResolver.scala:439](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/shuffle/IndexShuffleBlockResolver.scala#L439) — `lengths.scanLeft(0L)(_ + _)`, the prefix sum
-- [IndexShuffleBlockResolver.scala:639](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/shuffle/IndexShuffleBlockResolver.scala#L639) — `channel.position(startReduceId * 8L)`
-- [IndexShuffleBlockResolver.scala:647](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/shuffle/IndexShuffleBlockResolver.scala#L647) — the SPARK-22982 position assertion, guarding against a shared FD being seeked underneath and serving **a different reducer's data**
-- [IndexShuffleBlockResolver.scala:55](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/shuffle/IndexShuffleBlockResolver.scala#L55) — the warning that this format is mirrored in the external shuffle service and the two must stay in sync
+- [IndexShuffleBlockResolver.scala:439](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/shuffle/IndexShuffleBlockResolver.scala#L439) — `lengths.scanLeft(0L)(_ + _)`, the prefix sum
+- [IndexShuffleBlockResolver.scala:639](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/shuffle/IndexShuffleBlockResolver.scala#L639) — `channel.position(startReduceId * 8L)`
+- [IndexShuffleBlockResolver.scala:647](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/shuffle/IndexShuffleBlockResolver.scala#L647) — the SPARK-22982 position assertion, guarding against a shared FD being seeked underneath and serving **a different reducer's data**
+- [IndexShuffleBlockResolver.scala:55](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/shuffle/IndexShuffleBlockResolver.scala#L55) — the warning that this format is mirrored in the external shuffle service and the two must stay in sync
 
 **Maps to topics:** E1, I5, B1
 
@@ -217,9 +217,9 @@ Where shuffle data is written, how it is read back, and the memory system both s
 
 **Anchor files:**
 
-- [IndexShuffleBlockResolver.scala:414](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/shuffle/IndexShuffleBlockResolver.scala#L414) — `this.synchronized`; one resolver per executor makes check-and-rename atomic *within the JVM*
-- [IndexShuffleBlockResolver.scala:213](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/shuffle/IndexShuffleBlockResolver.scala#L213) — `checkIndexAndDataFile`, the three-part validity test
-- [IndexShuffleBlockResolver.scala:453](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/shuffle/IndexShuffleBlockResolver.scala#L453) — a checksum-file write failure is caught and logged, never propagated
+- [IndexShuffleBlockResolver.scala:414](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/shuffle/IndexShuffleBlockResolver.scala#L414) — `this.synchronized`; one resolver per executor makes check-and-rename atomic *within the JVM*
+- [IndexShuffleBlockResolver.scala:213](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/shuffle/IndexShuffleBlockResolver.scala#L213) — `checkIndexAndDataFile`, the three-part validity test
+- [IndexShuffleBlockResolver.scala:453](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/shuffle/IndexShuffleBlockResolver.scala#L453) — a checksum-file write failure is caught and logged, never propagated
 
 !!! warning "The commit is two renames, not one"
 
@@ -237,10 +237,10 @@ Where shuffle data is written, how it is read back, and the memory system both s
 
 **Anchor files:**
 
-- [ShuffleBlockFetcherIterator.scala:112](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L112) — `targetRemoteRequestSize = max(maxBytesInFlight / 5, 1)`
-- [ShuffleBlockFetcherIterator.scala:392](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L392) — `partitionBlocksByFetchMode`, the four-way split
-- [ShuffleBlockFetcherIterator.scala:1235](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L1235) — `isRemoteBlockFetchable`, including the `bytesInFlight == 0` escape hatch
-- [ShuffleBlockFetcherIterator.scala:724](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L724) — requests are randomized to spread load across peers
+- [ShuffleBlockFetcherIterator.scala:112](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L112) — `targetRemoteRequestSize = max(maxBytesInFlight / 5, 1)`
+- [ShuffleBlockFetcherIterator.scala:392](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L392) — `partitionBlocksByFetchMode`, the four-way split
+- [ShuffleBlockFetcherIterator.scala:1235](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L1235) — `isRemoteBlockFetchable`, including the `bytesInFlight == 0` escape hatch
+- [ShuffleBlockFetcherIterator.scala:724](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L724) — requests are randomized to spread load across peers
 
 !!! info "`maxSizeInFlight` is a target, not a cap"
 
@@ -258,8 +258,8 @@ Where shuffle data is written, how it is read back, and the memory system both s
 
 **Anchor files:**
 
-- [ShuffleBlockFetcherIterator.scala:379](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L379) — `req.size > maxReqSizeShuffleToMem`
-- [ShuffleBlockFetcherIterator.scala:376](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L376) — data is already compressed and encrypted on the wire, so it is written through unmodified
+- [ShuffleBlockFetcherIterator.scala:379](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L379) — `req.size > maxReqSizeShuffleToMem`
+- [ShuffleBlockFetcherIterator.scala:376](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L376) — data is already compressed and encrypted on the wire, so it is written through unmodified
 
 **Configs:** `spark.maxRemoteBlockSizeFetchToMem`
 
@@ -273,11 +273,11 @@ Where shuffle data is written, how it is read back, and the memory system both s
 
 **Anchor files:**
 
-- [ShuffleBlockFetcherIterator.scala:846](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L846) — zero-size buffer branch
-- [ShuffleBlockFetcherIterator.scala:921](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L921) — `copyStreamUpTo(input, maxBytesInFlight / 3)`, with a TODO noting this memory is unmanaged and cannot spill
-- [ShuffleBlockFetcherIterator.scala:945](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L945) — a **local** corrupt block fails immediately, no retry
-- [ShuffleBlockFetcherIterator.scala:1118](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L1118) — `diagnoseCorruption`
-- [ShuffleBlockFetcherIterator.scala:1250](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L1250) — `throwFetchFailedException`, where the read path becomes a stage retry
+- [ShuffleBlockFetcherIterator.scala:846](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L846) — zero-size buffer branch
+- [ShuffleBlockFetcherIterator.scala:921](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L921) — `copyStreamUpTo(input, maxBytesInFlight / 3)`, with a TODO noting this memory is unmanaged and cannot spill
+- [ShuffleBlockFetcherIterator.scala:945](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L945) — a **local** corrupt block fails immediately, no retry
+- [ShuffleBlockFetcherIterator.scala:1118](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L1118) — `diagnoseCorruption`
+- [ShuffleBlockFetcherIterator.scala:1250](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L1250) — `throwFetchFailedException`, where the read path becomes a stage retry
 
 !!! warning "Batch fetch and push-based shuffle forfeit checksum diagnosis"
 
@@ -295,9 +295,9 @@ Where shuffle data is written, how it is read back, and the memory system both s
 
 **Anchor files:**
 
-- [ShuffleBlockFetcherIterator.scala:345](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L345) — the OOM branch, gated on a per-block retry counter
-- [ShuffleBlockFetcherIterator.scala:1183](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L1183) — `fetchUpToMaxBytes` returns immediately while OOMed
-- [ShuffleBlockFetcherIterator.scala:342](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L342) — the code's own admission that this is "only a workaround"
+- [ShuffleBlockFetcherIterator.scala:345](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L345) — the OOM branch, gated on a per-block retry counter
+- [ShuffleBlockFetcherIterator.scala:1183](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L1183) — `fetchUpToMaxBytes` returns immediately while OOMed
+- [ShuffleBlockFetcherIterator.scala:342](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L342) — the code's own admission that this is "only a workaround"
 
 !!! warning "A cluster parked behind this flag looks merely slow"
 
@@ -315,8 +315,8 @@ Where shuffle data is written, how it is read back, and the memory system both s
 
 **Anchor files:**
 
-- [SortShuffleManager.scala:217](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/shuffle/sort/SortShuffleManager.scala#L217) — `canUseBatchFetch`, driven by a local property
-- [BlockStoreShuffleReader.scala:59](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/shuffle/BlockStoreShuffleReader.scala#L59) — the five-way conjunction: relocatable serializer, concatenable codec, not old protocol, not IO-encrypted
+- [SortShuffleManager.scala:217](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/shuffle/sort/SortShuffleManager.scala#L217) — `canUseBatchFetch`, driven by a local property
+- [BlockStoreShuffleReader.scala:59](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/shuffle/BlockStoreShuffleReader.scala#L59) — the five-way conjunction: relocatable serializer, concatenable codec, not old protocol, not IO-encrypted
 
 **Maps to topics:** A4, E1
 
@@ -330,14 +330,14 @@ Where shuffle data is written, how it is read back, and the memory system both s
 
 **Anchor files:**
 
-- [Utils.scala:2588](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/util/Utils.scala#L2588) — master must literally equal `"yarn"`
-- [Utils.scala:2606](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/util/Utils.scala#L2606) — one warning listing all four requirements, without saying which failed
-- [YarnSchedulerBackend.scala:198](https://github.com/apache/spark/blob/v4.2.0/resource-managers/yarn/src/main/scala/org/apache/spark/scheduler/cluster/YarnSchedulerBackend.scala#L198) — below threshold → `Seq.empty`, push silently off for the stage
-- [ShuffleBlockPusher.scala:446](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/shuffle/ShuffleBlockPusher.scala#L446) — blocks larger than `maxBlockSizeToPush` are **skipped entirely** and always fetched from the mapper
-- [ShuffleBlockPusher.scala:418](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/shuffle/ShuffleBlockPusher.scala#L418) — merger assignment maps the same partition ranges to the same mergers from every mapper
-- [DAGScheduler.scala:3040](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L3040) — the push-completion-ratio finalize trigger
-- [DAGScheduler.scala:2933](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2933) — `ShuffleMergeFinalized` posted in `finally`; the stage always advances
-- [ShuffleBlockFetcherIterator.scala:1002](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L1002) — the three reduce-side fallback triggers
+- [Utils.scala:2588](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/util/Utils.scala#L2588) — master must literally equal `"yarn"`
+- [Utils.scala:2606](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/util/Utils.scala#L2606) — one warning listing all four requirements, without saying which failed
+- [YarnSchedulerBackend.scala:198](https://github.com/apache/spark/blob/v4.2.1/resource-managers/yarn/src/main/scala/org/apache/spark/scheduler/cluster/YarnSchedulerBackend.scala#L198) — below threshold → `Seq.empty`, push silently off for the stage
+- [ShuffleBlockPusher.scala:446](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/shuffle/ShuffleBlockPusher.scala#L446) — blocks larger than `maxBlockSizeToPush` are **skipped entirely** and always fetched from the mapper
+- [ShuffleBlockPusher.scala:418](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/shuffle/ShuffleBlockPusher.scala#L418) — merger assignment maps the same partition ranges to the same mergers from every mapper
+- [DAGScheduler.scala:3040](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L3040) — the push-completion-ratio finalize trigger
+- [DAGScheduler.scala:2933](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2933) — `ShuffleMergeFinalized` posted in `finally`; the stage always advances
+- [ShuffleBlockFetcherIterator.scala:1002](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L1002) — the three reduce-side fallback triggers
 
 !!! warning "The quietest failure in the subsystem"
 
@@ -359,9 +359,9 @@ Where shuffle data is written, how it is read back, and the memory system both s
 
 **Anchor files:**
 
-- [BlockManager.scala:587](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L587) — `shuffleServerId` redirected to the service port
-- [BlockManager.scala:657](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L657) — `SLEEP_TIME_MS = 5000`, not configurable
-- [BlockManager.scala:937](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L937) — blocks reported under `shuffleServerId`, the mechanism behind surviving executor loss
+- [BlockManager.scala:587](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L587) — `shuffleServerId` redirected to the service port
+- [BlockManager.scala:657](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L657) — `SLEEP_TIME_MS = 5000`, not configurable
+- [BlockManager.scala:937](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L937) — blocks reported under `shuffleServerId`, the mechanism behind surviving executor loss
 
 **Configs:** `spark.shuffle.service.enabled`, `.port`, `.registration.timeout`, `.registration.maxAttempts`, `.fetch.rdd.enabled`
 
@@ -375,8 +375,8 @@ Where shuffle data is written, how it is read back, and the memory system both s
 
 **Anchor files:**
 
-- [MapOutputTracker.scala:1080](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/MapOutputTracker.scala#L1080) — the gate: locality enabled and both map and reduce counts below thresholds
-- [MapOutputTracker.scala:733](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/MapOutputTracker.scala#L733) — `REDUCER_PREF_LOCS_FRACTION = 0.2`, hardcoded
+- [MapOutputTracker.scala:1080](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/MapOutputTracker.scala#L1080) — the gate: locality enabled and both map and reduce counts below thresholds
+- [MapOutputTracker.scala:733](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/MapOutputTracker.scala#L733) — `REDUCER_PREF_LOCS_FRACTION = 0.2`, hardcoded
 
 **Configs:** `spark.shuffle.reduceLocality.enabled`, `spark.shuffle.mapOutput.minSizeForBroadcast`
 
@@ -398,9 +398,9 @@ Off-heap is a separate, **unreserved** budget: no 300 MB floor and no `spark.mem
 
 **Anchor files:**
 
-- [UnifiedMemoryManager.scala:264](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/memory/UnifiedMemoryManager.scala#L264) — `RESERVED_SYSTEM_MEMORY_BYTES = 300 MB`
-- [UnifiedMemoryManager.scala:462](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/memory/UnifiedMemoryManager.scala#L462) — `getMaxMemory`, the `reserved * 1.5` minimum-heap check that refuses to start
-- [MemoryManager.scala:61](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/memory/MemoryManager.scala#L61) — off-heap pools sized purely from `spark.memory.offHeap.size`
+- [UnifiedMemoryManager.scala:264](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/memory/UnifiedMemoryManager.scala#L264) — `RESERVED_SYSTEM_MEMORY_BYTES = 300 MB`
+- [UnifiedMemoryManager.scala:462](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/memory/UnifiedMemoryManager.scala#L462) — `getMaxMemory`, the `reserved * 1.5` minimum-heap check that refuses to start
+- [MemoryManager.scala:61](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/memory/MemoryManager.scala#L61) — off-heap pools sized purely from `spark.memory.offHeap.size`
 
 !!! info "The 450 MB floor is not a round number"
 
@@ -418,9 +418,9 @@ Off-heap is a separate, **unreserved** budget: no 300 MB floor and no `spark.mem
 
 **Anchor files:**
 
-- [UnifiedMemoryManager.scala:160](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/memory/UnifiedMemoryManager.scala#L160) — `maybeGrowExecutionPool`, reclaiming by eviction
-- [UnifiedMemoryManager.scala:239](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/memory/UnifiedMemoryManager.scala#L239) — storage borrows only what execution has free; **no eviction of execution**
-- [UnifiedMemoryManager.scala:195](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/memory/UnifiedMemoryManager.scala#L195) — `computeMaxExecutionPoolSize` subtracts the eviction-immune storage region (SPARK-12155)
+- [UnifiedMemoryManager.scala:160](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/memory/UnifiedMemoryManager.scala#L160) — `maybeGrowExecutionPool`, reclaiming by eviction
+- [UnifiedMemoryManager.scala:239](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/memory/UnifiedMemoryManager.scala#L239) — storage borrows only what execution has free; **no eviction of execution**
+- [UnifiedMemoryManager.scala:195](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/memory/UnifiedMemoryManager.scala#L195) — `computeMaxExecutionPoolSize` subtracts the eviction-immune storage region (SPARK-12155)
 
 !!! warning "A cached DataFrame can be evicted with nothing in the logs"
 
@@ -438,8 +438,8 @@ Off-heap is a separate, **unreserved** budget: no 300 MB floor and no `spark.mem
 
 **Anchor files:**
 
-- [ExecutionMemoryPool.scala:113](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/memory/ExecutionMemoryPool.scala#L113) — the grant loop, `maxMemoryPerTask`, `minMemoryPerTask`, `lock.wait()`
-- [ExecutionMemoryPool.scala:154](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/memory/ExecutionMemoryPool.scala#L154) — over-release is logged as "Internal error" and clamped rather than failing
+- [ExecutionMemoryPool.scala:113](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/memory/ExecutionMemoryPool.scala#L113) — the grant loop, `maxMemoryPerTask`, `minMemoryPerTask`, `lock.wait()`
+- [ExecutionMemoryPool.scala:154](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/memory/ExecutionMemoryPool.scala#L154) — over-release is logged as "Internal error" and clamped rather than failing
 
 !!! info "This is *why* skew spills"
 
@@ -455,10 +455,10 @@ Off-heap is a separate, **unreserved** budget: no 300 MB floor and no `spark.mem
 
 **Anchor files:**
 
-- [TaskMemoryManager.java:192](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/memory/TaskMemoryManager.java#L192) — the `TreeMap` victim-selection heuristic
-- [TaskMemoryManager.java:249](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/memory/TaskMemoryManager.java#L249) — `trySpillAndAcquire`, with the SPARK-35486 re-acquire race
-- [MemoryConsumer.java:76](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/memory/MemoryConsumer.java#L76) — the "do not call acquireMemory() from spill()" deadlock warning
-- [Spillable.scala:118](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/util/collection/Spillable.scala#L118) — `spill` returns `0L` for a self-trigger **and** whenever Tungsten mode is off-heap
+- [TaskMemoryManager.java:226](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/memory/TaskMemoryManager.java#L226) — the `TreeMap` victim-selection heuristic
+- [TaskMemoryManager.java:283](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/memory/TaskMemoryManager.java#L283) — `trySpillAndAcquire`, with the SPARK-35486 re-acquire race
+- [MemoryConsumer.java:76](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/memory/MemoryConsumer.java#L76) — the "do not call acquireMemory() from spill()" deadlock warning
+- [Spillable.scala:118](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/util/collection/Spillable.scala#L118) — `spill` returns `0L` for a self-trigger **and** whenever Tungsten mode is off-heap
 
 !!! warning "Enabling off-heap silently disables on-demand spilling for JVM-object collections"
 
@@ -476,10 +476,10 @@ Off-heap is a separate, **unreserved** budget: no 300 MB floor and no `spark.mem
 
 **Anchor files:**
 
-- [Spillable.scala:86](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/util/collection/Spillable.scala#L86) — `maybeSpill`: force thresholds, the `% 32` gate, the doubling request
-- [SizeTracker.scala:37](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/util/collection/SizeTracker.scala#L37) — `SAMPLE_GROWTH_RATE = 1.1`
-- [SizeTracker.scala:96](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/util/collection/SizeTracker.scala#L96) — `estimateSize` = last sample + `bytesPerUpdate × updates since`
-- [ExternalSorter.scala:269](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/util/collection/ExternalSorter.scala#L269) — `forceSpill` returns `false` outright in shuffle-sort mode
+- [Spillable.scala:86](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/util/collection/Spillable.scala#L86) — `maybeSpill`: force thresholds, the `% 32` gate, the doubling request
+- [SizeTracker.scala:37](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/util/collection/SizeTracker.scala#L37) — `SAMPLE_GROWTH_RATE = 1.1`
+- [SizeTracker.scala:96](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/util/collection/SizeTracker.scala#L96) — `estimateSize` = last sample + `bytesPerUpdate × updates since`
+- [ExternalSorter.scala:269](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/util/collection/ExternalSorter.scala#L269) — `forceSpill` returns `false` outright in shuffle-sort mode
 
 !!! warning "This is the mechanism behind 'it OOMed instead of spilling'"
 
@@ -497,9 +497,9 @@ Off-heap is a separate, **unreserved** budget: no 300 MB floor and no `spark.mem
 
 **Anchor files:**
 
-- [TaskMemoryManager.java:61](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/memory/TaskMemoryManager.java#L61) — `PAGE_NUMBER_BITS = 13`, `OFFSET_BITS = 51`, `PAGE_TABLE_SIZE = 8192`
-- [TaskMemoryManager.java:77](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/memory/TaskMemoryManager.java#L77) — `MAXIMUM_PAGE_SIZE_BYTES = ((1L << 31) - 1) * 8L`
-- [TaskMemoryManager.java:398](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/memory/TaskMemoryManager.java#L398) — the JVM-OOM catch that books memory to `acquiredButNotUsed` and **recurses**
+- [TaskMemoryManager.java:62](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/memory/TaskMemoryManager.java#L62) — `PAGE_NUMBER_BITS = 13`, `OFFSET_BITS = 51`, `PAGE_TABLE_SIZE = 8192`
+- [TaskMemoryManager.java:78](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/memory/TaskMemoryManager.java#L78) — `MAXIMUM_PAGE_SIZE_BYTES = ((1L << 31) - 1) * 8L`
+- [TaskMemoryManager.java:399](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/memory/TaskMemoryManager.java#L399) — the JVM-OOM catch that books memory to `acquiredButNotUsed` and **recurses**
 
 !!! warning "The page-allocation retry is unbounded"
 
@@ -517,10 +517,10 @@ Off-heap is a separate, **unreserved** budget: no 300 MB floor and no `spark.mem
 
 **Anchor files:**
 
-- [BytesToBytesMap.java:101](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/unsafe/map/BytesToBytesMap.java#L101) — `MAX_CAPACITY = 1 << 29`
-- [BytesToBytesMap.java:757](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/unsafe/map/BytesToBytesMap.java#L757) — the `% 8 == 0` alignment contract, **assert-only**
-- [BytesToBytesMap.java:815](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/unsafe/map/BytesToBytesMap.java#L815) — `catch (SparkOutOfMemoryError oom) { canGrowArray = false; }`
-- [BytesToBytesMap.java:838](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/unsafe/map/BytesToBytesMap.java#L838) — `acquireNewPage` catches the same error and returns `false`
+- [BytesToBytesMap.java:101](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/unsafe/map/BytesToBytesMap.java#L101) — `MAX_CAPACITY = 1 << 29`
+- [BytesToBytesMap.java:757](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/unsafe/map/BytesToBytesMap.java#L757) — the `% 8 == 0` alignment contract, **assert-only**
+- [BytesToBytesMap.java:815](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/unsafe/map/BytesToBytesMap.java#L815) — `catch (SparkOutOfMemoryError oom) { canGrowArray = false; }`
+- [BytesToBytesMap.java:838](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/unsafe/map/BytesToBytesMap.java#L838) — `acquireNewPage` catches the same error and returns `false`
 
 !!! warning "The loudest silent degradation in this sweep"
 
@@ -538,9 +538,9 @@ Off-heap is a separate, **unreserved** budget: no 300 MB floor and no `spark.mem
 
 **Anchor files:**
 
-- [UnsafeExternalSorter.java:404](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/util/collection/unsafe/sort/UnsafeExternalSorter.java#L404) — `growPointerArrayIfNecessary`, with the `TooLargePageException` → spill branch
-- [UnsafeExternalSorter.java:226](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/util/collection/unsafe/sort/UnsafeExternalSorter.java#L226) — `spill` inverts `Spillable`'s convention; a sorter with zero records never spills
-- [UnsafeInMemorySorter.java:158](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/util/collection/unsafe/sort/UnsafeInMemorySorter.java#L158) — `getUsableCapacity`: half the array under radix sort, two-thirds under Tim sort
+- [UnsafeExternalSorter.java:404](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/util/collection/unsafe/sort/UnsafeExternalSorter.java#L404) — `growPointerArrayIfNecessary`, with the `TooLargePageException` → spill branch
+- [UnsafeExternalSorter.java:226](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/util/collection/unsafe/sort/UnsafeExternalSorter.java#L226) — `spill` inverts `Spillable`'s convention; a sorter with zero records never spills
+- [UnsafeInMemorySorter.java:158](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/util/collection/unsafe/sort/UnsafeInMemorySorter.java#L158) — `getUsableCapacity`: half the array under radix sort, two-thirds under Tim sort
 
 !!! info "The sorter spills at roughly half its nominal capacity"
 
@@ -548,7 +548,7 @@ Off-heap is a separate, **unreserved** budget: no 300 MB floor and no `spark.mem
 
 !!! info "Radix sort is selected two different ways"
 
-    On the **shuffle** side it is a config: `spark.shuffle.sort.useRadixSort` (default `true`) is read once at [ShuffleExternalSorter.java:149](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/shuffle/sort/ShuffleExternalSorter.java#L149) and passed into `ShuffleInMemorySorter`, where it costs capacity — `array.size() / (useRadixSort ? 2 : 1.5)` at [ShuffleInMemorySorter.java:81](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/shuffle/sort/ShuffleInMemorySorter.java#L81), i.e. turning it *off* raises the spill threshold by a third. In `UnsafeInMemorySorter` there is no config at all: radix is used iff the prefix comparator implements `PrefixComparators.RadixSortSupport` ([UnsafeInMemorySorter.java:145](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/util/collection/unsafe/sort/UnsafeInMemorySorter.java#L145)) — a property of the sort key's type, not something you can set.
+    On the **shuffle** side it is a config: `spark.shuffle.sort.useRadixSort` (default `true`) is read once at [ShuffleExternalSorter.java:149](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/shuffle/sort/ShuffleExternalSorter.java#L149) and passed into `ShuffleInMemorySorter`, where it costs capacity — `array.size() / (useRadixSort ? 2 : 1.5)` at [ShuffleInMemorySorter.java:81](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/shuffle/sort/ShuffleInMemorySorter.java#L81), i.e. turning it *off* raises the spill threshold by a third. In `UnsafeInMemorySorter` there is no config at all: radix is used iff the prefix comparator implements `PrefixComparators.RadixSortSupport` ([UnsafeInMemorySorter.java:145](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/util/collection/unsafe/sort/UnsafeInMemorySorter.java#L145)) — a property of the sort key's type, not something you can set.
 
 **Configs:** `spark.shuffle.spill.numElementsForceSpillThreshold`, `spark.shuffle.spill.maxSizeInBytesForSpillThreshold`, `spark.buffer.pageSize`, `spark.shuffle.sort.useRadixSort`, `spark.shuffle.sort.initialBufferSize`
 
@@ -562,8 +562,8 @@ Off-heap is a separate, **unreserved** budget: no 300 MB floor and no `spark.mem
 
 **Anchor files:**
 
-- [MemoryStore.scala:203](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L203) — the initial reservation; `keepUnrolling = false` short-circuits the put
-- [MemoryStore.scala:98](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L98) — off-heap unroll exists only for `putIteratorAsBytes`
+- [MemoryStore.scala:203](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L203) — the initial reservation; `keepUnrolling = false` short-circuits the put
+- [MemoryStore.scala:98](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L98) — off-heap unroll exists only for `putIteratorAsBytes`
 
 !!! warning "Off-heap caching of deserialized values is impossible by construction"
 
@@ -581,9 +581,9 @@ Off-heap is a separate, **unreserved** budget: no 300 MB floor and no `spark.mem
 
 **Anchor files:**
 
-- [CompressionCodec.scala:86](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/io/CompressionCodec.scala#L86) — `createCodec`, reflective lookup
-- [CompressionCodec.scala:196](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/io/CompressionCodec.scala#L196) — `SnappyCompressionCodec`'s native-library probe in the constructor
-- [SerializerManager.scala:110](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/SerializerManager.scala#L110) — `shouldCompress` per `BlockId` type
+- [CompressionCodec.scala:86](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/io/CompressionCodec.scala#L86) — `createCodec`, reflective lookup
+- [CompressionCodec.scala:196](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/io/CompressionCodec.scala#L196) — `SnappyCompressionCodec`'s native-library probe in the constructor
+- [SerializerManager.scala:110](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/SerializerManager.scala#L110) — `shouldCompress` per `BlockId` type
 
 !!! info "A broken Snappy native library reports as 'codec not available'"
 
@@ -605,9 +605,9 @@ Off-heap is a separate, **unreserved** budget: no 300 MB floor and no `spark.mem
 
 **Anchor files:**
 
-- [TaskMemoryManager.java:528](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/memory/TaskMemoryManager.java#L528) — `cleanUpAllAllocatedMemory`; per-consumer detail is debug-gated
-- [Executor.scala:899](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/Executor.scala#L899) — `spark.unsafe.exceptionOnMemoryLeak` decides throw vs warn; **default false**
-- [SparkOutOfMemoryError.java:31](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/memory/SparkOutOfMemoryError.java#L31) — extends `java.lang.OutOfMemoryError`
+- [TaskMemoryManager.java:775](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/memory/TaskMemoryManager.java#L775) — `cleanUpAllAllocatedMemory`; per-consumer detail is debug-gated
+- [Executor.scala:899](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/Executor.scala#L899) — `spark.unsafe.exceptionOnMemoryLeak` decides throw vs warn; **default false**
+- [SparkOutOfMemoryError.java:31](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/memory/SparkOutOfMemoryError.java#L31) — extends `java.lang.OutOfMemoryError`
 
 !!! warning "Leak detection is suppressed exactly when leaks are likeliest"
 
@@ -625,9 +625,9 @@ Off-heap is a separate, **unreserved** budget: no 300 MB floor and no `spark.mem
 
 **Anchor files:**
 
-- [UnifiedMemoryManager.scala:87](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/memory/UnifiedMemoryManager.scala#L87) — polling starts only if the interval is > 0
-- [UnifiedMemoryManager.scala:374](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/memory/UnifiedMemoryManager.scala#L374) — `pollUnmanagedMemoryUsers`; a consumer whose accessor throws is silently counted as zero
-- [UnifiedMemoryManager.scala:196](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/memory/UnifiedMemoryManager.scala#L196) — subtracted from the execution ceiling
+- [UnifiedMemoryManager.scala:87](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/memory/UnifiedMemoryManager.scala#L87) — polling starts only if the interval is > 0
+- [UnifiedMemoryManager.scala:374](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/memory/UnifiedMemoryManager.scala#L374) — `pollUnmanagedMemoryUsers`; a consumer whose accessor throws is silently counted as zero
+- [UnifiedMemoryManager.scala:196](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/memory/UnifiedMemoryManager.scala#L196) — subtracted from the execution ceiling
 
 !!! warning "Disabled by default, which is why streaming executors die 'with free memory'"
 
@@ -647,14 +647,14 @@ Off-heap is a separate, **unreserved** budget: no 300 MB floor and no `spark.mem
 
 **Anchor files:**
 
-- [MapStatus.scala:85](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/MapStatus.scala#L85) — the one branch that decides which representation a shuffle gets, on partition count alone
-- [MapStatus.scala:92](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/MapStatus.scala#L92) — `LOG_BASE = 1.1`, and the comment stating the ≤10% error and ~35 GB ceiling
-- [MapStatus.scala:99](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/MapStatus.scala#L99) — `compressSize`, clamped to 255: **every block above ~35 GB reports the same size**
-- [MapStatus.scala:290](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/MapStatus.scala#L290) — `accurateBlockSkewedFactor > 0` gates the whole skew-aware accuracy path
-- [MapStatus.scala:300](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/MapStatus.scala#L300) — the threshold: `max(median × factor, the maxAccurateSkewedBlockNumber-th largest)`, then capped by `accurateBlockThreshold`
-- [MapStatus.scala:307](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/MapStatus.scala#L307) — the `else`: with the factor at its default, only blocks above the flat 100 MB threshold are tracked individually
-- [MapStatus.scala:329](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/MapStatus.scala#L329) — `avgSize = totalSmallBlockSize / numSmallBlocks`, the number returned for every non-huge block
-- [MapStatus.scala:222](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/MapStatus.scala#L222) — `getSizeForBlock`: huge block → its own size, everything else → `avgSize`
+- [MapStatus.scala:85](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/MapStatus.scala#L85) — the one branch that decides which representation a shuffle gets, on partition count alone
+- [MapStatus.scala:92](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/MapStatus.scala#L92) — `LOG_BASE = 1.1`, and the comment stating the ≤10% error and ~35 GB ceiling
+- [MapStatus.scala:99](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/MapStatus.scala#L99) — `compressSize`, clamped to 255: **every block above ~35 GB reports the same size**
+- [MapStatus.scala:290](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/MapStatus.scala#L290) — `accurateBlockSkewedFactor > 0` gates the whole skew-aware accuracy path
+- [MapStatus.scala:300](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/MapStatus.scala#L300) — the threshold: `max(median × factor, the maxAccurateSkewedBlockNumber-th largest)`, then capped by `accurateBlockThreshold`
+- [MapStatus.scala:307](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/MapStatus.scala#L307) — the `else`: with the factor at its default, only blocks above the flat 100 MB threshold are tracked individually
+- [MapStatus.scala:329](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/MapStatus.scala#L329) — `avgSize = totalSmallBlockSize / numSmallBlocks`, the number returned for every non-huge block
+- [MapStatus.scala:222](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/MapStatus.scala#L222) — `getSizeForBlock`: huge block → its own size, everything else → `avgSize`
 
 !!! warning "Above 2000 partitions, per-block skew is invisible unless you opt in"
 
@@ -678,11 +678,11 @@ Off-heap is a separate, **unreserved** budget: no 300 MB floor and no `spark.mem
 
 **Anchor files:**
 
-- [UnsafeExternalSorter.java:592](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/util/collection/unsafe/sort/UnsafeExternalSorter.java#L592) — the branch; `-1` keeps the legacy open-everything merge
-- [UnsafeExternalSorter.java:600](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/util/collection/unsafe/sort/UnsafeExternalSorter.java#L600) — "Original single-round merge: open all spill readers at once"
-- [UnsafeSorterBoundedSpillMerger.java:37](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/util/collection/unsafe/sort/UnsafeSorterBoundedSpillMerger.java#L37) — the class doc: ~3 MB per reader, the round arithmetic, eager deletion of consumed files, and the disk-I/O trade
-- [UnsafeSorterSpillReader.java:71](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/util/collection/unsafe/sort/UnsafeSorterSpillReader.java#L71) — read-ahead is on by default and wraps the *decompressed* stream, so it costs a thread and a second buffer per open reader
-- [UnsafeSorterSpillReader.java:68](https://github.com/apache/spark/blob/v4.2.0/core/src/main/java/org/apache/spark/util/collection/unsafe/sort/UnsafeSorterSpillReader.java#L68) — `spark.unsafe.sorter.spill.reader.buffer.size`, 1 MB, the dominant term in that ~3 MB
+- [UnsafeExternalSorter.java:592](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/util/collection/unsafe/sort/UnsafeExternalSorter.java#L592) — the branch; `-1` keeps the legacy open-everything merge
+- [UnsafeExternalSorter.java:600](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/util/collection/unsafe/sort/UnsafeExternalSorter.java#L600) — "Original single-round merge: open all spill readers at once"
+- [UnsafeSorterBoundedSpillMerger.java:37](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/util/collection/unsafe/sort/UnsafeSorterBoundedSpillMerger.java#L37) — the class doc: ~3 MB per reader, the round arithmetic, eager deletion of consumed files, and the disk-I/O trade
+- [UnsafeSorterSpillReader.java:71](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/util/collection/unsafe/sort/UnsafeSorterSpillReader.java#L71) — read-ahead is on by default and wraps the *decompressed* stream, so it costs a thread and a second buffer per open reader
+- [UnsafeSorterSpillReader.java:68](https://github.com/apache/spark/blob/v4.2.1/core/src/main/java/org/apache/spark/util/collection/unsafe/sort/UnsafeSorterSpillReader.java#L68) — `spark.unsafe.sorter.spill.reader.buffer.size`, 1 MB, the dominant term in that ~3 MB
 
 !!! warning "The OOM this fixes is off by default"
 
@@ -706,11 +706,11 @@ Off-heap is a separate, **unreserved** budget: no 300 MB floor and no `spark.mem
 
 **Anchor files:**
 
-- [ShuffleBlockFetcherIterator.scala:430](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L430) — the branch: `hostLocalDirManager.isDefined && address.host == blockManagerId.host`, evaluated **after** the local-executor branch and before remote
-- [ShuffleBlockFetcherIterator.scala:612](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L612) — `fetchHostLocalBlock`, reading the file with no network round trip
-- [ShuffleBlockFetcherIterator.scala:625](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L625) — "If we see an exception, stop immediately": a host-local read failure is not retried remotely, it fails the fetch
-- [ShuffleBlockFetcherIterator.scala:464](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L464) — the per-iterator INFO line that reports the host-local block count and bytes; the one place you can see whether it is working
-- [SparkContext.scala:3354](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkContext.scala#L3354) — `local-cluster` mode deliberately forces `spark.shuffle.readHostLocalDisk` off, because every executor shares a host there and it would mask remote-fetch bugs in tests
+- [ShuffleBlockFetcherIterator.scala:430](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L430) — the branch: `hostLocalDirManager.isDefined && address.host == blockManagerId.host`, evaluated **after** the local-executor branch and before remote
+- [ShuffleBlockFetcherIterator.scala:612](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L612) — `fetchHostLocalBlock`, reading the file with no network round trip
+- [ShuffleBlockFetcherIterator.scala:625](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L625) — "If we see an exception, stop immediately": a host-local read failure is not retried remotely, it fails the fetch
+- [ShuffleBlockFetcherIterator.scala:464](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/ShuffleBlockFetcherIterator.scala#L464) — the per-iterator INFO line that reports the host-local block count and bytes; the one place you can see whether it is working
+- [SparkContext.scala:3354](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkContext.scala#L3354) — `local-cluster` mode deliberately forces `spark.shuffle.readHostLocalDisk` off, because every executor shares a host there and it would mask remote-fetch bugs in tests
 
 !!! info "Enabled by default, but silently inert without the shuffle service"
 
@@ -728,10 +728,10 @@ Off-heap is a separate, **unreserved** budget: no 300 MB floor and no `spark.mem
 
 **Anchor files:**
 
-- [BlockManagerMasterEndpoint.scala:126](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerMasterEndpoint.scala#L126) — removal is attempted only when an external block-store client exists *and* the config is on
-- [DiskBlockManager.scala:88](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/DiskBlockManager.scala#L88) — the same config also decides whether the executor keeps its shuffle directories alive for the service
-- [ExternalShuffleService.scala:89](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/ExternalShuffleService.scala#L89) — the DB backend is read and logged at startup
-- [BlockManager.scala:1520](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1520) — `spark.shuffle.sync` (default `false`): with it on, every shuffle file write is fsynced before the writer reports success
+- [BlockManagerMasterEndpoint.scala:126](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerMasterEndpoint.scala#L126) — removal is attempted only when an external block-store client exists *and* the config is on
+- [DiskBlockManager.scala:88](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/DiskBlockManager.scala#L88) — the same config also decides whether the executor keeps its shuffle directories alive for the service
+- [ExternalShuffleService.scala:89](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/ExternalShuffleService.scala#L89) — the DB backend is read and logged at startup
+- [BlockManager.scala:1520](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1520) — `spark.shuffle.sync` (default `false`): with it on, every shuffle file write is fsynced before the writer reports success
 
 !!! info "Long-lived applications leak shuffle files without this"
 

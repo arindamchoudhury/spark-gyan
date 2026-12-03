@@ -1,6 +1,6 @@
 ---
 subsystem: core
-spark_version: "4.2.0"
+spark_version: "4.2.1"
 swept_at: 2026-07-25
 group: config-security
 all_groups: [rdd-layer, execution-engine, shuffle-memory, storage-serializer, submit-standalone, monitoring, config-security, rpc-resources, api-bridge]
@@ -58,11 +58,11 @@ This page sweeps the **config-security** group of Spark core at tag `v4.2.0`: th
 
 **Anchor files:**
 
-- [ConfigBuilder.scala:150 — `TypedConfigBuilder`](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigBuilder.scala#L150)
-- [ConfigBuilder.scala:265 — `ConfigBuilder` case class](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigBuilder.scala#L265)
-- [ConfigBuilder.scala:333 — `intConf` / type methods](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigBuilder.scala#L333)
-- [ConfigBuilder.scala:167 — `checkValue` / :195 `checkValues` / :206 `toSequence`](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigBuilder.scala#L167)
-- [ConfigBuilder.scala:30 — `ConfigHelpers` (typed error classes)](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigBuilder.scala#L30)
+- [ConfigBuilder.scala:150 — `TypedConfigBuilder`](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigBuilder.scala#L150)
+- [ConfigBuilder.scala:265 — `ConfigBuilder` case class](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigBuilder.scala#L265)
+- [ConfigBuilder.scala:333 — `intConf` / type methods](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigBuilder.scala#L333)
+- [ConfigBuilder.scala:167 — `checkValue` / :195 `checkValues` / :206 `toSequence`](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigBuilder.scala#L167)
+- [ConfigBuilder.scala:30 — `ConfigHelpers` (typed error classes)](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigBuilder.scala#L30)
 
 **Configs:** None directly (this is the engine). Validation edge cases surface as `INVALID_CONF_VALUE.TYPE_MISMATCH` / `.OUT_OF_RANGE_OF_OPTIONS` / `.REQUIREMENT` `SparkIllegalArgumentException`s (`ConfigHelpers`, lines 112–140). `spark.io.encryption.keySizeBits`'s `checkValues(Set(128,192,256))` is the slice's live example of a `checkValues` guard.
 
@@ -90,13 +90,13 @@ Every constructed entry self-registers in a global `ConcurrentHashMap` `knownCon
 
 **Anchor files:**
 
-- [ConfigEntry.scala:75 — abstract `ConfigEntry`](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigEntry.scala#L75)
-- [ConfigEntry.scala:93 — `readString` (prepend + alternatives merge)](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigEntry.scala#L93)
-- [ConfigEntry.scala:183 — `ConfigEntryWithDefaultString` (substituted default)](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigEntry.scala#L183)
-- [ConfigEntry.scala:222 — `OptionalConfigEntry`](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigEntry.scala#L222)
-- [ConfigEntry.scala:256 — `FallbackConfigEntry`](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigEntry.scala#L256)
-- [ConfigEntry.scala:290 — `knownConfigs` / `registerEntry`](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigEntry.scala#L290)
-- [ConfigBuilder.scala:211 — `createOptional` / :220 `createWithDefault` / :238 `createWithDefaultFunction` / :250 `createWithDefaultString` / :377 `fallbackConf`](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigBuilder.scala#L211)
+- [ConfigEntry.scala:75 — abstract `ConfigEntry`](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigEntry.scala#L75)
+- [ConfigEntry.scala:93 — `readString` (prepend + alternatives merge)](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigEntry.scala#L93)
+- [ConfigEntry.scala:183 — `ConfigEntryWithDefaultString` (substituted default)](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigEntry.scala#L183)
+- [ConfigEntry.scala:222 — `OptionalConfigEntry`](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigEntry.scala#L222)
+- [ConfigEntry.scala:256 — `FallbackConfigEntry`](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigEntry.scala#L256)
+- [ConfigEntry.scala:290 — `knownConfigs` / `registerEntry`](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigEntry.scala#L290)
+- [ConfigBuilder.scala:211 — `createOptional` / :220 `createWithDefault` / :238 `createWithDefaultFunction` / :250 `createWithDefaultString` / :377 `fallbackConf`](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigBuilder.scala#L211)
 
 **Configs:** Every slice key is one of these subclasses. Live examples in the slice: `spark.authenticate.secret.driver.file` and `spark.authenticate.secret.executor.file` are `FallbackConfigEntry`s that both fall back to `spark.authenticate.secret.file` (`AUTH_SECRET_FILE`); `spark.authenticate.secret` and `spark.redaction.string.regex` are `OptionalConfigEntry`s; `spark.io.crypto.cipher.transformation` is `createWithDefaultString`.
 
@@ -116,11 +116,11 @@ Every constructed entry self-registers in a global `ConcurrentHashMap` `knownCon
 
 **Anchor files:**
 
-- [ConfigReader.scala:50 — `ConfigReader` (binds env/system)](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigReader.scala#L50)
-- [ConfigReader.scala:86 — `substitute` (regex + cycle guard)](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigReader.scala#L86)
-- [ConfigReader.scala:111 — `getOrDefault` (falls through to entry default / fallback)](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigReader.scala#L111)
-- [ConfigProvider.scala:31 — `EnvProvider` / :37 `SystemProvider` / :43 `MapProvider`](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigProvider.scala#L31)
-- [SparkConf.scala:301 — reader wiring via `SparkConfigProvider`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkConf.scala#L301)
+- [ConfigReader.scala:50 — `ConfigReader` (binds env/system)](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigReader.scala#L50)
+- [ConfigReader.scala:86 — `substitute` (regex + cycle guard)](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigReader.scala#L86)
+- [ConfigReader.scala:111 — `getOrDefault` (falls through to entry default / fallback)](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigReader.scala#L111)
+- [ConfigProvider.scala:31 — `EnvProvider` / :37 `SystemProvider` / :43 `MapProvider`](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigProvider.scala#L31)
+- [SparkConf.scala:301 — reader wiring via `SparkConfigProvider`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkConf.scala#L301)
 
 **Configs:** None declared here. `SSLOptions.parse` leans on this layer via `conf.getWithSubstitution` for the `spark.ssl.*` keys (see SSL concept).
 
@@ -136,12 +136,12 @@ Every constructed entry self-registers in a global `ConcurrentHashMap` `knownCon
 
 **Anchor files:**
 
-- [SparkConf.scala:667 — `deprecatedConfigs` table](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkConf.scala#L667)
-- [SparkConf.scala:743 — `configsWithAlternatives` table](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkConf.scala#L743)
-- [SparkConf.scala:846 — `getDeprecatedConfig` (+ translation)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkConf.scala#L846)
-- [SparkConf.scala:858 — `logDeprecationWarning`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkConf.scala#L858)
-- [SparkConf.scala:886 — `DeprecatedConfig` / :898 `AlternateConfig`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkConf.scala#L886)
-- [SparkConf.scala:825 — `isExecutorStartupConf` (auth/rpc/network/ssl propagation)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkConf.scala#L825)
+- [SparkConf.scala:667 — `deprecatedConfigs` table](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkConf.scala#L667)
+- [SparkConf.scala:743 — `configsWithAlternatives` table](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkConf.scala#L743)
+- [SparkConf.scala:846 — `getDeprecatedConfig` (+ translation)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkConf.scala#L846)
+- [SparkConf.scala:858 — `logDeprecationWarning`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkConf.scala#L858)
+- [SparkConf.scala:886 — `DeprecatedConfig` / :898 `AlternateConfig`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkConf.scala#L886)
+- [SparkConf.scala:825 — `isExecutorStartupConf` (auth/rpc/network/ssl propagation)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkConf.scala#L825)
 
 **Configs:** None in the slice are deprecated, but several slice keys are the *new* side of alternates in `configsWithAlternatives`: `spark.kerberos.keytab` ⇐ `spark.yarn.keytab`, `spark.kerberos.principal` ⇐ `spark.yarn.principal`, `spark.kerberos.relogin.period` ⇐ `spark.yarn.kerberos.relogin.period`, `spark.kerberos.access.hadoopFileSystems` ⇐ `spark.yarn.access.namenodes` / `spark.yarn.access.hadoopFileSystems` (SparkConf.scala:790–798).
 
@@ -161,9 +161,9 @@ Every constructed entry self-registers in a global `ConcurrentHashMap` `knownCon
 
 **Anchor files:**
 
-- [package.scala:80 — `DRIVER_DEFAULT_EXTRA_CLASS_PATH` / :87 `DRIVER_CLASS_PATH` (`withPrepended`)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/package.scala#L80)
-- [package.scala:327 — `EXECUTOR_DEFAULT_EXTRA_CLASS_PATH` / :334 `EXECUTOR_CLASS_PATH`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/package.scala#L327)
-- [ConfigBuilder.scala:322 — `withPrepended` / :389 `checkPrependConfig`](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigBuilder.scala#L322)
+- [package.scala:80 — `DRIVER_DEFAULT_EXTRA_CLASS_PATH` / :87 `DRIVER_CLASS_PATH` (`withPrepended`)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/package.scala#L80)
+- [package.scala:327 — `EXECUTOR_DEFAULT_EXTRA_CLASS_PATH` / :334 `EXECUTOR_CLASS_PATH`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/package.scala#L327)
+- [ConfigBuilder.scala:322 — `withPrepended` / :389 `checkPrependConfig`](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/internal/config/ConfigBuilder.scala#L322)
 
 **Configs:** `spark.driver.defaultExtraClassPath`, `spark.driver.extraClassPath`, `spark.executor.defaultExtraClassPath`, `spark.executor.extraClassPath`.
 
@@ -179,11 +179,11 @@ Every constructed entry self-registers in a global `ConcurrentHashMap` `knownCon
 
 **Anchor files:**
 
-- [SecurityManager.scala:314 — `getSecretKey` (priority chain)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SecurityManager.scala#L314)
-- [SecurityManager.scala:346 — `initializeAuth` (per-master secret minting)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SecurityManager.scala#L346)
-- [SecurityManager.scala:386 — `secretKeyFromFile` (k8s-only)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SecurityManager.scala#L386)
-- [SecurityManager.scala:447 — `object SecurityManager` (`SECRET_LOOKUP_KEY`, `ENV_AUTH_SECRET`)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SecurityManager.scala#L447)
-- [package.scala:1320 — `AUTH_SECRET` / :1332 `NETWORK_AUTH_ENABLED` / :1344 `AUTH_SECRET_FILE`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/package.scala#L1320)
+- [SecurityManager.scala:314 — `getSecretKey` (priority chain)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SecurityManager.scala#L314)
+- [SecurityManager.scala:346 — `initializeAuth` (per-master secret minting)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SecurityManager.scala#L346)
+- [SecurityManager.scala:386 — `secretKeyFromFile` (k8s-only)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SecurityManager.scala#L386)
+- [SecurityManager.scala:447 — `object SecurityManager` (`SECRET_LOOKUP_KEY`, `ENV_AUTH_SECRET`)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SecurityManager.scala#L447)
+- [package.scala:1321 — `AUTH_SECRET` / :1333 `NETWORK_AUTH_ENABLED` / :1345 `AUTH_SECRET_FILE`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/package.scala#L1321)
 
 **Configs:** `spark.authenticate`, `spark.authenticate.secret`, `spark.authenticate.secretBitLength`, `spark.authenticate.secret.file`, `spark.authenticate.secret.driver.file`, `spark.authenticate.secret.executor.file`.
 
@@ -203,11 +203,11 @@ Every constructed entry self-registers in a global `ConcurrentHashMap` `knownCon
 
 **Anchor files:**
 
-- [SecurityManager.scala:248 — `checkUIViewPermissions` / :264 `checkModifyPermissions`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SecurityManager.scala#L248)
-- [SecurityManager.scala:402 — `isUserInACL` (wildcard + group resolution)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SecurityManager.scala#L402)
-- [SecurityManager.scala:123 — `setViewAcls` / :164 `setModifyAcls` (admin acls folded in)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SecurityManager.scala#L123)
-- [UI.scala:191 — `ACLS_ENABLE`, view/admin/modify acl entries](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/UI.scala#L191)
-- [History.scala:214 — `HISTORY_SERVER_UI_ACLS_ENABLE` + admin acls](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/History.scala#L214)
+- [SecurityManager.scala:248 — `checkUIViewPermissions` / :264 `checkModifyPermissions`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SecurityManager.scala#L248)
+- [SecurityManager.scala:402 — `isUserInACL` (wildcard + group resolution)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SecurityManager.scala#L402)
+- [SecurityManager.scala:123 — `setViewAcls` / :164 `setModifyAcls` (admin acls folded in)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SecurityManager.scala#L123)
+- [UI.scala:205 — `ACLS_ENABLE`, view/admin/modify acl entries](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/UI.scala#L205)
+- [History.scala:237 — `HISTORY_SERVER_UI_ACLS_ENABLE` + admin acls](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/History.scala#L237)
 
 **Configs:** `spark.acls.enable`, `spark.ui.view.acls`, `spark.ui.view.acls.groups`, `spark.admin.acls`, `spark.admin.acls.groups`, `spark.modify.acls`, `spark.modify.acls.groups`, `spark.history.ui.acls.enable`, `spark.history.ui.admin.acls`, `spark.history.ui.admin.acls.groups`.
 
@@ -227,8 +227,8 @@ Every constructed entry self-registers in a global `ConcurrentHashMap` `knownCon
 
 **Anchor files:**
 
-- [UI.scala:133 — `UI_STRICT_TRANSPORT_SECURITY`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/UI.scala#L133)
-- [UI.scala:139 — `UI_CONTENT_SECURITY_POLICY_ENABLED` (4.2.0, NOT_APPLICABLE binding)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/UI.scala#L139)
+- [UI.scala:147 — `UI_STRICT_TRANSPORT_SECURITY`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/UI.scala#L147)
+- [UI.scala:153 — `UI_CONTENT_SECURITY_POLICY_ENABLED` (4.2.0, NOT_APPLICABLE binding)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/UI.scala#L153)
 
 **Configs:** `spark.ui.strictTransportSecurity`, `spark.ui.contentSecurityPolicy.enabled`.
 
@@ -246,12 +246,12 @@ Every constructed entry self-registers in a global `ConcurrentHashMap` `knownCon
 
 **Anchor files:**
 
-- [AuthEngine.java:45 — `AuthEngine` (X25519 + HKDF + AES-GCM)](https://github.com/apache/spark/blob/v4.2.0/common/network-common/src/main/java/org/apache/spark/network/crypto/AuthEngine.java#L45)
-- [AuthRpcHandler.java:76 — `doAuthChallenge` (server-side SASL fallback)](https://github.com/apache/spark/blob/v4.2.0/common/network-common/src/main/java/org/apache/spark/network/crypto/AuthRpcHandler.java#L76)
-- [AuthClientBootstrap.java:70 — `doBootstrap` (client-side fallback / timeout-fatal)](https://github.com/apache/spark/blob/v4.2.0/common/network-common/src/main/java/org/apache/spark/network/crypto/AuthClientBootstrap.java#L70)
-- [TransportConf.java:212 — `encryptionEnabled` / :236 `saslFallback` / :440 `cryptoConf`](https://github.com/apache/spark/blob/v4.2.0/common/network-common/src/main/java/org/apache/spark/network/util/TransportConf.java#L212)
-- [SecurityManager.scala:280 — `isEncryptionEnabled` (RPC-SSL exclusivity)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SecurityManager.scala#L280)
-- [Network.scala:24 — `NETWORK_CRYPTO_SASL_FALLBACK` / :30 `NETWORK_CRYPTO_ENABLED`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/Network.scala#L24)
+- [AuthEngine.java:45 — `AuthEngine` (X25519 + HKDF + AES-GCM)](https://github.com/apache/spark/blob/v4.2.1/common/network-common/src/main/java/org/apache/spark/network/crypto/AuthEngine.java#L45)
+- [AuthRpcHandler.java:76 — `doAuthChallenge` (server-side SASL fallback)](https://github.com/apache/spark/blob/v4.2.1/common/network-common/src/main/java/org/apache/spark/network/crypto/AuthRpcHandler.java#L76)
+- [AuthClientBootstrap.java:70 — `doBootstrap` (client-side fallback / timeout-fatal)](https://github.com/apache/spark/blob/v4.2.1/common/network-common/src/main/java/org/apache/spark/network/crypto/AuthClientBootstrap.java#L70)
+- [TransportConf.java:212 — `encryptionEnabled` / :236 `saslFallback` / :440 `cryptoConf`](https://github.com/apache/spark/blob/v4.2.1/common/network-common/src/main/java/org/apache/spark/network/util/TransportConf.java#L212)
+- [SecurityManager.scala:280 — `isEncryptionEnabled` (RPC-SSL exclusivity)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SecurityManager.scala#L280)
+- [Network.scala:24 — `NETWORK_CRYPTO_SASL_FALLBACK` / :30 `NETWORK_CRYPTO_ENABLED`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/Network.scala#L24)
 
 **Configs:** `spark.authenticate`, `spark.network.crypto.enabled`, `spark.network.crypto.saslFallback`, `spark.authenticate.enableSaslEncryption`. (Also prefix-read from `TransportConf`, absent from the slice: `spark.network.crypto.cipher`, `spark.network.crypto.authEngineVersion`, `spark.network.crypto.config.*` — read via `conf.get`/`getInt`/`cryptoConf`, not `ConfigEntry` constants.)
 
@@ -285,9 +285,9 @@ flowchart TD
 
 **Anchor files:**
 
-- [CryptoStreamUtils.scala:116 — `createKey` (KeyGenerator)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/security/CryptoStreamUtils.scala#L116)
-- [CryptoStreamUtils.scala:51 — `createCryptoOutputStream` / :81 input / :127 `createInitializationVector`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/security/CryptoStreamUtils.scala#L51)
-- [package.scala:1169 — `IO_ENCRYPTION_ENABLED` / :1174 keygen / :1180 keySizeBits / :1186 cipher](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/package.scala#L1169)
+- [CryptoStreamUtils.scala:116 — `createKey` (KeyGenerator)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/security/CryptoStreamUtils.scala#L116)
+- [CryptoStreamUtils.scala:51 — `createCryptoOutputStream` / :81 input / :127 `createInitializationVector`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/security/CryptoStreamUtils.scala#L51)
+- [package.scala:1169 — `IO_ENCRYPTION_ENABLED` / :1174 keygen / :1180 keySizeBits / :1186 cipher](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/package.scala#L1169)
 
 **Configs:** `spark.io.encryption.enabled`, `spark.io.encryption.keygen.algorithm`, `spark.io.encryption.keySizeBits`, `spark.io.crypto.cipher.transformation`.
 
@@ -307,9 +307,9 @@ flowchart TD
 
 **Anchor files:**
 
-- [SSLOptions.scala:234 — `SSLOptions.parse` (prefix reads via `getWithSubstitution`)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SSLOptions.scala#L234)
-- [SSLOptions.scala:65 — `SSLOptions` case class (all TLS fields, masked `toString`)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SSLOptions.scala#L65)
-- [SecurityManager.scala:107 — `defaultSSLOptions` / :112 `getSSLOptions` / :429 `getEnvironmentForSslRpcPasswords`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SecurityManager.scala#L107)
+- [SSLOptions.scala:234 — `SSLOptions.parse` (prefix reads via `getWithSubstitution`)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SSLOptions.scala#L234)
+- [SSLOptions.scala:65 — `SSLOptions` case class (all TLS fields, masked `toString`)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SSLOptions.scala#L65)
+- [SecurityManager.scala:107 — `defaultSSLOptions` / :112 `getSSLOptions` / :429 `getEnvironmentForSslRpcPasswords`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SecurityManager.scala#L107)
 
 **Configs:** None in the slice — all `spark.ssl.*` / `spark.ssl.<module>.*` keys are prefix-read (see the `!!! info` above). `spark.ssl.rpc.enabled` also read directly at SecurityManager.scala:89.
 
@@ -325,14 +325,14 @@ flowchart TD
 
 **Anchor files:**
 
-- [HadoopDelegationTokenManager.scala:102 — `start` (TGT relogin schedule)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/security/HadoopDelegationTokenManager.scala#L102)
-- [HadoopDelegationTokenManager.scala:200 — `updateTokensTask` (retryWait on failure)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/security/HadoopDelegationTokenManager.scala#L200)
-- [HadoopDelegationTokenManager.scala:229 — `obtainTokensAndScheduleRenewal` (renewalRatio)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/security/HadoopDelegationTokenManager.scala#L229)
-- [HadoopDelegationTokenManager.scala:249 — `doLogin` (keytab vs ccache)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/security/HadoopDelegationTokenManager.scala#L249)
-- [HadoopDelegationTokenManager.scala:302 — `isServiceEnabled` (per-provider enable + deprecated keys)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/security/HadoopDelegationTokenManager.scala#L302)
-- [package.scala:872 — kerberos keytab/principal/relogin/renewal/access configs](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/package.scala#L872)
-- [package.scala:1655 — `CREDENTIALS_RENEWAL_INTERVAL_RATIO` / :1662 `CREDENTIALS_RENEWAL_RETRY_WAIT`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/package.scala#L1655)
-- [History.scala:278 — `KERBEROS_ENABLED` / :285 principal / :292 keytab](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/History.scala#L278)
+- [HadoopDelegationTokenManager.scala:102 — `start` (TGT relogin schedule)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/security/HadoopDelegationTokenManager.scala#L102)
+- [HadoopDelegationTokenManager.scala:200 — `updateTokensTask` (retryWait on failure)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/security/HadoopDelegationTokenManager.scala#L200)
+- [HadoopDelegationTokenManager.scala:229 — `obtainTokensAndScheduleRenewal` (renewalRatio)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/security/HadoopDelegationTokenManager.scala#L229)
+- [HadoopDelegationTokenManager.scala:249 — `doLogin` (keytab vs ccache)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/security/HadoopDelegationTokenManager.scala#L249)
+- [HadoopDelegationTokenManager.scala:302 — `isServiceEnabled` (per-provider enable + deprecated keys)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/security/HadoopDelegationTokenManager.scala#L302)
+- [package.scala:872 — kerberos keytab/principal/relogin/renewal/access configs](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/package.scala#L872)
+- [package.scala:1656 — `CREDENTIALS_RENEWAL_INTERVAL_RATIO` / :1663 `CREDENTIALS_RENEWAL_RETRY_WAIT`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/package.scala#L1656)
+- [History.scala:301 — `KERBEROS_ENABLED` / :308 principal / :315 keytab](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/History.scala#L301)
 
 **Configs:** `spark.kerberos.keytab`, `spark.kerberos.principal`, `spark.kerberos.relogin.period`, `spark.kerberos.renewal.credentials`, `spark.kerberos.access.hadoopFileSystems`, `spark.yarn.kerberos.renewal.excludeHadoopFileSystems`, `spark.security.credentials.renewalRatio`, `spark.security.credentials.retryWait`, `spark.history.kerberos.enabled`, `spark.history.kerberos.keytab`, `spark.history.kerberos.principal`.
 
@@ -352,8 +352,8 @@ flowchart TD
 
 **Anchor files:**
 
-- [package.scala:1301 — `SECRET_REDACTION_PATTERN` / :1311 `STRING_REDACTION_PATTERN`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/package.scala#L1301)
-- [Utils.scala:2768 — `redact` (conf key/value) / :2789 free-text / :2845 `redactCommandLineArgs`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/util/Utils.scala#L2768)
+- [package.scala:1301 — `SECRET_REDACTION_PATTERN` / :1311 `STRING_REDACTION_PATTERN`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/package.scala#L1301)
+- [Utils.scala:2768 — `redact` (conf key/value) / :2789 free-text / :2845 `redactCommandLineArgs`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/util/Utils.scala#L2768)
 
 **Configs:** `spark.redaction.regex`, `spark.redaction.string.regex`.
 
@@ -373,9 +373,9 @@ flowchart TD
 
 **Anchor files:**
 
-- [SocketAuthHelper.scala:61 — `authClient` (constant-time compare)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/security/SocketAuthHelper.scala#L61)
-- [SocketAuthHelper.scala:94 — `authToServer`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/security/SocketAuthHelper.scala#L94)
-- [Python.scala:59 — `PYTHON_AUTH_SOCKET_TIMEOUT`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/Python.scala#L59)
+- [SocketAuthHelper.scala:61 — `authClient` (constant-time compare)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/security/SocketAuthHelper.scala#L61)
+- [SocketAuthHelper.scala:94 — `authToServer`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/security/SocketAuthHelper.scala#L94)
+- [Python.scala:59 — `PYTHON_AUTH_SOCKET_TIMEOUT`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/Python.scala#L59)
 
 **Configs:** `spark.python.authenticate.socketTimeout`.
 
@@ -391,13 +391,13 @@ flowchart TD
 
 **Anchor files:**
 
-- [SecurityManager.scala:406](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SecurityManager.scala#L406) — the short-circuit chain: no group lookup happens at all unless the user lists miss
-- [SecurityManager.scala:413](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SecurityManager.scala#L413) — the group lookup, per check
-- [Utils.scala:2496](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/util/Utils.scala#L2496) — `getCurrentUserGroups`: the provider class is loaded **and instantiated by reflection on every call**; there is no cache and no memoized instance
-- [Utils.scala:2506](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/util/Utils.scala#L2506) — any exception is logged at ERROR and the method returns `EMPTY_USER_GROUPS`
-- [ShellBasedGroupsMappingProvider.scala:44](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/security/ShellBasedGroupsMappingProvider.scala#L44) — `id -Gn <username>`, an external process per lookup
-- [UI.scala:232](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/UI.scala#L232) — `spark.user.groups.mapping`, defaulting to the shell provider
-- [GroupMappingServiceProvider.scala:29](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/security/GroupMappingServiceProvider.scala#L29) — the whole SPI: one method, `getGroups(userName): Set[String]`
+- [SecurityManager.scala:406](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SecurityManager.scala#L406) — the short-circuit chain: no group lookup happens at all unless the user lists miss
+- [SecurityManager.scala:413](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SecurityManager.scala#L413) — the group lookup, per check
+- [Utils.scala:2496](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/util/Utils.scala#L2496) — `getCurrentUserGroups`: the provider class is loaded **and instantiated by reflection on every call**; there is no cache and no memoized instance
+- [Utils.scala:2506](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/util/Utils.scala#L2506) — any exception is logged at ERROR and the method returns `EMPTY_USER_GROUPS`
+- [ShellBasedGroupsMappingProvider.scala:44](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/security/ShellBasedGroupsMappingProvider.scala#L44) — `id -Gn <username>`, an external process per lookup
+- [UI.scala:246](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/UI.scala#L246) — `spark.user.groups.mapping`, defaulting to the shell provider
+- [GroupMappingServiceProvider.scala:29](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/security/GroupMappingServiceProvider.scala#L29) — the whole SPI: one method, `getGroups(userName): Set[String]`
 
 !!! warning "Group ACL failures deny silently, and look like a misconfigured ACL"
 
@@ -419,11 +419,11 @@ flowchart TD
 
 **Anchor files:**
 
-- [HadoopDelegationTokenProvider.scala:31](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/security/HadoopDelegationTokenProvider.scala#L31) — the SPI: `serviceName`, `delegationTokensRequired`, `obtainDelegationTokens`
-- [HadoopDelegationTokenManager.scala:267](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/security/HadoopDelegationTokenManager.scala#L267) — `loadProviders`, via `ServiceLoader`
-- [HadoopDelegationTokenManager.scala:296](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/security/HadoopDelegationTokenManager.scala#L296) — `spark.security.credentials.%s.enabled`, formatted with the provider's own `serviceName` — which is why the key is not a fixed string you can grep for in the config catalog
-- [HadoopFSDelegationTokenProvider.scala:186](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/security/HadoopFSDelegationTokenProvider.scala#L186) — `hadoopFSsToAccess`: which filesystems get a token
-- [HadoopFSDelegationTokenProvider.scala:132](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/security/HadoopFSDelegationTokenProvider.scala#L132) — `getTokenRenewalInterval`, derived by *asking* the namenode rather than from a config
+- [HadoopDelegationTokenProvider.scala:31](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/security/HadoopDelegationTokenProvider.scala#L31) — the SPI: `serviceName`, `delegationTokensRequired`, `obtainDelegationTokens`
+- [HadoopDelegationTokenManager.scala:267](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/security/HadoopDelegationTokenManager.scala#L267) — `loadProviders`, via `ServiceLoader`
+- [HadoopDelegationTokenManager.scala:296](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/security/HadoopDelegationTokenManager.scala#L296) — `spark.security.credentials.%s.enabled`, formatted with the provider's own `serviceName` — which is why the key is not a fixed string you can grep for in the config catalog
+- [HadoopFSDelegationTokenProvider.scala:186](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/security/HadoopFSDelegationTokenProvider.scala#L186) — `hadoopFSsToAccess`: which filesystems get a token
+- [HadoopFSDelegationTokenProvider.scala:132](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/security/HadoopFSDelegationTokenProvider.scala#L132) — `getTokenRenewalInterval`, derived by *asking* the namenode rather than from a config
 
 !!! warning "A second filesystem needs naming, or the job fails partway through"
 
@@ -445,9 +445,9 @@ flowchart TD
 
 **Anchor files:**
 
-- [SparkConfigProvider.scala:26](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/SparkConfigProvider.scala#L26) — the whole provider
-- [SparkConfigProvider.scala:29](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/SparkConfigProvider.scala#L29) — `if (key.startsWith("spark."))`: a non-`spark.` key is not merely ignored, it is **invisible to the entire typed-config layer**
-- [SparkConfigProvider.scala:30](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/SparkConfigProvider.scala#L30) — `.orElse(SparkConf.getDeprecatedConfig(key, conf))`: the deprecated-alias fallback happens *here*, on read, not at load
+- [SparkConfigProvider.scala:26](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/SparkConfigProvider.scala#L26) — the whole provider
+- [SparkConfigProvider.scala:29](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/SparkConfigProvider.scala#L29) — `if (key.startsWith("spark."))`: a non-`spark.` key is not merely ignored, it is **invisible to the entire typed-config layer**
+- [SparkConfigProvider.scala:30](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/SparkConfigProvider.scala#L30) — `.orElse(SparkConf.getDeprecatedConfig(key, conf))`: the deprecated-alias fallback happens *here*, on read, not at load
 - [internal/config/](https://github.com/apache/spark/tree/v4.2.0/core/src/main/scala/org/apache/spark/internal/config) — the per-area objects; `package.scala` is the catch-all and by far the largest
 
 !!! info "This is why the config parser has to walk every module"

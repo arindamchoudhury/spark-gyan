@@ -1,6 +1,6 @@
 ---
 subsystem: sql/core
-spark_version: "4.2.0"
+spark_version: "4.2.1"
 swept_at: 2026-08-06
 group: classic-api
 all_groups: [query-execution, joins-exec, adaptive, datasources, agg-window-exchange, python-arrow, streaming-exec, classic-api, sql-scripting]
@@ -115,10 +115,10 @@ Three consequences worth carrying:
 
 **Anchor files:**
 
-- [classic/SparkSession.scala:92](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/SparkSession.scala#L92) — `extends sql.SparkSession with Logging with ColumnConversions`
-- [classic/Dataset.scala:231](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/Dataset.scala#L231) — `extends sql.Dataset[T]`
-- [classic/conversions.scala:38](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/conversions.scala#L38) — `ClassicConversions`, the implicit downcasts
-- [classic/package.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/package.scala) — the type aliases (`DataFrame = Dataset[Row]`) that keep the old names working
+- [classic/SparkSession.scala:92](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/SparkSession.scala#L92) — `extends sql.SparkSession with Logging with ColumnConversions`
+- [classic/Dataset.scala:231](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/Dataset.scala#L231) — `extends sql.Dataset[T]`
+- [classic/conversions.scala:38](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/conversions.scala#L38) — `ClassicConversions`, the implicit downcasts
+- [classic/package.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/package.scala) — the type aliases (`DataFrame = Dataset[Row]`) that keep the old names working
 
 **Maps to topics:** B2, E9
 
@@ -152,11 +152,11 @@ Two details that explain real behaviour:
 
 **Anchor files:**
 
-- [classic/columnNodeSupport.scala:43](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/columnNodeSupport.scala#L43) — `ColumnNodeToExpressionConverter`, the whole match; the singleton at :269
-- [classic/columnNodeSupport.scala:59](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/columnNodeSupport.scala#L59) — the `UnresolvedStar` / plan-id case
+- [classic/columnNodeSupport.scala:42](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/columnNodeSupport.scala#L42) — `ColumnNodeToExpressionConverter`, the whole match; the singleton at :269
+- [classic/columnNodeSupport.scala:59](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/columnNodeSupport.scala#L59) — the `UnresolvedStar` / plan-id case
 - `api/.../sql/Column.scala:140` — `class Column(val node: ColumnNode)`, in `sql/api` (the
   `sql/api` module is outside this group's scope; cited for orientation)
-- [classic/UserDefinedFunctionUtils.scala:24](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/UserDefinedFunctionUtils.scala#L24) and [classic/TypedAggUtils.scala:28](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/TypedAggUtils.scala#L28) — the UDF and typed-aggregate conversion helpers the converter calls
+- [classic/UserDefinedFunctionUtils.scala:24](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/UserDefinedFunctionUtils.scala#L24) and [classic/TypedAggUtils.scala:28](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/TypedAggUtils.scala#L28) — the UDF and typed-aggregate conversion helpers the converter calls
 
 **Maps to topics:** none — proposed as **A37**
 
@@ -187,10 +187,10 @@ which matters because so much of the engine reads `SparkSession.getActiveSession
 
 **Anchor files:**
 
-- [classic/SparkSession.scala:92](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/SparkSession.scala#L92) — the private constructor and its parameter scaladoc
-- [classic/SparkSession.scala:128](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/SparkSession.scala#L128) — `setSQLConfGetter`
-- [classic/SparkSession.scala:140](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/SparkSession.scala#L140) — `threadUuid` and `managedJobTags`
-- [classic/SparkSession.scala:264](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/SparkSession.scala#L264) — `newSession`; `cloneSession` at :286, including the forced copy of `SessionState` **and** `ArtifactManager`
+- [classic/SparkSession.scala:92](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/SparkSession.scala#L92) — the private constructor and its parameter scaladoc
+- [classic/SparkSession.scala:128](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/SparkSession.scala#L128) — `setSQLConfGetter`
+- [classic/SparkSession.scala:140](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/SparkSession.scala#L140) — `threadUuid` and `managedJobTags`
+- [classic/SparkSession.scala:264](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/SparkSession.scala#L264) — `newSession`; `cloneSession` at :286, including the forced copy of `SessionState` **and** `ArtifactManager`
 
 **Configs:** `spark.sql.session.timeZone`, `spark.sql.legacy.sessionInitWithConfigDefaults`
 
@@ -221,10 +221,10 @@ configs are ignored with a warning, modifiable ones are applied.
 
 **Anchor files:**
 
-- [classic/SparkSession.scala:1009](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/SparkSession.scala#L1009) — `build`, the three-step resolution
-- [classic/SparkSession.scala:992](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/SparkSession.scala#L992) — the Hive branch disabling artifact isolation
-- [classic/SparkSession.scala:1174](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/SparkSession.scala#L1174) — `sessionStateClassName`, the `in-memory` vs `hive` switch
-- [classic/SparkSession.scala:1243](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/SparkSession.scala#L1243) — `applyAndLoadExtensions`
+- [classic/SparkSession.scala:1012](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/SparkSession.scala#L1012) — `build`, the three-step resolution
+- [classic/SparkSession.scala:995](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/SparkSession.scala#L995) — the Hive branch disabling artifact isolation
+- [classic/SparkSession.scala:1177](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/SparkSession.scala#L1177) — `sessionStateClassName`, the `in-memory` vs `hive` switch
+- [classic/SparkSession.scala:1246](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/SparkSession.scala#L1246) — `applyAndLoadExtensions`
 
 **Configs:** `spark.sql.catalogImplementation` (`in-memory` / `hive`),
 `spark.sql.artifact.isolation.enabled`, `spark.sql.legacy.createHiveTableByDefault`
@@ -253,10 +253,10 @@ path against the filesystem, and tolerates a qualification failure by falling ba
 
 **Anchor files:**
 
-- [internal/SharedState.scala:51](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/internal/SharedState.scala#L51) — the class; warehouse resolution at :59–:90
-- [internal/SharedState.scala:98](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/internal/SharedState.scala#L98) — `cacheManager`
-- [internal/SharedState.scala:121](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/internal/SharedState.scala#L121) — the status store and SQL tab registration
-- [internal/SharedState.scala:149](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/internal/SharedState.scala#L149) — `externalCatalog`, reflective construction and default-database creation
+- [internal/SharedState.scala:51](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/internal/SharedState.scala#L51) — the class; warehouse resolution at :59–:90
+- [internal/SharedState.scala:98](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/internal/SharedState.scala#L98) — `cacheManager`
+- [internal/SharedState.scala:121](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/internal/SharedState.scala#L121) — the status store and SQL tab registration
+- [internal/SharedState.scala:149](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/internal/SharedState.scala#L149) — `externalCatalog`, reflective construction and default-database creation
 
 **Configs:** `spark.sql.warehouse.dir`, `spark.sql.globalTempDatabase`,
 `spark.sql.catalogImplementation`
@@ -282,11 +282,11 @@ package goes through it.
 
 **Anchor files:**
 
-- [internal/SessionState.scala:71](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/internal/SessionState.scala#L71) — the class and its parameter scaladoc
-- [internal/SessionState.scala:98](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/internal/SessionState.scala#L98) — the lazy fields
-- [internal/SessionState.scala:134](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/internal/SessionState.scala#L134) — `clone`; `executePlan` at :140
-- [internal/SessionState.scala:147](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/internal/SessionState.scala#L147) — `newHadoopConf`, which copies **every** SQL conf into the Hadoop conf (a detail that surprises people debugging connector options)
-- [internal/SessionStateHelper.scala:29](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/internal/SessionStateHelper.scala#L29) — the accessor trait mixed in across `sql/core`
+- [internal/SessionState.scala:71](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/internal/SessionState.scala#L71) — the class and its parameter scaladoc
+- [internal/SessionState.scala:98](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/internal/SessionState.scala#L98) — the lazy fields
+- [internal/SessionState.scala:134](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/internal/SessionState.scala#L134) — `clone`; `executePlan` at :140
+- [internal/SessionState.scala:147](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/internal/SessionState.scala#L147) — `newHadoopConf`, which copies **every** SQL conf into the Hadoop conf (a detail that surprises people debugging connector options)
+- [internal/SessionStateHelper.scala:29](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/internal/SessionStateHelper.scala#L29) — the accessor trait mixed in across `sql/core`
 
 **Maps to topics:** B2
 
@@ -322,10 +322,10 @@ your grammar and delegate on failure.
 
 **Anchor files:**
 
-- [internal/BaseSessionStateBuilder.scala:65](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/internal/BaseSessionStateBuilder.scala#L65) — the class; `newBuilder` at :75
-- [internal/BaseSessionStateBuilder.scala:95](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/internal/BaseSessionStateBuilder.scala#L95) — function and table-function registration through extensions
-- [internal/BaseSessionStateBuilder.scala:132](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/internal/BaseSessionStateBuilder.scala#L132) — `buildParser` as a decorator
-- [internal/BaseSessionStateBuilder.scala:192](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/internal/BaseSessionStateBuilder.scala#L192) — the analyzer, with the four custom-rule seams at :244, :254, :264, :287–:314
+- [internal/BaseSessionStateBuilder.scala:65](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/internal/BaseSessionStateBuilder.scala#L65) — the class; `newBuilder` at :75
+- [internal/BaseSessionStateBuilder.scala:95](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/internal/BaseSessionStateBuilder.scala#L95) — function and table-function registration through extensions
+- [internal/BaseSessionStateBuilder.scala:132](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/internal/BaseSessionStateBuilder.scala#L132) — `buildParser` as a decorator
+- [internal/BaseSessionStateBuilder.scala:192](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/internal/BaseSessionStateBuilder.scala#L192) — the analyzer, with the four custom-rule seams at :244, :254, :264, :287–:314
 - `sql/core/.../SparkSessionExtensions.scala:168–400` — the sixteen `inject*` methods. The file sits
   directly under `org/apache/spark/sql/`, outside this group's four scope directories; it is the
   API surface for what this builder consumes.
@@ -367,10 +367,10 @@ bound against the analyzed output, used to turn collected rows into objects on t
 
 **Anchor files:**
 
-- [classic/Dataset.scala:231](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/Dataset.scala#L231) — the class
-- [classic/Dataset.scala:272](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/Dataset.scala#L272) — `logicalPlan` and `commandExecuted`
-- [classic/Dataset.scala:299](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/Dataset.scala#L299) — the three encoders
-- [classic/Dataset.scala:74](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/Dataset.scala#L74) — the `Dataset` object; `ofRows` at :111 with its shuffle-cleanup-mode and query-tracker variants
+- [classic/Dataset.scala:231](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/Dataset.scala#L231) — the class
+- [classic/Dataset.scala:272](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/Dataset.scala#L272) — `logicalPlan` and `commandExecuted`
+- [classic/Dataset.scala:299](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/Dataset.scala#L299) — the three encoders
+- [classic/Dataset.scala:74](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/Dataset.scala#L74) — the `Dataset` object; `ofRows` at :111 with its shuffle-cleanup-mode and query-tracker variants
 
 **Configs:** `spark.sql.analyzer.failAmbiguousSelfJoin`, `spark.sql.debug.maxToStringFields`
 
@@ -394,9 +394,9 @@ is the cost `toLocalIterator` trades against memory.
 
 **Anchor files:**
 
-- [classic/Dataset.scala:2320](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/Dataset.scala#L2320) — `withAction`
-- [classic/Dataset.scala:2334](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/Dataset.scala#L2334) — `collectFromPlan`
-- [classic/Dataset.scala:252](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/Dataset.scala#L252) — the contributor note
+- [classic/Dataset.scala:2320](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/Dataset.scala#L2320) — `withAction`
+- [classic/Dataset.scala:2334](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/Dataset.scala#L2334) — `collectFromPlan`
+- [classic/Dataset.scala:252](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/Dataset.scala#L252) — the contributor note
 
 **Maps to topics:** B3, I7
 
@@ -416,7 +416,7 @@ recomputable — because the lineage it replaced is gone.
 
 **Anchor files:**
 
-- [classic/Dataset.scala:566](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/Dataset.scala#L566) — the shared implementation, including the row copy and the `LogicalRDD.fromDataset` wrap
+- [classic/Dataset.scala:566](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/Dataset.scala#L566) — the shared implementation, including the row copy and the `LogicalRDD.fromDataset` wrap
 
 **Maps to topics:** I6, A14
 
@@ -434,8 +434,8 @@ waiter rather than leaving it hanging, and it distinguishes "metrics could not b
 
 **Anchor files:**
 
-- [classic/Dataset.scala:1159](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/Dataset.scala#L1159) — the two `observe` overloads
-- [classic/ObservationManager.scala:31](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/ObservationManager.scala#L31) — the manager; the no-`CollectMetrics` unblock at :58–:67
+- [classic/Dataset.scala:1159](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/Dataset.scala#L1159) — the two `observe` overloads
+- [classic/ObservationManager.scala:31](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/ObservationManager.scala#L31) — the manager; the no-`CollectMetrics` unblock at :58–:67
 
 **Maps to topics:** I26, E3
 
@@ -460,9 +460,9 @@ the `path` option, a compatibility knob for sources that read it.
 
 **Anchor files:**
 
-- [classic/DataFrameReader.scala:58](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/DataFrameReader.scala#L58) — the class; `load` at :92–:109 building `UnresolvedDataSource`
-- [classic/DataFrameReader.scala:158](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/DataFrameReader.scala#L158) — the `Dataset[String]` JSON path and its schema checks
-- [classic/DataStreamReader.scala:41](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/DataStreamReader.scala#L41) — the streaming twin, same shape with `isStreaming = true`
+- [classic/DataFrameReader.scala:58](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/DataFrameReader.scala#L58) — the class; `load` at :92–:109 building `UnresolvedDataSource`
+- [classic/DataFrameReader.scala:158](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/DataFrameReader.scala#L158) — the `Dataset[String]` JSON path and its schema checks
+- [classic/DataStreamReader.scala:41](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/DataStreamReader.scala#L41) — the streaming twin, same shape with `isStreaming = true`
 
 **Maps to topics:** B4, I10
 
@@ -488,11 +488,11 @@ Three writer APIs coexist and it is worth knowing which is which:
 
 **Anchor files:**
 
-- [classic/DataFrameWriter.scala:55](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/DataFrameWriter.scala#L55) — the class
-- [classic/DataFrameWriter.scala:130](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/DataFrameWriter.scala#L130) — `saveCommand`, the V2-or-V1 decision tree; `saveToV1SourceCommand` at :265
-- [classic/DataFrameWriter.scala:315](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/DataFrameWriter.scala#L315) — `insertInto` and its by-position semantics
-- [classic/DataFrameWriterV2.scala:46](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/DataFrameWriterV2.scala#L46) / [classic/MergeIntoWriter.scala:42](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/MergeIntoWriter.scala#L42)
-- [classic/DataStreamWriter.scala:61](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/DataStreamWriter.scala#L61) — the streaming writer, which starts a query rather than running a command
+- [classic/DataFrameWriter.scala:55](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/DataFrameWriter.scala#L55) — the class
+- [classic/DataFrameWriter.scala:130](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/DataFrameWriter.scala#L130) — `saveCommand`, the V2-or-V1 decision tree; `saveToV1SourceCommand` at :265
+- [classic/DataFrameWriter.scala:315](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/DataFrameWriter.scala#L315) — `insertInto` and its by-position semantics
+- [classic/DataFrameWriterV2.scala:46](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/DataFrameWriterV2.scala#L46) / [classic/MergeIntoWriter.scala:42](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/MergeIntoWriter.scala#L42)
+- [classic/DataStreamWriter.scala:61](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/DataStreamWriter.scala#L61) — the streaming writer, which starts a query rather than running a command
 
 **Configs:** `spark.sql.sources.default`, `spark.sql.legacy.createHiveTableByDefault`,
 `spark.sql.storeAssignmentPolicy`
@@ -514,10 +514,10 @@ deciding whether to qualify it with the current catalog and database. That is wh
 
 **Anchor files:**
 
-- [classic/Catalog.scala:90](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/Catalog.scala#L90) — the class and its `sessionCatalog` accessor
-- [classic/Catalog.scala:146](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/Catalog.scala#L146) — `listDatabasesInternal`, the command-as-Dataset pattern
-- [classic/Catalog.scala:260](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/Catalog.scala#L260) — `makeTable`
-- [classic/Catalog.scala:430](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/Catalog.scala#L430) — the temp-view-versus-table qualification logic
+- [classic/Catalog.scala:90](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/Catalog.scala#L90) — the class and its `sessionCatalog` accessor
+- [classic/Catalog.scala:146](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/Catalog.scala#L146) — `listDatabasesInternal`, the command-as-Dataset pattern
+- [classic/Catalog.scala:260](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/Catalog.scala#L260) — `makeTable`
+- [classic/Catalog.scala:430](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/Catalog.scala#L430) — the temp-view-versus-table qualification logic
 
 **Configs:** `spark.sql.defaultCatalog`, `spark.sql.globalTempDatabase`
 
@@ -536,7 +536,7 @@ whether you used `.config()` or `.conf.set()`.
 
 **Anchor files:**
 
-- [classic/RuntimeConfig.scala:37](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/RuntimeConfig.scala#L37) — the class; `requireNonStaticConf` at :40–:47
+- [classic/RuntimeConfig.scala:37](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/RuntimeConfig.scala#L37) — the class; `requireNonStaticConf` at :40–:47
 
 **Maps to topics:** B2
 
@@ -554,9 +554,9 @@ not on the executor classpath.
 
 **Anchor files:**
 
-- [classic/UDFRegistration.scala:47](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/UDFRegistration.scala#L47) — the class
-- [classic/UDFRegistration.scala:86](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/UDFRegistration.scala#L86) — `register` and the parameter-count validation
-- [classic/UDFRegistration.scala:50](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/UDFRegistration.scala#L50) — `registerPython`; `registerJava` at :141
+- [classic/UDFRegistration.scala:47](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/UDFRegistration.scala#L47) — the class
+- [classic/UDFRegistration.scala:86](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/UDFRegistration.scala#L86) — `register` and the parameter-count validation
+- [classic/UDFRegistration.scala:50](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/UDFRegistration.scala#L50) — `registerPython`; `registerJava` at :141
 
 **Configs:** `spark.sql.legacy.allowUntypedScalaUDF`
 
@@ -577,9 +577,9 @@ which is exactly the kind of naming difference that breaks a downstream `select`
 
 **Anchor files:**
 
-- [classic/RelationalGroupedDataset.scala:54](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/RelationalGroupedDataset.scala#L54)
-- [classic/KeyValueGroupedDataset.scala:41](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/KeyValueGroupedDataset.scala#L41)
-- [classic/DataFrameNaFunctions.scala:37](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/DataFrameNaFunctions.scala#L37) / [classic/DataFrameStatFunctions.scala:39](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/DataFrameStatFunctions.scala#L39) — the `df.na` and `df.stat` namespaces, same builder pattern
+- [classic/RelationalGroupedDataset.scala:54](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/RelationalGroupedDataset.scala#L54)
+- [classic/KeyValueGroupedDataset.scala:41](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/KeyValueGroupedDataset.scala#L41)
+- [classic/DataFrameNaFunctions.scala:37](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/DataFrameNaFunctions.scala#L37) / [classic/DataFrameStatFunctions.scala:39](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/DataFrameStatFunctions.scala#L39) — the `df.na` and `df.stat` namespaces, same builder pattern
 
 **Configs:** `spark.sql.legacy.dataset.nameNonStructGroupingKeyAsValue`,
 `spark.sql.pivotMaxValues`
@@ -596,7 +596,7 @@ exists.
 
 **Anchor files:**
 
-- [classic/SQLContext.scala:59](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/SQLContext.scala#L59) — the class and the deprecation note
+- [classic/SQLContext.scala:59](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/SQLContext.scala#L59) — the class and the deprecation note
 
 **Maps to topics:** B2
 
@@ -622,10 +622,10 @@ session does not share a mutable artifact set with its parent.
 
 **Anchor files:**
 
-- [artifact/ArtifactManager.scala:56](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/artifact/ArtifactManager.scala#L56) — the class; the per-session paths at :69–:75
-- [artifact/ArtifactManager.scala:83](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/artifact/ArtifactManager.scala#L83) — `state`, null when isolation is off
-- [artifact/ArtifactManager.scala:110](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/artifact/ArtifactManager.scala#L110) — `withResources`
-- [artifact/ArtifactManager.scala:326](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/artifact/ArtifactManager.scala#L326) — `classloader`, with the two-point explanation in the comment at :343
+- [artifact/ArtifactManager.scala:56](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/artifact/ArtifactManager.scala#L56) — the class; the per-session paths at :69–:75
+- [artifact/ArtifactManager.scala:83](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/artifact/ArtifactManager.scala#L83) — `state`, null when isolation is off
+- [artifact/ArtifactManager.scala:110](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/artifact/ArtifactManager.scala#L110) — `withResources`
+- [artifact/ArtifactManager.scala:326](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/artifact/ArtifactManager.scala#L326) — `classloader`, with the two-point explanation in the comment at :343
 
 **Configs:** `spark.sql.artifact.isolation.enabled`,
 `spark.sql.artifact.isolation.alwaysApplyClassloader`, `spark.sql.artifact.cacheStorageLevel`,
@@ -651,9 +651,9 @@ format, and it is separate from `ColumnarRule` (which changes execution, not sto
 
 **Anchor files:**
 
-- [columnar/CachedBatchSerializer.scala:51](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/columnar/CachedBatchSerializer.scala#L51) — the trait; `CachedBatch` at :41
-- [columnar/CachedBatchSerializer.scala:140](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/columnar/CachedBatchSerializer.scala#L140) — `buildFilter`
-- [columnar/CachedBatchSerializer.scala:251](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/columnar/CachedBatchSerializer.scala#L251) — `SimpleMetricsCachedBatchSerializer` and its statistics-based skipping
+- [columnar/CachedBatchSerializer.scala:51](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/columnar/CachedBatchSerializer.scala#L51) — the trait; `CachedBatch` at :41
+- [columnar/CachedBatchSerializer.scala:140](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/columnar/CachedBatchSerializer.scala#L140) — `buildFilter`
+- [columnar/CachedBatchSerializer.scala:251](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/columnar/CachedBatchSerializer.scala#L251) — `SimpleMetricsCachedBatchSerializer` and its statistics-based skipping
 
 **Configs:** `spark.sql.cache.serializer`
 
@@ -696,15 +696,15 @@ documented synchronisation so a `clearCache` cannot race a concurrent materialis
 
 **Anchor files:**
 
-- [execution/columnar/InMemoryRelation.scala:105](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/columnar/InMemoryRelation.scala#L105) — `DefaultCachedBatchSerializer`; `DefaultCachedBatch` at :53, `CachedRDDBuilder` at :255, `buildBuffers` at :343
-- [execution/columnar/InMemoryTableScanExec.scala:53](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/columnar/InMemoryTableScanExec.scala#L53) — the scan; the filter application and batch counters at :144–:174
-- [execution/columnar/ColumnType.scala:111](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/columnar/ColumnType.scala#L111) — `ColumnType` and every concrete type below it
-- [execution/columnar/ColumnStats.scala:25](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/columnar/ColumnStats.scala#L25) — `ColumnStatisticsSchema` (the five statistics per column) and `PartitionStatistics`
-- [execution/columnar/ColumnBuilder.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/columnar/ColumnBuilder.scala) / [ColumnAccessor.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/columnar/ColumnAccessor.scala) / [NullableColumnBuilder.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/columnar/NullableColumnBuilder.scala) / [NullableColumnAccessor.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/columnar/NullableColumnAccessor.scala) — the build/read pair and their null-tracking layer
-- [execution/columnar/GenerateColumnAccessor.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/columnar/GenerateColumnAccessor.scala) — the codegen that turns a cached batch back into rows
-- [execution/columnar/compression/CompressionScheme.scala:50](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/columnar/compression/CompressionScheme.scala#L50) — the `Encoder`/`Decoder`/`CompressionScheme` triple and `AllCompressionSchemes`
-- [execution/columnar/compression/compressionSchemes.scala:33](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/columnar/compression/compressionSchemes.scala#L33) — the six schemes with their type ids
-- [execution/columnar/compression/CompressibleColumnBuilder.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/columnar/compression/CompressibleColumnBuilder.scala) / [CompressibleColumnAccessor.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/columnar/compression/CompressibleColumnAccessor.scala) — where the best scheme is chosen
+- [execution/columnar/InMemoryRelation.scala:105](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/columnar/InMemoryRelation.scala#L105) — `DefaultCachedBatchSerializer`; `DefaultCachedBatch` at :53, `CachedRDDBuilder` at :255, `buildBuffers` at :343
+- [execution/columnar/InMemoryTableScanExec.scala:53](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/columnar/InMemoryTableScanExec.scala#L53) — the scan; the filter application and batch counters at :144–:174
+- [execution/columnar/ColumnType.scala:111](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/columnar/ColumnType.scala#L111) — `ColumnType` and every concrete type below it
+- [execution/columnar/ColumnStats.scala:25](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/columnar/ColumnStats.scala#L25) — `ColumnStatisticsSchema` (the five statistics per column) and `PartitionStatistics`
+- [execution/columnar/ColumnBuilder.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/columnar/ColumnBuilder.scala) / [ColumnAccessor.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/columnar/ColumnAccessor.scala) / [NullableColumnBuilder.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/columnar/NullableColumnBuilder.scala) / [NullableColumnAccessor.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/columnar/NullableColumnAccessor.scala) — the build/read pair and their null-tracking layer
+- [execution/columnar/GenerateColumnAccessor.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/columnar/GenerateColumnAccessor.scala) — the codegen that turns a cached batch back into rows
+- [execution/columnar/compression/CompressionScheme.scala:50](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/columnar/compression/CompressionScheme.scala#L50) — the `Encoder`/`Decoder`/`CompressionScheme` triple and `AllCompressionSchemes`
+- [execution/columnar/compression/compressionSchemes.scala:33](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/columnar/compression/compressionSchemes.scala#L33) — the six schemes with their type ids
+- [execution/columnar/compression/CompressibleColumnBuilder.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/columnar/compression/CompressibleColumnBuilder.scala) / [CompressibleColumnAccessor.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/columnar/compression/CompressibleColumnAccessor.scala) — where the best scheme is chosen
 
 **Configs:** `spark.sql.inMemoryColumnarStorage.compressed` (`true`), `…batchSize` (`10000`),
 `…partitionPruning`, `…enableVectorizedReader`, `…hugeVectorThreshold`,
@@ -723,7 +723,7 @@ Controlled by `spark.sql.variable.substitute`; when off, the text passes through
 
 **Anchor files:**
 
-- [internal/VariableSubstitution.scala:29](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/internal/VariableSubstitution.scala#L29) — the class, the four bindings and the redaction
+- [internal/VariableSubstitution.scala:29](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/internal/VariableSubstitution.scala#L29) — the class, the four bindings and the redaction
 
 **Configs:** `spark.sql.variable.substitute`
 
@@ -750,10 +750,10 @@ Controlled by `spark.sql.variable.substitute`; when off, the text passes through
 
 **Anchor files:**
 
-- [classic/SQLImplicits.scala:27](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/SQLImplicits.scala#L27) / [classic/conversions.scala:38](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/conversions.scala#L38)
-- [classic/TableValuedFunction.scala:23](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/TableValuedFunction.scala#L23)
-- [classic/StreamingQueryManager.scala:51](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/StreamingQueryManager.scala#L51) / [classic/StreamingQuery.scala:22](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/StreamingQuery.scala#L22) / [classic/StreamingCheckpointManager.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/StreamingCheckpointManager.scala)
-- [internal/HiveSerDe.scala:26](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/internal/HiveSerDe.scala#L26) / [internal/package.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/internal/package.scala)
+- [classic/SQLImplicits.scala:27](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/SQLImplicits.scala#L27) / [classic/conversions.scala:38](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/conversions.scala#L38)
+- [classic/TableValuedFunction.scala:23](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/TableValuedFunction.scala#L23)
+- [classic/StreamingQueryManager.scala:51](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/StreamingQueryManager.scala#L51) / [classic/StreamingQuery.scala:22](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/StreamingQuery.scala#L22) / [classic/StreamingCheckpointManager.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/StreamingCheckpointManager.scala)
+- [internal/HiveSerDe.scala:26](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/internal/HiveSerDe.scala#L26) / [internal/package.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/internal/package.scala)
 
 **Maps to topics:** B2, A7
 

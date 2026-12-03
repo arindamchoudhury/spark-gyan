@@ -1,6 +1,6 @@
 ---
 subsystem: core
-spark_version: "4.2.0"
+spark_version: "4.2.1"
 swept_at: 2026-07-25
 group: rdd-layer
 all_groups: [rdd-layer, execution-engine, shuffle-memory, storage-serializer,
@@ -107,12 +107,12 @@ concepts:
 
 **Anchor files:**
 
-- [RDD.scala:84](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L84) — abstract class; 5-property contract in scaladoc at L69–76
-- [RDD.scala:334](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L334) — `iterator()`: cache/checkpoint branch
-- [RDD.scala:381](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L381) — `getOrCompute()`: block manager lookup
-- [MapPartitionsRDD.scala:56](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/MapPartitionsRDD.scala#L56) — canonical narrow subclass `compute`
-- [Dependency.scala:84](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/Dependency.scala#L84) — `ShuffleDependency`: wide dependency with push-shuffle state
-- [Partition.scala:23](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/Partition.scala#L23) — `Partition` trait: `index: Int` only
+- [RDD.scala:84](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L84) — abstract class; 5-property contract in scaladoc at L69–76
+- [RDD.scala:334](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L334) — `iterator()`: cache/checkpoint branch
+- [RDD.scala:381](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L381) — `getOrCompute()`: block manager lookup
+- [MapPartitionsRDD.scala:56](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/MapPartitionsRDD.scala#L56) — canonical narrow subclass `compute`
+- [Dependency.scala:84](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/Dependency.scala#L84) — `ShuffleDependency`: wide dependency with push-shuffle state
+- [Partition.scala:23](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/Partition.scala#L23) — `Partition` trait: `index: Int` only
 
 **Configs:** `spark.rdd.compress`, `spark.rdd.parallelListingThreshold`, `spark.rdd.limit.initialNumPartitions`, `spark.rdd.limit.scaleUpFactor`, `spark.rdd.cache.visibilityTracking.enabled`
 
@@ -128,10 +128,10 @@ concepts:
 
 **Anchor files:**
 
-- [RDD.scala:424](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L424) — `map`: `sc.clean` + `MapPartitionsRDD`
-- [RDD.scala:1072](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L1072) — `collect()`
-- [RDD.scala:1320](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L1320) — `count()`
-- [RDD.scala:1489](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L1489) — `take()`: incremental partition scan
+- [RDD.scala:424](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L424) — `map`: `sc.clean` + `MapPartitionsRDD`
+- [RDD.scala:1072](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L1072) — `collect()`
+- [RDD.scala:1320](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L1320) — `count()`
+- [RDD.scala:1489](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L1489) — `take()`: incremental partition scan
 
 **Configs:** `spark.rdd.limit.initialNumPartitions`, `spark.rdd.limit.scaleUpFactor`
 
@@ -145,12 +145,12 @@ concepts:
 
 **Anchor files:**
 
-- [Partitioner.scala:42](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/Partitioner.scala#L42) — abstract class
-- [Partitioner.scala:67](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/Partitioner.scala#L67) — `defaultPartitioner` selection
-- [Partitioner.scala:114](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/Partitioner.scala#L114) — `HashPartitioner`
-- [Partitioner.scala:176](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/Partitioner.scala#L176) — `RangePartitioner` with sampling constructor
-- [ShuffledRDD.scala:41](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/ShuffledRDD.scala#L41) — wide-dependency output RDD
-- [CoalescedRDD.scala:75](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/CoalescedRDD.scala#L75) — `coalesce` narrow path
+- [Partitioner.scala:41](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/Partitioner.scala#L41) — abstract class
+- [Partitioner.scala:66](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/Partitioner.scala#L66) — `defaultPartitioner` selection
+- [Partitioner.scala:113](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/Partitioner.scala#L113) — `HashPartitioner`
+- [Partitioner.scala:175](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/Partitioner.scala#L175) — `RangePartitioner` with sampling constructor
+- [ShuffledRDD.scala:41](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/ShuffledRDD.scala#L41) — wide-dependency output RDD
+- [CoalescedRDD.scala:75](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/CoalescedRDD.scala#L75) — `coalesce` narrow path
 
 **Configs:** `spark.rdd.parallelListingThreshold`, `spark.default.parallelism`
 
@@ -164,9 +164,9 @@ concepts:
 
 **Anchor files:**
 
-- [RDD.scala:166](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L166) — private `persist`: cleaner + `persistRDD` registration
-- [RDD.scala:205](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L205) — `cache()` alias
-- [RDD.scala:381](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L381) — `getOrCompute()`: runtime cache read
+- [RDD.scala:166](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L166) — private `persist`: cleaner + `persistRDD` registration
+- [RDD.scala:205](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L205) — `cache()` alias
+- [RDD.scala:381](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L381) — `getOrCompute()`: runtime cache read
 
 **Configs:** `spark.rdd.compress`, `spark.rdd.cache.visibilityTracking.enabled`, `spark.storage.maxReplicationFailures`, `spark.storage.memoryMapThreshold`, `spark.storage.replication.proactive`, `spark.storage.unrollMemoryGrowthFactor`, `spark.storage.unrollMemoryThreshold`
 
@@ -180,11 +180,11 @@ concepts:
 
 **Anchor files:**
 
-- [RDD.scala:1686](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L1686) — `checkpoint()`
-- [RDD.scala:1722](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L1722) — `localCheckpoint()`
-- [RDD.scala:1981](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L1981) — `markCheckpointed()`: lineage truncation
-- [RDDCheckpointData.scala:40](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/RDDCheckpointData.scala#L40) — state machine: Initialized → CheckpointingInProgress → Checkpointed
-- [ReliableRDDCheckpointData.scala:34](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/ReliableRDDCheckpointData.scala#L34) — DFS write path
+- [RDD.scala:1686](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L1686) — `checkpoint()`
+- [RDD.scala:1722](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L1722) — `localCheckpoint()`
+- [RDD.scala:1981](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L1981) — `markCheckpointed()`: lineage truncation
+- [RDDCheckpointData.scala:40](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/RDDCheckpointData.scala#L40) — state machine: Initialized → CheckpointingInProgress → Checkpointed
+- [ReliableRDDCheckpointData.scala:34](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/ReliableRDDCheckpointData.scala#L34) — DFS write path
 
 **Configs:** `spark.checkpoint.compress`, `spark.checkpoint.dir`, `spark.cleaner.referenceTracking.cleanCheckpoints`, `spark.rdd.checkpoint.cachePreferredLocsExpireTime`
 
@@ -198,10 +198,10 @@ concepts:
 
 **Anchor files:**
 
-- [Broadcast.scala:57](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/broadcast/Broadcast.scala#L57) — abstract base
-- [TorrentBroadcast.scala:60](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/broadcast/TorrentBroadcast.scala#L60) — sole implementation
-- [TorrentBroadcast.scala:139](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/broadcast/TorrentBroadcast.scala#L139) — `writeBlocks`: chunk + store on driver
-- [TorrentBroadcast.scala:189](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/broadcast/TorrentBroadcast.scala#L189) — `readBlocks`: peer-to-peer fetch with `tellMaster=true`
+- [Broadcast.scala:57](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/broadcast/Broadcast.scala#L57) — abstract base
+- [TorrentBroadcast.scala:60](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/broadcast/TorrentBroadcast.scala#L60) — sole implementation
+- [TorrentBroadcast.scala:139](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/broadcast/TorrentBroadcast.scala#L139) — `writeBlocks`: chunk + store on driver
+- [TorrentBroadcast.scala:189](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/broadcast/TorrentBroadcast.scala#L189) — `readBlocks`: peer-to-peer fetch with `tellMaster=true`
 
 **Configs:** `spark.broadcast.blockSize`, `spark.broadcast.checksum`, `spark.broadcast.compress`, `spark.broadcast.UDFCompressionThreshold`
 
@@ -217,10 +217,10 @@ concepts:
 
 **Anchor files:**
 
-- [ContextCleaner.scala:38](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ContextCleaner.scala#L38) — six `CleanupTask` subtypes
-- [ContextCleaner.scala:65](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ContextCleaner.scala#L65) — class declaration
-- [ContextCleaner.scala:153](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ContextCleaner.scala#L153) — registration methods
-- [ContextCleaner.scala:189](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ContextCleaner.scala#L189) — `keepCleaning` daemon loop
+- [ContextCleaner.scala:38](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ContextCleaner.scala#L38) — six `CleanupTask` subtypes
+- [ContextCleaner.scala:65](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ContextCleaner.scala#L65) — class declaration
+- [ContextCleaner.scala:153](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ContextCleaner.scala#L153) — registration methods
+- [ContextCleaner.scala:189](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ContextCleaner.scala#L189) — `keepCleaning` daemon loop
 
 **Configs:** `spark.cleaner.periodicGC.interval`, `spark.cleaner.referenceTracking`, `spark.cleaner.referenceTracking.blocking`, `spark.cleaner.referenceTracking.blocking.shuffle`, `spark.cleaner.referenceTracking.cleanCheckpoints`
 
@@ -234,10 +234,10 @@ concepts:
 
 **Anchor files:**
 
-- [PairRDDFunctions.scala:52](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/PairRDDFunctions.scala#L52) — class declaration
-- [PairRDDFunctions.scala:72](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/PairRDDFunctions.scala#L72) — `combineByKeyWithClassTag`: universal primitive
-- [PairRDDFunctions.scala:305](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/PairRDDFunctions.scala#L305) — `reduceByKey`: `mapSideCombine=true`
-- [PairRDDFunctions.scala:497](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/PairRDDFunctions.scala#L497) — `groupByKey`: `mapSideCombine=false`
+- [PairRDDFunctions.scala:52](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/PairRDDFunctions.scala#L52) — class declaration
+- [PairRDDFunctions.scala:72](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/PairRDDFunctions.scala#L72) — `combineByKeyWithClassTag`: universal primitive
+- [PairRDDFunctions.scala:305](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/PairRDDFunctions.scala#L305) — `reduceByKey`: `mapSideCombine=true`
+- [PairRDDFunctions.scala:497](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/PairRDDFunctions.scala#L497) — `groupByKey`: `mapSideCombine=false`
 
 **Maps to topics:** I4 (RDD Fundamentals), A4 (Data Skew and Shuffle Optimisation)
 
@@ -249,10 +249,10 @@ concepts:
 
 **Anchor files:**
 
-- [SparkContext.scala:2850](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkContext.scala#L2850) — `clean()`: driver entry point
-- [SparkClosureCleaner.scala:35](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/util/SparkClosureCleaner.scala#L35) — wrapper with serialization check
-- [ClosureCleaner.scala:37](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/util/ClosureCleaner.scala#L37) — ASM-based outer-field analysis (in `common/utils`, not `core`)
-- [RDD.scala:425](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L425) — call site in `map`: `val cleanF = sc.clean(f)`
+- [SparkContext.scala:2850](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkContext.scala#L2850) — `clean()`: driver entry point
+- [SparkClosureCleaner.scala:35](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/util/SparkClosureCleaner.scala#L35) — wrapper with serialization check
+- [ClosureCleaner.scala:37](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/util/ClosureCleaner.scala#L37) — ASM-based outer-field analysis (in `common/utils`, not `core`)
+- [RDD.scala:425](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L425) — call site in `map`: `val cleanF = sc.clean(f)`
 
 **Maps to topics:** I4 (RDD Fundamentals), E1 (Spark Internals)
 
@@ -264,9 +264,9 @@ concepts:
 
 **Anchor files:**
 
-- [AccumulatorV2.scala:44](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/util/AccumulatorV2.scala#L44) — abstract class
-- [AccumulatorV2.scala:51](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/util/AccumulatorV2.scala#L51) — `register()`: ID + cleanup registration
-- [ContextCleaner.scala:157](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ContextCleaner.scala#L157) — `registerAccumulatorForCleanup`
+- [AccumulatorV2.scala:44](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/util/AccumulatorV2.scala#L44) — abstract class
+- [AccumulatorV2.scala:51](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/util/AccumulatorV2.scala#L51) — `register()`: ID + cleanup registration
+- [ContextCleaner.scala:157](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ContextCleaner.scala#L157) — `registerAccumulatorForCleanup`
 
 **Maps to topics:** E1 (Spark Internals)
 
@@ -278,9 +278,9 @@ concepts:
 
 **Anchor files:**
 
-- [AsyncRDDActions.scala:35](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/AsyncRDDActions.scala#L35) — class declaration
-- [AsyncRDDActions.scala:40](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/AsyncRDDActions.scala#L40) — `countAsync`
-- [AsyncRDDActions.scala:69](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/AsyncRDDActions.scala#L69) — `takeAsync`: recursive-future scan
+- [AsyncRDDActions.scala:35](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/AsyncRDDActions.scala#L35) — class declaration
+- [AsyncRDDActions.scala:40](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/AsyncRDDActions.scala#L40) — `countAsync`
+- [AsyncRDDActions.scala:69](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/AsyncRDDActions.scala#L69) — `takeAsync`: recursive-future scan
 
 **Configs:** `spark.rdd.limit.initialNumPartitions`, `spark.rdd.limit.scaleUpFactor`
 
@@ -294,8 +294,8 @@ concepts:
 
 **Anchor files:**
 
-- [KryoSerializer.scala:63](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L63) — class; lines 68–101 read all configs
-- [KryoSerializer.scala:140](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L140) — `newKryo()`: built-in type registration
+- [KryoSerializer.scala:63](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L63) — class; lines 68–101 read all configs
+- [KryoSerializer.scala:140](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L140) — `newKryo()`: built-in type registration
 
 **Configs:** `spark.serializer`, `spark.serializer.objectStreamReset`, `spark.kryo.classesToRegister`, `spark.kryo.pool`, `spark.kryo.referenceTracking`, `spark.kryo.registrationRequired`, `spark.kryo.registrator`, `spark.kryo.unsafe`, `spark.kryoserializer.buffer`, `spark.kryoserializer.buffer.max`
 
@@ -311,12 +311,12 @@ concepts:
 
 **Anchor files:**
 
-- [RDD.scala:1336](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L1336) — `countApprox`, `confidence` default 0.95
-- [SparkContext.scala:2605](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkContext.scala#L2605) — `@DeveloperApi runApproximateJob`
-- [DAGScheduler.scala:1089](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L1089) — empty-RDD short circuit, returns a *final* result without running anything
-- [ApproximateActionListener.scala:70](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/partial/ApproximateActionListener.scala#L70) — `awaitResult`: the three-way timeout decision
-- [CountEvaluator.scala:50](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/partial/CountEvaluator.scala#L50) — `bound()`: remainder modelled as `Poisson(sum * (1 - p) / p)`
-- [PartialResult.scala:33](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/partial/PartialResult.scala#L33) — `getFinalValue()`, a `wait()` with no timeout
+- [RDD.scala:1336](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L1336) — `countApprox`, `confidence` default 0.95
+- [SparkContext.scala:2605](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkContext.scala#L2605) — `@DeveloperApi runApproximateJob`
+- [DAGScheduler.scala:1089](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L1089) — empty-RDD short circuit, returns a *final* result without running anything
+- [ApproximateActionListener.scala:70](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/partial/ApproximateActionListener.scala#L70) — `awaitResult`: the three-way timeout decision
+- [CountEvaluator.scala:50](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/partial/CountEvaluator.scala#L50) — `bound()`: remainder modelled as `Poisson(sum * (1 - p) / p)`
+- [PartialResult.scala:33](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/partial/PartialResult.scala#L33) — `getFinalValue()`, a `wait()` with no timeout
 
 !!! warning "The timeout does not cancel the job, and three failures are silent"
 
@@ -340,13 +340,13 @@ concepts:
 
 **Anchor files:**
 
-- [SparkContext.scala:1225](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkContext.scala#L1225) — `binaryFiles`
-- [PortableDataStream.scala:41](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/input/PortableDataStream.scala#L41) — `isSplitable = false`: why a 10 GB file is one task
-- [PortableDataStream.scala:47](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/input/PortableDataStream.scala#L47) — `setMinPartitions`: the only consumer of `spark.files.maxPartitionBytes` / `openCostInBytes`
-- [PortableDataStream.scala:202](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/input/PortableDataStream.scala#L202) — `toArray()`: whole file into one JVM byte array
-- [WholeTextFileInputFormat.scala:51](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/input/WholeTextFileInputFormat.scala#L51) — a *different* split formula that ignores both configs
-- [FixedLengthBinaryInputFormat.scala:68](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/input/FixedLengthBinaryInputFormat.scala#L68) — record-aligned `computeSplitSize`
-- [FixedLengthBinaryRecordReader.scala:87](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/input/FixedLengthBinaryRecordReader.scala#L87) — compressed input rejected outright
+- [SparkContext.scala:1225](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkContext.scala#L1225) — `binaryFiles`
+- [PortableDataStream.scala:41](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/input/PortableDataStream.scala#L41) — `isSplitable = false`: why a 10 GB file is one task
+- [PortableDataStream.scala:47](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/input/PortableDataStream.scala#L47) — `setMinPartitions`: the only consumer of `spark.files.maxPartitionBytes` / `openCostInBytes`
+- [PortableDataStream.scala:202](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/input/PortableDataStream.scala#L202) — `toArray()`: whole file into one JVM byte array
+- [WholeTextFileInputFormat.scala:51](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/input/WholeTextFileInputFormat.scala#L51) — a *different* split formula that ignores both configs
+- [FixedLengthBinaryInputFormat.scala:68](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/input/FixedLengthBinaryInputFormat.scala#L68) — record-aligned `computeSplitSize`
+- [FixedLengthBinaryRecordReader.scala:87](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/input/FixedLengthBinaryRecordReader.scala#L87) — compressed input rejected outright
 
 !!! warning "`minPartitions` means opposite things in the two whole-file APIs"
 
@@ -370,14 +370,14 @@ concepts:
 
 **Anchor files:**
 
-- [RDD.scala:556](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L556) — `sample`; `fraction` is an expectation, and with replacement it is the expected *multiplicity*, not a ceiling
-- [RDD.scala:639](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L639) — `takeSample`'s first job: a full `count()`
-- [RDD.scala:654](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L654) — the re-sample loop: `while (samples.length < num)`, each iteration a fresh `collect()` job, with only a `logWarning` and **no iteration cap**
-- [RDD.scala:644](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L644) — asking for `num >= count` without replacement degenerates to `collect()` plus a shuffle in driver memory
-- [PartitionwiseSampledRDD.scala:56](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/PartitionwiseSampledRDD.scala#L56) — one derived seed per partition, fixed at RDD construction, so re-running the same RDD samples the same rows
-- [PartitionwiseSampledRDD.scala:71](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/PartitionwiseSampledRDD.scala#L71) — the determinism rule: an `UNORDERED` parent makes the sample **`INDETERMINATE`**
-- [PairRDDFunctions.scala:256](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/PairRDDFunctions.scala#L256) — `sampleByKey`: one pass, per-key fractions honoured only in expectation
-- [PairRDDFunctions.scala:285](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/PairRDDFunctions.scala#L285) — `sampleByKeyExact`: **additional passes** over the RDD to hit the requested counts
+- [RDD.scala:556](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L556) — `sample`; `fraction` is an expectation, and with replacement it is the expected *multiplicity*, not a ceiling
+- [RDD.scala:639](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L639) — `takeSample`'s first job: a full `count()`
+- [RDD.scala:654](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L654) — the re-sample loop: `while (samples.length < num)`, each iteration a fresh `collect()` job, with only a `logWarning` and **no iteration cap**
+- [RDD.scala:644](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L644) — asking for `num >= count` without replacement degenerates to `collect()` plus a shuffle in driver memory
+- [PartitionwiseSampledRDD.scala:56](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/PartitionwiseSampledRDD.scala#L56) — one derived seed per partition, fixed at RDD construction, so re-running the same RDD samples the same rows
+- [PartitionwiseSampledRDD.scala:71](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/PartitionwiseSampledRDD.scala#L71) — the determinism rule: an `UNORDERED` parent makes the sample **`INDETERMINATE`**
+- [PairRDDFunctions.scala:256](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/PairRDDFunctions.scala#L256) — `sampleByKey`: one pass, per-key fractions honoured only in expectation
+- [PairRDDFunctions.scala:285](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/PairRDDFunctions.scala#L285) — `sampleByKeyExact`: **additional passes** over the RDD to hit the requested counts
 
 !!! warning "Sampling a shuffled RDD makes the stage indeterminate"
 
@@ -401,12 +401,12 @@ concepts:
 
 **Anchor files:**
 
-- [HadoopRDD.scala:226](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/HadoopRDD.scala#L226) — `getPartitions`: the split→partition mapping, which is why partition count is decided by the InputFormat and not by Spark
-- [HadoopRDD.scala:232](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/HadoopRDD.scala#L232) — `spark.hadoopRDD.ignoreEmptySplits`; off by default, so an input with many empty files produces many empty tasks
-- [HadoopRDD.scala:179](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/HadoopRDD.scala#L179) — `CONFIGURATION_INSTANTIATION_LOCK`: cloning a `JobConf` is not thread-safe (HADOOP-10456), so every executor task serialises through one JVM-wide monitor here
-- [HadoopRDD.scala:283](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/HadoopRDD.scala#L283) — `InputFileBlockHolder.set`, per split
-- [InputFileBlockHolder.scala:42](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/InputFileBlockHolder.scala#L42) — the `InheritableThreadLocal` holding an `AtomicReference`, deliberately shaped so a **child** thread's write is visible to the parent — the Python UDF case (SPARK-28153)
-- [HadoopRDD.scala:135](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/HadoopRDD.scala#L135) — `spark.files.ignoreCorruptFiles` / `ignoreMissingFiles` read here, the RDD-level equivalents of the `spark.sql.files.*` pair
+- [HadoopRDD.scala:226](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/HadoopRDD.scala#L226) — `getPartitions`: the split→partition mapping, which is why partition count is decided by the InputFormat and not by Spark
+- [HadoopRDD.scala:232](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/HadoopRDD.scala#L232) — `spark.hadoopRDD.ignoreEmptySplits`; off by default, so an input with many empty files produces many empty tasks
+- [HadoopRDD.scala:179](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/HadoopRDD.scala#L179) — `CONFIGURATION_INSTANTIATION_LOCK`: cloning a `JobConf` is not thread-safe (HADOOP-10456), so every executor task serialises through one JVM-wide monitor here
+- [HadoopRDD.scala:283](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/HadoopRDD.scala#L283) — `InputFileBlockHolder.set`, per split
+- [InputFileBlockHolder.scala:42](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/InputFileBlockHolder.scala#L42) — the `InheritableThreadLocal` holding an `AtomicReference`, deliberately shaped so a **child** thread's write is visible to the parent — the Python UDF case (SPARK-28153)
+- [HadoopRDD.scala:135](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/HadoopRDD.scala#L135) — `spark.files.ignoreCorruptFiles` / `ignoreMissingFiles` read here, the RDD-level equivalents of the `spark.sql.files.*` pair
 
 !!! info "This is the RDD-level twin of the DataFrame file scan, with a different config family"
 
@@ -424,12 +424,12 @@ concepts:
 
 **Anchor files:**
 
-- [CoGroupedRDD.scala:98](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/CoGroupedRDD.scala#L98) — `getDependencies`: the per-parent decision, the mechanism behind "one side of the join was already partitioned so only the other shuffled"
-- [CoGroupedRDD.scala:78](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/CoGroupedRDD.scala#L78) — the class; values are buffered per key in a `CompactBuffer`, so one hot key is one JVM-heap buffer on one executor
-- [CoGroupedRDD.scala:29](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/CoGroupedRDD.scala#L29) — `ExternalAppendOnlyMap`: cogroup can spill, unlike a `groupByKey` result held in a buffer
-- [OrderedRDDFunctions.scala:61](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/OrderedRDDFunctions.scala#L61) — `sortByKey` builds a `RangePartitioner`, which **samples the RDD eagerly** — a job before the job
-- [OrderedRDDFunctions.scala:76](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/OrderedRDDFunctions.scala#L76) — `repartitionAndSortWithinPartitions`: sorting inside the shuffle machinery rather than after it, which is strictly cheaper than `repartition().sortWithinPartitions()`
-- [OrderedRDDFunctions.scala:95](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/OrderedRDDFunctions.scala#L95) — `filterByRange`: prunes whole partitions when the RDD has a `RangePartitioner`
+- [CoGroupedRDD.scala:98](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/CoGroupedRDD.scala#L98) — `getDependencies`: the per-parent decision, the mechanism behind "one side of the join was already partitioned so only the other shuffled"
+- [CoGroupedRDD.scala:78](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/CoGroupedRDD.scala#L78) — the class; values are buffered per key in a `CompactBuffer`, so one hot key is one JVM-heap buffer on one executor
+- [CoGroupedRDD.scala:29](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/CoGroupedRDD.scala#L29) — `ExternalAppendOnlyMap`: cogroup can spill, unlike a `groupByKey` result held in a buffer
+- [OrderedRDDFunctions.scala:61](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/OrderedRDDFunctions.scala#L61) — `sortByKey` builds a `RangePartitioner`, which **samples the RDD eagerly** — a job before the job
+- [OrderedRDDFunctions.scala:76](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/OrderedRDDFunctions.scala#L76) — `repartitionAndSortWithinPartitions`: sorting inside the shuffle machinery rather than after it, which is strictly cheaper than `repartition().sortWithinPartitions()`
+- [OrderedRDDFunctions.scala:95](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/OrderedRDDFunctions.scala#L95) — `filterByRange`: prunes whole partitions when the RDD has a `RangePartitioner`
 
 **Maps to topics:** I4, B7, A4
 
@@ -441,10 +441,10 @@ concepts:
 
 **Anchor files:**
 
-- [UnionRDD.scala:74](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/UnionRDD.scala#L74) — `isPartitionListingParallel`: above `spark.rdd.parallelListingThreshold` (10) parents, partition listing goes parallel — union of many RDDs is a driver-side cost
-- [PartitionerAwareUnionRDD.scala:57](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/PartitionerAwareUnionRDD.scala#L57) — when every parent shares a partitioner, the union **keeps it**, so a following `reduceByKey` needs no shuffle; a plain `UnionRDD` loses it
-- [ZippedWithIndexRDD.scala:55](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/ZippedWithIndexRDD.scala#L55) — `startIndices` is computed in the **constructor**, by running a job
-- [CartesianRDD.scala:61](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/CartesianRDD.scala#L61) — `partitionNum = rdd1.partitions × rdd2.partitions`, and each partition of `rdd2` is re-read once per partition of `rdd1`
+- [UnionRDD.scala:74](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/UnionRDD.scala#L74) — `isPartitionListingParallel`: above `spark.rdd.parallelListingThreshold` (10) parents, partition listing goes parallel — union of many RDDs is a driver-side cost
+- [PartitionerAwareUnionRDD.scala:57](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/PartitionerAwareUnionRDD.scala#L57) — when every parent shares a partitioner, the union **keeps it**, so a following `reduceByKey` needs no shuffle; a plain `UnionRDD` loses it
+- [ZippedWithIndexRDD.scala:55](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/ZippedWithIndexRDD.scala#L55) — `startIndices` is computed in the **constructor**, by running a job
+- [CartesianRDD.scala:61](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/CartesianRDD.scala#L61) — `partitionNum = rdd1.partitions × rdd2.partitions`, and each partition of `rdd2` is re-read once per partition of `rdd1`
 
 !!! warning "`zipWithIndex` is a transformation that runs a job immediately"
 
@@ -466,12 +466,12 @@ concepts:
 
 **Anchor files:**
 
-- [CoalescedRDD.scala:147](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/CoalescedRDD.scala#L147) — the algorithm commentary: coupon-collector estimation and the locality-vs-balance slack, `1.0` all locality and `0` all balance
-- [CoalescedRDD.scala:157](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/CoalescedRDD.scala#L157) — `balanceSlack = 0.10`, hardcoded and not a config
-- [CoalescedRDD.scala:243](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/CoalescedRDD.scala#L243) — `setupGroups`; with no preferred locations anywhere it degenerates to `targetLen` empty groups and pure round-robin
-- [CoalescedRDD.scala:88](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/CoalescedRDD.scala#L88) — `getPartitions` delegates to the `PartitionCoalescer`
-- [coalesce-public.scala:30](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/coalesce-public.scala#L30) — the `PartitionCoalescer` `DeveloperApi` and `PartitionGroup`
-- [SortedMergeCoalescedRDD.scala:28](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/SortedMergeCoalescedRDD.scala#L28) — **new in 4.2.0** ([SPARK-55715]): coalescing by k-way min-heap merge instead of concatenation, so locally-sorted inputs stay sorted; used by `GroupPartitionsExec` to keep `outputOrdering`
+- [CoalescedRDD.scala:147](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/CoalescedRDD.scala#L147) — the algorithm commentary: coupon-collector estimation and the locality-vs-balance slack, `1.0` all locality and `0` all balance
+- [CoalescedRDD.scala:157](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/CoalescedRDD.scala#L157) — `balanceSlack = 0.10`, hardcoded and not a config
+- [CoalescedRDD.scala:243](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/CoalescedRDD.scala#L243) — `setupGroups`; with no preferred locations anywhere it degenerates to `targetLen` empty groups and pure round-robin
+- [CoalescedRDD.scala:88](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/CoalescedRDD.scala#L88) — `getPartitions` delegates to the `PartitionCoalescer`
+- [coalesce-public.scala:30](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/coalesce-public.scala#L30) — the `PartitionCoalescer` `DeveloperApi` and `PartitionGroup`
+- [SortedMergeCoalescedRDD.scala:28](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/SortedMergeCoalescedRDD.scala#L28) — **new in 4.2.0** ([SPARK-55715]): coalescing by k-way min-heap merge instead of concatenation, so locally-sorted inputs stay sorted; used by `GroupPartitionsExec` to keep `outputOrdering`
 
 !!! info "The algorithm assumes a small target"
 
@@ -489,11 +489,11 @@ concepts:
 
 **Anchor files:**
 
-- [PartitionEvaluator.scala:29](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/PartitionEvaluator.scala#L29) — the trait; `eval` takes *varargs* iterators, which is what lets one API serve both map and zip shapes
-- [MapPartitionsWithEvaluatorRDD.scala:32](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/MapPartitionsWithEvaluatorRDD.scala#L32) — evaluator created **per partition**, inside `compute`
-- [RDD.scala:938](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L938) — `mapPartitionsWithEvaluator`, and `zipPartitionsWithEvaluator` below it
-- [RDDBarrier.scala:87](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/RDDBarrier.scala#L87) — the barrier variant, so gang-scheduled stages get the same API
-- [basicPhysicalOperators.scala:100](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/basicPhysicalOperators.scala#L100) — a real caller in `sql/core`
+- [PartitionEvaluator.scala:29](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/PartitionEvaluator.scala#L29) — the trait; `eval` takes *varargs* iterators, which is what lets one API serve both map and zip shapes
+- [MapPartitionsWithEvaluatorRDD.scala:32](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/MapPartitionsWithEvaluatorRDD.scala#L32) — evaluator created **per partition**, inside `compute`
+- [RDD.scala:938](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L938) — `mapPartitionsWithEvaluator`, and `zipPartitionsWithEvaluator` below it
+- [RDDBarrier.scala:87](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/RDDBarrier.scala#L87) — the barrier variant, so gang-scheduled stages get the same API
+- [basicPhysicalOperators.scala:102](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/basicPhysicalOperators.scala#L102) — a real caller in `sql/core`
 
 !!! info "Why SQL stopped using plain `mapPartitions`"
 
@@ -509,9 +509,9 @@ concepts:
 
 **Anchor files:**
 
-- [RDDOperationScope.scala:99](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/RDDOperationScope.scala#L99) — `withScope`, the wrapper every RDD method uses
-- [RDDOperationScope.scala:150](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/RDDOperationScope.scala#L150) — `RDD_SCOPE_KEY` and `RDD_SCOPE_NO_OVERRIDE_KEY` in local properties: the scope rides with the job, not the thread that built the RDD
-- [RDD.scala:1455](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L1455) — a representative call site: `def zipWithIndex(): RDD[(T, Long)] = withScope { … }`
+- [RDDOperationScope.scala:99](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/RDDOperationScope.scala#L99) — `withScope`, the wrapper every RDD method uses
+- [RDDOperationScope.scala:150](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/RDDOperationScope.scala#L150) — `RDD_SCOPE_KEY` and `RDD_SCOPE_NO_OVERRIDE_KEY` in local properties: the scope rides with the job, not the thread that built the RDD
+- [RDD.scala:1455](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/rdd/RDD.scala#L1455) — a representative call site: `def zipWithIndex(): RDD[(T, Long)] = withScope { … }`
 
 !!! info "A custom RDD written outside `withScope` shows up unlabelled"
 

@@ -1,6 +1,6 @@
 ---
 subsystem: core
-spark_version: "4.2.0"
+spark_version: "4.2.1"
 swept_at: 2026-07-25
 group: monitoring
 all_groups: [rdd-layer, execution-engine, shuffle-memory, storage-serializer, submit-standalone, monitoring, config-security, rpc-resources, api-bridge]
@@ -96,17 +96,17 @@ flowchart TD
 
 **Anchor files:**
 
-- [LiveListenerBus.scala:126](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/LiveListenerBus.scala#L126) — `post`, buffered-vs-live branch
-- [LiveListenerBus.scala:89](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/LiveListenerBus.scala#L89) — `addToQueue`, per-queue creation
-- [LiveListenerBus.scala:263](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/LiveListenerBus.scala#L263) — `LiveListenerBusMetrics` (registered as a metrics `Source` named `LiveListenerBus`)
-- [AsyncEventQueue.scala:53](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/AsyncEventQueue.scala#L53) — per-queue capacity resolution
-- [AsyncEventQueue.scala:158](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/AsyncEventQueue.scala#L158) — `post`: **the event-drop path**
+- [LiveListenerBus.scala:126](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/LiveListenerBus.scala#L126) — `post`, buffered-vs-live branch
+- [LiveListenerBus.scala:89](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/LiveListenerBus.scala#L89) — `addToQueue`, per-queue creation
+- [LiveListenerBus.scala:263](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/LiveListenerBus.scala#L263) — `LiveListenerBusMetrics` (registered as a metrics `Source` named `LiveListenerBus`)
+- [AsyncEventQueue.scala:53](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/AsyncEventQueue.scala#L53) — per-queue capacity resolution
+- [AsyncEventQueue.scala:158](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/AsyncEventQueue.scala#L158) — `post`: **the event-drop path**
 
 !!! warning "Event-queue overflow silently drops monitoring data"
     `AsyncEventQueue.post` calls `eventQueue.offer(event)`; if the bounded queue is full it does **not** block — it drops the event, increments `droppedEvents` (metric `queue.<name>.numDroppedEvents`) and `droppedEventsCounter`, logs one `logError` the first time (`logDroppedEvent` latch), and thereafter logs a rate-limited `logWarning` at most once per 60s (`LOGGING_INTERVAL`). Dropped task events mean the UI/History view of that stage is permanently incomplete. Capacity is `spark.scheduler.listenerbus.eventqueue.<name>.capacity` if set, else `spark.scheduler.listenerbus.eventqueue.capacity` (default 10000). Per-listener processing time is timed only up to `spark.scheduler.listenerbus.metrics.maxListenerClassesTimed` (128) distinct classes.
 
 !!! info "Slow-listener logging"
-    Slow-event logging is governed by `spark.scheduler.listenerbus.logSlowEvent` and its `.threshold` (1s) — these are consumed in the `SparkListenerBus`/`ListenerBus` posting path. On stop, `spark.scheduler.listenerbus.exitTimeout` (default 0 = wait indefinitely) bounds how long `AsyncEventQueue.stop` joins the dispatch thread after enqueuing the `POISON_PILL` ([AsyncEventQueue.scala:153](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/AsyncEventQueue.scala#L153)).
+    Slow-event logging is governed by `spark.scheduler.listenerbus.logSlowEvent` and its `.threshold` (1s) — these are consumed in the `SparkListenerBus`/`ListenerBus` posting path. On stop, `spark.scheduler.listenerbus.exitTimeout` (default 0 = wait indefinitely) bounds how long `AsyncEventQueue.stop` joins the dispatch thread after enqueuing the `POISON_PILL` ([AsyncEventQueue.scala:153](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/AsyncEventQueue.scala#L153)).
 
 **Configs:** `spark.scheduler.listenerbus.eventqueue.capacity`, `spark.scheduler.listenerbus.exitTimeout`, `spark.scheduler.listenerbus.logSlowEvent`, `spark.scheduler.listenerbus.logSlowEvent.threshold`, `spark.scheduler.listenerbus.metrics.maxListenerClassesTimed`
 
@@ -122,11 +122,11 @@ flowchart TD
 
 **Anchor files:**
 
-- [EventLoggingListener.scala:82](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/EventLoggingListener.scala#L82) — `start` / `initEventLog` (writes `SparkListenerLogStart` with `SPARK_VERSION` as first line)
-- [EventLoggingListener.scala:136](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/EventLoggingListener.scala#L136) — `onStageCompleted`: emits per-executor `SparkListenerStageExecutorMetrics` when `logStageExecutorMetrics` on
-- [EventLoggingListener.scala:285](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/EventLoggingListener.scala#L285) — `redactProperties` (only conf-backed keys redacted)
-- [SparkContext.scala:658](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkContext.scala#L658) — driver wiring
-- [EventLogFileWriters.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/history/EventLogFileWriters.scala) — `SingleEventLogFileWriter` vs `RollingEventLogFilesWriter`; buffer size, compression, overwrite, erasure-coding all resolved here
+- [EventLoggingListener.scala:82](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/EventLoggingListener.scala#L82) — `start` / `initEventLog` (writes `SparkListenerLogStart` with `SPARK_VERSION` as first line)
+- [EventLoggingListener.scala:136](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/EventLoggingListener.scala#L136) — `onStageCompleted`: emits per-executor `SparkListenerStageExecutorMetrics` when `logStageExecutorMetrics` on
+- [EventLoggingListener.scala:285](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/EventLoggingListener.scala#L285) — `redactProperties` (only conf-backed keys redacted)
+- [SparkContext.scala:658](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkContext.scala#L658) — driver wiring
+- [EventLogFileWriters.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/history/EventLogFileWriters.scala) — `SingleEventLogFileWriter` vs `RollingEventLogFilesWriter`; buffer size, compression, overwrite, erasure-coding all resolved here
 
 !!! info "Rolling is on by default"
     `spark.eventLog.rolling.enabled` defaults **true** (4.2.0): the app dir holds `appstatus_…` plus indexed `events_<n>_…` files, each capped by `spark.eventLog.rolling.maxFileSize` (128m). This is the on-disk shape the compactor and History Server expect. `spark.eventLog.compress` (true) + `spark.eventLog.compression.codec` (ZSTD) control compression; `spark.eventLog.buffer.kb` (100k) the output buffer; `spark.eventLog.overwrite`, `spark.eventLog.erasureCoding.enabled`, `spark.eventLog.excludedPatterns` the file semantics.
@@ -147,11 +147,11 @@ flowchart TD
 
 **Anchor files:**
 
-- [AppStatusStore.scala:857](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/status/AppStatusStore.scala#L857) — `createLiveStore` (store path, ElementTrackingStore, listener)
-- [AppStatusStore.scala:42](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/status/AppStatusStore.scala#L42) — the read wrapper (`store.view(classOf[JobDataWrapper])`, etc.)
-- [AppStatusListener.scala:46](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/status/AppStatusListener.scala#L46) — listener ctor, `live` flag, `liveUpdatePeriodNs`
-- [ElementTrackingStore.scala:127](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/status/ElementTrackingStore.scala#L127) — `write(value, checkTriggers)` + `LatchedTriggers.fireOnce`
-- [SparkContext.scala:496](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkContext.scala#L496) — `AppStatusStore.createLiveStore` + `addToStatusQueue`
+- [AppStatusStore.scala:857](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/status/AppStatusStore.scala#L857) — `createLiveStore` (store path, ElementTrackingStore, listener)
+- [AppStatusStore.scala:42](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/status/AppStatusStore.scala#L42) — the read wrapper (`store.view(classOf[JobDataWrapper])`, etc.)
+- [AppStatusListener.scala:46](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/status/AppStatusListener.scala#L46) — listener ctor, `live` flag, `liveUpdatePeriodNs`
+- [ElementTrackingStore.scala:127](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/status/ElementTrackingStore.scala#L127) — `write(value, checkTriggers)` + `LatchedTriggers.fireOnce`
+- [SparkContext.scala:496](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkContext.scala#L496) — `AppStatusStore.createLiveStore` + `addToStatusQueue`
 
 !!! info "Live vs replay update cadence"
     In **live** mode, updates throttle to `spark.ui.liveUpdate.period` (100ms), with a stale-data flush floor of `spark.ui.liveUpdate.minFlushPeriod` (1s). In **replay** mode `liveUpdatePeriodNs = -1` ("never update" until the final flush) — the SHS also sets `spark.appStateStore.asyncTracking.enable=false` so trigger actions run synchronously on the replay thread (see `rebuildAppStore`). `spark.ui.store.path` switches the live store from in-memory to a local RocksDB-backed KVStore.
@@ -170,9 +170,9 @@ flowchart TD
 
 **Anchor files:**
 
-- [LiveEntity.scala:43](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/status/LiveEntity.scala#L43) — `LiveEntity.write` / `doUpdate`
-- [AppStatusListener.scala:92](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/status/AppStatusListener.scala#L92) — retention trigger registration
-- [storeTypes.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/status/storeTypes.scala) — `*Wrapper` KVStore row types + indices
+- [LiveEntity.scala:43](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/status/LiveEntity.scala#L43) — `LiveEntity.write` / `doUpdate`
+- [AppStatusListener.scala:92](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/status/AppStatusListener.scala#L92) — retention trigger registration
+- [storeTypes.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/status/storeTypes.scala) — `*Wrapper` KVStore row types + indices
 
 !!! warning "Retention is lossy by design"
     The retained-* limits are hard caps on stored rows, not on what the app did. Once `spark.ui.retainedJobs` (1000) / `retainedStages` (1000) / `retainedTasks` (100000, per stage via `MAX_RETAINED_TASKS_PER_STAGE`) / `retainedDeadExecutors` (100) are exceeded, the oldest entries are evicted from the store and disappear from both the live UI and the reconstructed History UI. `spark.ui.dagGraph.retainedRootRDDs` bounds DAG-viz root RDDs.
@@ -191,11 +191,11 @@ flowchart TD
 
 **Anchor files:**
 
-- [SparkUI.scala:98](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ui/SparkUI.scala#L98) — `initialize` (tab wiring; `PrometheusResource` attached when `UI_PROMETHEUS_ENABLED`)
-- [SparkUI.scala:253](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ui/SparkUI.scala#L253) — `create`
-- [WebUI.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ui/WebUI.scala) — `attachTab`/`attachPage`/`attachHandler` base
-- [JettyUtils.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ui/JettyUtils.scala) — servlet/handler creation, request-header size, Jetty stop timeout, SNI host check
-- Tabs: [JobsTab.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ui/jobs/JobsTab.scala), [StagesTab.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ui/jobs/StagesTab.scala), [StorageTab.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ui/storage/StorageTab.scala), [EnvironmentPage.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ui/env/EnvironmentPage.scala), [ExecutorsTab.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ui/exec/ExecutorsTab.scala)
+- [SparkUI.scala:101](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ui/SparkUI.scala#L101) — `initialize` (tab wiring; `PrometheusResource` attached when `UI_PROMETHEUS_ENABLED`)
+- [SparkUI.scala:272](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ui/SparkUI.scala#L272) — `create`
+- [WebUI.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ui/WebUI.scala) — `attachTab`/`attachPage`/`attachHandler` base
+- [JettyUtils.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ui/JettyUtils.scala) — servlet/handler creation, request-header size, Jetty stop timeout, SNI host check
+- Tabs: [JobsTab.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ui/jobs/JobsTab.scala), [StagesTab.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ui/jobs/StagesTab.scala), [StorageTab.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ui/storage/StorageTab.scala), [EnvironmentPage.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ui/env/EnvironmentPage.scala), [ExecutorsTab.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ui/exec/ExecutorsTab.scala)
 
 !!! info "Thread dumps, flamegraphs, heap histograms, timelines"
     `ExecutorThreadDumpPage`/`TaskThreadDumpPage` gate on `spark.ui.threadDumpsEnabled`; flamegraph rendering on `spark.ui.threadDump.flamegraphEnabled`; `ExecutorHeapHistogramPage` on `spark.ui.heapHistogramEnabled`. The event-timeline widgets are bounded by `spark.ui.timelineEnabled` and the four `spark.ui.timeline.{jobs,stages,tasks,executors}.maximum` caps. `spark.ui.killEnabled` exposes the job/stage kill links; `spark.ui.showErrorStacks` controls stack-trace display; `spark.ui.groupSQLSubExecutionEnabled` groups sub-executions on the SQL tab.
@@ -214,9 +214,9 @@ flowchart TD
 
 **Anchor files:**
 
-- [AppStatusSource.scala:32](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/status/AppStatusSource.scala#L32) — `class AppStatusSource extends Source`
-- [AppStatusSource.scala:89](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/status/AppStatusSource.scala#L89) — `createSource` gate
-- [SparkContext.scala:731](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkContext.scala#L731) — registration
+- [AppStatusSource.scala:32](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/status/AppStatusSource.scala#L32) — `class AppStatusSource extends Source`
+- [AppStatusSource.scala:89](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/status/AppStatusSource.scala#L89) — `createSource` gate
+- [SparkContext.scala:731](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkContext.scala#L731) — registration
 
 **Configs:** `spark.metrics.appStatusSource.enabled`
 
@@ -234,12 +234,12 @@ flowchart TD
 
 **Anchor files:**
 
-- [MetricsSystem.scala:181](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/metrics/MetricsSystem.scala#L181) — `registerSources` (reflection)
-- [MetricsSystem.scala:199](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/metrics/MetricsSystem.scala#L199) — `registerSinks`; `servlet`/`prometheusServlet` special cases + 2-arg/3-arg ctor fallback
-- [MetricsSystem.scala:131](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/metrics/MetricsSystem.scala#L131) — `buildRegistryName` (`<namespace>.<executorId>.<sourceName>`; uses `spark.metrics.namespace` / `spark.app.id`)
-- [MetricsConfig.scala:53](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/metrics/MetricsConfig.scala#L53) — `initialize`
-- [MetricsConfig.scala:108](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/metrics/MetricsConfig.scala#L108) — `subProperties` (the `[instance].[type].[name]` unflattening)
-- [SparkContext.scala:656](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkContext.scala#L656) — `metricsSystem.start(...)` + `getServletHandlers` attached to UI at [:702](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkContext.scala#L702)
+- [MetricsSystem.scala:181](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/metrics/MetricsSystem.scala#L181) — `registerSources` (reflection)
+- [MetricsSystem.scala:199](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/metrics/MetricsSystem.scala#L199) — `registerSinks`; `servlet`/`prometheusServlet` special cases + 2-arg/3-arg ctor fallback
+- [MetricsSystem.scala:131](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/metrics/MetricsSystem.scala#L131) — `buildRegistryName` (`<namespace>.<executorId>.<sourceName>`; uses `spark.metrics.namespace` / `spark.app.id`)
+- [MetricsConfig.scala:53](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/metrics/MetricsConfig.scala#L53) — `initialize`
+- [MetricsConfig.scala:108](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/metrics/MetricsConfig.scala#L108) — `subProperties` (the `[instance].[type].[name]` unflattening)
+- [SparkContext.scala:656](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkContext.scala#L656) — `metricsSystem.start(...)` + `getServletHandlers` attached to UI at [:702](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkContext.scala#L702)
 
 !!! info "Two default servlet sinks are always present"
     `MetricsConfig.setDefaultProperties` hard-codes `*.sink.servlet` → `MetricsServlet` at `/metrics/json` (plus `/metrics/master/json`, `/metrics/applications/json`). So even with no `metrics.properties`, the JSON servlet exists. `spark.metrics.staticSources.enabled` toggles whether `StaticSources` are registered at start; `spark.metrics.executorMetricsSource.enabled` toggles the executor `ExecutorMetricsSource`. `MetricsSystem.checkMinimalPollingPeriod` forbids sink poll periods below 1 second.
@@ -258,9 +258,9 @@ flowchart TD
 
 **Anchor files:**
 
-- [Sink.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/metrics/sink/Sink.scala) — trait (`start`/`stop`/`report`)
-- [ConsoleSink.scala:27](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/metrics/sink/ConsoleSink.scala#L27) — representative period/unit + `ConsoleReporter`
-- [CsvSink.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/metrics/sink/CsvSink.scala), [JmxSink.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/metrics/sink/JmxSink.scala), [GraphiteSink.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/metrics/sink/GraphiteSink.scala), [Slf4jSink.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/metrics/sink/Slf4jSink.scala), [StatsdSink.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/metrics/sink/StatsdSink.scala) (+ `StatsdReporter`), [MetricsServlet.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/metrics/sink/MetricsServlet.scala), [PrometheusServlet.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/metrics/sink/PrometheusServlet.scala)
+- [Sink.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/metrics/sink/Sink.scala) — trait (`start`/`stop`/`report`)
+- [ConsoleSink.scala:27](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/metrics/sink/ConsoleSink.scala#L27) — representative period/unit + `ConsoleReporter`
+- [CsvSink.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/metrics/sink/CsvSink.scala), [JmxSink.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/metrics/sink/JmxSink.scala), [GraphiteSink.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/metrics/sink/GraphiteSink.scala), [Slf4jSink.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/metrics/sink/Slf4jSink.scala), [StatsdSink.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/metrics/sink/StatsdSink.scala) (+ `StatsdReporter`), [MetricsServlet.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/metrics/sink/MetricsServlet.scala), [PrometheusServlet.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/metrics/sink/PrometheusServlet.scala)
 
 !!! info "Servlet sinks are not periodic"
     `MetricsServlet` and `PrometheusServlet` are treated specially — they are not started/polled; they expose the registry on demand as HTTP handlers (`getServletHandlers`), attached to the SparkUI/master/worker UI. `JmxSink` exposes via JMX MBeans; `ConsoleSink`/`CsvSink`/`GraphiteSink`/`Slf4jSink`/`StatsdSink` push on a period. Sink instantiation failure is fatal (`registerSinks` rethrows), unlike source failure which is only logged.
@@ -279,10 +279,10 @@ flowchart TD
 
 **Anchor files:**
 
-- [Source.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/metrics/source/Source.scala) — trait
-- [StaticSources.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/metrics/source/StaticSources.scala) — `allSources`
-- [JVMCPUSource.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/metrics/source/JVMCPUSource.scala), [JvmSource.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/metrics/source/JvmSource.scala), [AccumulatorSource.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/metrics/source/AccumulatorSource.scala)
-- [SparkContext.scala:724](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkContext.scala#L724) — DAGScheduler/BlockManager/JVMCPU source registration
+- [Source.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/metrics/source/Source.scala) — trait
+- [StaticSources.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/metrics/source/StaticSources.scala) — `allSources`
+- [JVMCPUSource.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/metrics/source/JVMCPUSource.scala), [JvmSource.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/metrics/source/JvmSource.scala), [AccumulatorSource.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/metrics/source/AccumulatorSource.scala)
+- [SparkContext.scala:724](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkContext.scala#L724) — DAGScheduler/BlockManager/JVMCPU source registration
 
 **Configs:** `spark.metrics.staticSources.enabled`, `spark.metrics.executorMetricsSource.enabled` (also govern this concept)
 
@@ -302,9 +302,9 @@ flowchart TD
 
 **Anchor files:**
 
-- [PrometheusServlet.scala:42](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/metrics/sink/PrometheusServlet.scala#L42) — registry-wide sink
-- [PrometheusResource.scala:39](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/status/api/v1/PrometheusResource.scala#L39) — status-store REST endpoint
-- [SparkUI.scala:116](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ui/SparkUI.scala#L116) — the `UI_PROMETHEUS_ENABLED` gate
+- [PrometheusServlet.scala:42](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/metrics/sink/PrometheusServlet.scala#L42) — registry-wide sink
+- [PrometheusResource.scala:39](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/status/api/v1/PrometheusResource.scala#L39) — status-store REST endpoint
+- [SparkUI.scala:119](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ui/SparkUI.scala#L119) — the `UI_PROMETHEUS_ENABLED` gate
 
 **Configs:** `spark.ui.prometheus.enabled` (REST path); the sink path is enabled via `metrics.properties`
 
@@ -320,11 +320,11 @@ flowchart TD
 
 **Anchor files:**
 
-- [HistoryServer.scala:50](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/history/HistoryServer.scala#L50) — class, `retainedApplications`, `maxApplications`, `appCache`
-- [HistoryServer.scala:77](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/history/HistoryServer.scala#L77) — `loaderServlet` (attempt-id resolution + redirect)
-- [ApplicationCache.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/history/ApplicationCache.scala) — Guava-cache of loaded UIs
-- [HistoryPage.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/history/HistoryPage.scala) — the listing page (`maxApplications`)
-- [HistoryAppStatusStore.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/history/HistoryAppStatusStore.scala) — applies `spark.history.custom.executor.log.url` rewrites
+- [HistoryServer.scala:50](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/history/HistoryServer.scala#L50) — class, `retainedApplications`, `maxApplications`, `appCache`
+- [HistoryServer.scala:77](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/history/HistoryServer.scala#L77) — `loaderServlet` (attempt-id resolution + redirect)
+- [ApplicationCache.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/history/ApplicationCache.scala) — Guava-cache of loaded UIs
+- [HistoryPage.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/history/HistoryPage.scala) — the listing page (`maxApplications`)
+- [HistoryAppStatusStore.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/history/HistoryAppStatusStore.scala) — applies `spark.history.custom.executor.log.url` rewrites
 
 **Configs:** `spark.history.provider`, `spark.history.ui.port`, `spark.history.ui.title`, `spark.history.retainedApplications`, `spark.history.ui.maxApplications`, `spark.history.custom.executor.log.url`, `spark.history.custom.executor.log.url.applyIncompleteApplication`
 
@@ -340,13 +340,13 @@ flowchart TD
 
 **Anchor files:**
 
-- [FsHistoryProvider.scala:291](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/history/FsHistoryProvider.scala#L291) — `initialize` (safemode branch)
-- [FsHistoryProvider.scala:300](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/history/FsHistoryProvider.scala#L300) — `startSafeModeCheckThread`
-- [FsHistoryProvider.scala:329](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/history/FsHistoryProvider.scala#L329) — `startPolling` (validates dirs; schedules `checkForLogs`, `cleanLogs`, `cleanDriverLogs`)
-- [FsHistoryProvider.scala:573](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/history/FsHistoryProvider.scala#L573) — `checkForLogs`
-- [FsHistoryProvider.scala:1391](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/history/FsHistoryProvider.scala#L1391) — `rebuildAppStore` (replay; disables async tracking)
-- [FsHistoryProvider.scala:1448](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/history/FsHistoryProvider.scala#L1448) — `isFsInSafeMode`
-- [FsHistoryProvider.scala:414](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/history/FsHistoryProvider.scala#L414) — `getAppUI` (+ on-demand fallback load)
+- [FsHistoryProvider.scala:291](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/history/FsHistoryProvider.scala#L291) — `initialize` (safemode branch)
+- [FsHistoryProvider.scala:300](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/history/FsHistoryProvider.scala#L300) — `startSafeModeCheckThread`
+- [FsHistoryProvider.scala:329](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/history/FsHistoryProvider.scala#L329) — `startPolling` (validates dirs; schedules `checkForLogs`, `cleanLogs`, `cleanDriverLogs`)
+- [FsHistoryProvider.scala:573](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/history/FsHistoryProvider.scala#L573) — `checkForLogs`
+- [FsHistoryProvider.scala:1392](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/history/FsHistoryProvider.scala#L1392) — `rebuildAppStore` (replay; disables async tracking)
+- [FsHistoryProvider.scala:1449](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/history/FsHistoryProvider.scala#L1449) — `isFsInSafeMode`
+- [FsHistoryProvider.scala:414](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/history/FsHistoryProvider.scala#L414) — `getAppUI` (+ on-demand fallback load)
 
 !!! warning "Incomplete-application replay is best-effort and re-parsed"
     In-progress apps are replayed with `maybeTruncated = !reader.completed`; the last partially-written event is tolerated. `spark.history.fs.inProgressOptimization.enabled` (true) + `spark.history.fs.endEventReparseChunkSize` (1m) let the provider fast-scan the tail to detect end events without full re-parse. `spark.history.fs.eventLog.rolling.onDemandLoadEnabled` (4.1.0+, true) lets `getAppUI` load a rolling log that was never in the listing (fallback path). `spark.history.fs.update.batchSize` and `spark.history.fs.update.scanDisabledPathPatterns` (4.2.0) bound/skip work per scan; `spark.history.fs.logDirectory.names` (4.2.0) supports display-named multi-dir setups.
@@ -365,11 +365,11 @@ flowchart TD
 
 **Anchor files:**
 
-- [FsHistoryProvider.scala:1501](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/history/FsHistoryProvider.scala#L1501) — `loadDiskStore` (open-or-rebuild + hybrid/disk fallback)
-- [FsHistoryProvider.scala:1545](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/history/FsHistoryProvider.scala#L1545) — `createHybridStore` (lease/rebuild/switch, `IOException` retry-once for compaction races)
-- [FsHistoryProvider.scala:1620](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/history/FsHistoryProvider.scala#L1620) — `createDiskStore`
-- [HybridStore.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/history/HybridStore.scala) — in-memory→disk switch listener
-- [HistoryServerDiskManager.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/history/HistoryServerDiskManager.scala), [HistoryServerMemoryManager.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/history/HistoryServerMemoryManager.scala)
+- [FsHistoryProvider.scala:1502](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/history/FsHistoryProvider.scala#L1502) — `loadDiskStore` (open-or-rebuild + hybrid/disk fallback)
+- [FsHistoryProvider.scala:1546](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/history/FsHistoryProvider.scala#L1546) — `createHybridStore` (lease/rebuild/switch, `IOException` retry-once for compaction races)
+- [FsHistoryProvider.scala:1621](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/history/FsHistoryProvider.scala#L1621) — `createDiskStore`
+- [HybridStore.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/history/HybridStore.scala) — in-memory→disk switch listener
+- [HistoryServerDiskManager.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/history/HistoryServerDiskManager.scala), [HistoryServerMemoryManager.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/history/HistoryServerMemoryManager.scala)
 
 !!! info "Disk backend and serializer are pluggable"
     `spark.history.store.hybridStore.diskBackend` selects `ROCKSDB` (default) or `LEVELDB`; `spark.history.store.serializer` selects the local KVStore serializer (JSON default, or PROTOBUF). The reconstructed store is versioned by `AppStatusStore.CURRENT_VERSION` (2) — a mismatch forces a re-replay.
@@ -389,12 +389,12 @@ flowchart TD
 
 **Anchor files:**
 
-- [EventLogFileCompactor.scala:76](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/history/EventLogFileCompactor.scala#L76) — `compact` (NOT_ENOUGH_FILES / LOW_SCORE / SUCCESS)
-- [EventLogFileCompactor.scala:131](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/history/EventLogFileCompactor.scala#L131) — `calculateScore` (`(totalTasks - liveTasks) / totalTasks`)
-- [FsHistoryProvider.scala:1166](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/history/FsHistoryProvider.scala#L1166) — `compact` caller
-- [FsHistoryProvider.scala:1243](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/history/FsHistoryProvider.scala#L1243) — `cleanLogs`
-- [FsHistoryProvider.scala:1332](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/history/FsHistoryProvider.scala#L1332) — `cleanDriverLogs`
-- [BasicEventFilterBuilder.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/history/BasicEventFilterBuilder.scala), [EventFilter.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/history/EventFilter.scala)
+- [EventLogFileCompactor.scala:80](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/history/EventLogFileCompactor.scala#L80) — `compact` (NOT_ENOUGH_FILES / LOW_SCORE / SUCCESS)
+- [EventLogFileCompactor.scala:174](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/history/EventLogFileCompactor.scala#L174) — `calculateScore` (`(totalTasks - liveTasks) / totalTasks`)
+- [FsHistoryProvider.scala:1156](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/history/FsHistoryProvider.scala#L1156) — `compact` caller
+- [FsHistoryProvider.scala:1244](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/history/FsHistoryProvider.scala#L1244) — `cleanLogs`
+- [FsHistoryProvider.scala:1333](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/history/FsHistoryProvider.scala#L1333) — `cleanDriverLogs`
+- [BasicEventFilterBuilder.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/history/BasicEventFilterBuilder.scala), [EventFilter.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/history/EventFilter.scala)
 
 !!! warning "Compaction permanently discards fine-grained history"
     Compaction is triggered when the number of files exceeds `spark.history.fs.eventLog.rolling.maxFilesToRetain` and the filter score ≥ `spark.history.fs.eventLog.rolling.compaction.score.threshold` (0.7). Once compacted, the dropped task-level events are gone forever — a reconstructed UI over compacted logs shows aggregate stage data but not every task. Compaction can also race a concurrent rebuild (`createHybridStore`/`createDiskStore` retry once on `IOException`). Cleaning (`spark.history.fs.cleaner.enabled`, default **false**) deletes attempts older than `maxAge` (7d) or beyond `maxNum`, on `cleaner.interval` (1d); driver-log cleaning has its own `driverlog.cleaner.*` set.
@@ -413,9 +413,9 @@ flowchart TD
 
 **Anchor files:**
 
-- [MasterWebUI.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/ui/MasterWebUI.scala)
-- [WorkerWebUI.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/worker/ui/WorkerWebUI.scala)
-- [UI.scala:255](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/UI.scala#L255) — master UI decommission/title/env-prefix configs
+- [MasterWebUI.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/ui/MasterWebUI.scala)
+- [WorkerWebUI.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/worker/ui/WorkerWebUI.scala)
+- [UI.scala:269](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/UI.scala#L269) — master UI decommission/title/env-prefix configs
 
 **Configs:** `spark.master.ui.port`, `spark.master.ui.title`, `spark.master.ui.historyServerUrl`, `spark.master.ui.decommission.allow.mode`, `spark.master.ui.visibleEnvVarPrefixes`, `spark.worker.ui.port`, `spark.worker.ui.retainedExecutors`, `spark.worker.ui.retainedDrivers`, `spark.worker.ui.compressedLogFileLengthCacheSize`
 
@@ -431,9 +431,9 @@ flowchart TD
 
 **Anchor files:**
 
-- [HttpSecurityFilter.scala:54](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ui/HttpSecurityFilter.scala#L54) — CSP + ACL check + headers
-- [UI.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/UI.scala) — header/ACL/proxy config definitions
-- [History.scala:214](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/History.scala#L214) — history ACL configs
+- [HttpSecurityFilter.scala:56](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ui/HttpSecurityFilter.scala#L56) — CSP + ACL check + headers
+- [UI.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/UI.scala) — header/ACL/proxy config definitions
+- [History.scala:237](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/History.scala#L237) — history ACL configs
 
 **Configs:** `spark.ui.view.acls`, `spark.ui.view.acls.groups`, `spark.ui.filters`, `spark.ui.allowFramingFrom`, `spark.ui.xContentTypeOptions.enabled`, `spark.ui.xXssProtection`, `spark.ui.strictTransportSecurity`, `spark.ui.contentSecurityPolicy.enabled`, `spark.ui.reverseProxy`, `spark.ui.reverseProxyUrl`, `spark.history.ui.acls.enable`, `spark.history.ui.admin.acls`, `spark.history.ui.admin.acls.groups`
 
@@ -449,8 +449,8 @@ flowchart TD
 
 **Anchor files:**
 
-- [ConsoleProgressBar.scala:34](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ui/ConsoleProgressBar.scala#L34)
-- [SparkContext.scala:513](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkContext.scala#L513)
+- [ConsoleProgressBar.scala:34](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ui/ConsoleProgressBar.scala#L34)
+- [SparkContext.scala:513](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkContext.scala#L513)
 
 **Configs:** `spark.ui.showConsoleProgress`, `spark.ui.consoleProgress.update.interval`
 
@@ -466,9 +466,9 @@ flowchart TD
 
 **Anchor files:**
 
-- [Executor.scala:472](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/Executor.scala#L472) — executor polling interval
-- [SparkContext.scala:621](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkContext.scala#L621) — driver heartbeater
-- [ExecutorMetricsSource.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/ExecutorMetricsSource.scala), [ExecutorMetricType.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/metrics/ExecutorMetricType.scala)
+- [Executor.scala:472](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/Executor.scala#L472) — executor polling interval
+- [SparkContext.scala:621](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkContext.scala#L621) — driver heartbeater
+- [ExecutorMetricsSource.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/ExecutorMetricsSource.scala), [ExecutorMetricType.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/metrics/ExecutorMetricType.scala)
 
 **Configs:** `spark.executor.metrics.pollingInterval`, `spark.driver.metrics.pollingInterval`, `spark.executor.metrics.fileSystemSchemes`
 
@@ -488,13 +488,13 @@ Three smaller knobs round it out. `spark.log.level` overrides all user log setti
 
 **Anchor files:**
 
-- [Logging.scala:120 (trait Logging)](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/internal/Logging.scala#L120), [:163 (withLogContext)](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/internal/Logging.scala#L163), [:409 (object Logging)](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/internal/Logging.scala#L409), [:484 (enableStructuredLogging)](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/internal/Logging.scala#L484), [:498 (isStructuredLoggingEnabled)](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/internal/Logging.scala#L498)
-- [SparkLoggerFactory.java](https://github.com/apache/spark/blob/v4.2.0/common/utils-java/src/main/java/org/apache/spark/internal/SparkLoggerFactory.java) — the Java factory the toggle actually drives
-- [Utils.scala:2722 (resetStructuredLogging, system property)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/util/Utils.scala#L2722), [:2735 (the SparkConf overload)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/util/Utils.scala#L2735)
-- [package.scala:156 (STRUCTURED_LOGGING_ENABLED)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/package.scala#L156), [:167 (LEGACY_TASK_NAME_MDC_ENABLED)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/package.scala#L167), [:1260 (APP_CALLER_CONTEXT)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/package.scala#L1260), [:1265 (SPARK_LOG_LEVEL)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/package.scala#L1265)
-- [SparkContext.scala:411](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkContext.scala#L411) — `spark.log.level` applied at startup, overriding user settings
-- [Executor.scala:277](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/Executor.scala#L277) — `taskNameMDCKey`, the 3.x-vs-4.x MDC key choice
-- [Utils.scala:3255 (callerContextEnabled)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/util/Utils.scala#L3255), [:3283 (class CallerContext)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/util/Utils.scala#L3283), [:3324 (setCurrentContext)](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/util/Utils.scala#L3324), [Task.scala:135](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/Task.scala#L135) — the per-task caller context
+- [Logging.scala:120 (trait Logging)](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/internal/Logging.scala#L120), [:163 (withLogContext)](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/internal/Logging.scala#L163), [:409 (object Logging)](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/internal/Logging.scala#L409), [:484 (enableStructuredLogging)](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/internal/Logging.scala#L484), [:498 (isStructuredLoggingEnabled)](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/internal/Logging.scala#L498)
+- [SparkLoggerFactory.java](https://github.com/apache/spark/blob/v4.2.1/common/utils-java/src/main/java/org/apache/spark/internal/SparkLoggerFactory.java) — the Java factory the toggle actually drives
+- [Utils.scala:2722 (resetStructuredLogging, system property)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/util/Utils.scala#L2722), [:2735 (the SparkConf overload)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/util/Utils.scala#L2735)
+- [package.scala:156 (STRUCTURED_LOGGING_ENABLED)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/package.scala#L156), [:167 (LEGACY_TASK_NAME_MDC_ENABLED)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/package.scala#L167), [:1260 (APP_CALLER_CONTEXT)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/package.scala#L1260), [:1265 (SPARK_LOG_LEVEL)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/package.scala#L1265)
+- [SparkContext.scala:411](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkContext.scala#L411) — `spark.log.level` applied at startup, overriding user settings
+- [Executor.scala:277](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/Executor.scala#L277) — `taskNameMDCKey`, the 3.x-vs-4.x MDC key choice
+- [Utils.scala:3255 (callerContextEnabled)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/util/Utils.scala#L3255), [:3283 (class CallerContext)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/util/Utils.scala#L3283), [:3324 (setCurrentContext)](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/util/Utils.scala#L3324), [Task.scala:135](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/Task.scala#L135) — the per-task caller context
 
 **Configs:** `spark.log.structuredLogging.enabled`, `spark.log.level`, `spark.log.legacyTaskNameMdc.enabled`, `spark.log.callerContext`.
 
@@ -518,7 +518,7 @@ Three smaller knobs round it out. `spark.log.level` overrides all user log setti
 
 **Anchor files:**
 
-- [package.scala:2850](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/package.scala#L2850) — config definition (`.internal()`, 3.4.0)
+- [package.scala:2851](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/package.scala#L2851) — config definition (`.internal()`, 3.4.0)
 
 **Configs:** `spark.submit.proxyUser.allowCustomClasspathInClusterMode`
 
@@ -534,14 +534,14 @@ Three smaller knobs round it out. `spark.log.level` overrides all user log setti
 
 **Anchor files:**
 
-- [ApiRootResource.scala:43](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/status/api/v1/ApiRootResource.scala#L43) — the root; `applications`, `applications/{appId}` and `version` are the only three top-level paths
-- [ApiRootResource.scala:103](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/status/api/v1/ApiRootResource.scala#L103) — `checkUIViewPermissions` on the `UIRoot` trait: the API is subject to the **same ACLs as the UI**, so `spark.acls.enable` governs both
-- [ApiRootResource.scala:106](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/status/api/v1/ApiRootResource.scala#L106) — `UIRootFromServletContext`: the same resource tree serves a live `SparkUI` and the History Server, which is why the API shape is identical for both
-- [OneApplicationResource.scala:36](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/status/api/v1/OneApplicationResource.scala#L36) — `jobs`, and below it `executors`, `allexecutors`, `stages`, `storage/rdd`, `environment`
-- [OneApplicationResource.scala:57](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/status/api/v1/OneApplicationResource.scala#L57) — `executors/{executorId}/threads`: a **live thread dump over HTTP**, the same data the UI's thread-dump page renders
-- [OneApplicationResource.scala:73](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/status/api/v1/OneApplicationResource.scala#L73) — `getTaskThreadDump`, the per-task variant
-- [JacksonMessageWriter.scala:84](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/status/api/v1/JacksonMessageWriter.scala#L84) — every timestamp is rendered `yyyy-MM-dd'T'HH:mm:ss.SSS'GMT'`, hardcoded to GMT regardless of the JVM's zone
-- [api.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/status/api/v1/api.scala) — the DTOs; these case classes *are* the JSON schema
+- [ApiRootResource.scala:43](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/status/api/v1/ApiRootResource.scala#L43) — the root; `applications`, `applications/{appId}` and `version` are the only three top-level paths
+- [ApiRootResource.scala:103](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/status/api/v1/ApiRootResource.scala#L103) — `checkUIViewPermissions` on the `UIRoot` trait: the API is subject to the **same ACLs as the UI**, so `spark.acls.enable` governs both
+- [ApiRootResource.scala:106](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/status/api/v1/ApiRootResource.scala#L106) — `UIRootFromServletContext`: the same resource tree serves a live `SparkUI` and the History Server, which is why the API shape is identical for both
+- [OneApplicationResource.scala:36](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/status/api/v1/OneApplicationResource.scala#L36) — `jobs`, and below it `executors`, `allexecutors`, `stages`, `storage/rdd`, `environment`
+- [OneApplicationResource.scala:57](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/status/api/v1/OneApplicationResource.scala#L57) — `executors/{executorId}/threads`: a **live thread dump over HTTP**, the same data the UI's thread-dump page renders
+- [OneApplicationResource.scala:73](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/status/api/v1/OneApplicationResource.scala#L73) — `getTaskThreadDump`, the per-task variant
+- [JacksonMessageWriter.scala:84](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/status/api/v1/JacksonMessageWriter.scala#L84) — every timestamp is rendered `yyyy-MM-dd'T'HH:mm:ss.SSS'GMT'`, hardcoded to GMT regardless of the JVM's zone
+- [api.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/status/api/v1/api.scala) — the DTOs; these case classes *are* the JSON schema
 
 !!! info "Scrape this, not the HTML — and it works against the History Server too"
 
@@ -563,10 +563,10 @@ Three smaller knobs round it out. `spark.log.level` overrides all user log setti
 
 **Anchor files:**
 
-- [KVUtils.scala:61](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/status/KVUtils.scala#L61) — the branch, with the in-source reason: for a live disk-based store protobuf is used unconditionally because "the default serializer is slow since it is using JSON+GZip encoding"
-- [KVUtils.scala:120](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/status/KVUtils.scala#L120) — `serializerForHistoryServer`, dispatching on `spark.history.store.serializer`
-- [KVUtils.scala:75](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/status/KVUtils.scala#L75) — `KVStoreScalaSerializer`, and at L80 the SPARK-49872 removal of Jackson's string-length limit, which existed because large plan strings hit it
-- [History.scala:120](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/History.scala#L120) — the config, added in 3.4.0, **defaulting to `JSON`** purely for backward compatibility
+- [KVUtils.scala:61](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/status/KVUtils.scala#L61) — the branch, with the in-source reason: for a live disk-based store protobuf is used unconditionally because "the default serializer is slow since it is using JSON+GZip encoding"
+- [KVUtils.scala:120](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/status/KVUtils.scala#L120) — `serializerForHistoryServer`, dispatching on `spark.history.store.serializer`
+- [KVUtils.scala:75](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/status/KVUtils.scala#L75) — `KVStoreScalaSerializer`, and at L80 the SPARK-49872 removal of Jackson's string-length limit, which existed because large plan strings hit it
+- [History.scala:120](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/History.scala#L120) — the config, added in 3.4.0, **defaulting to `JSON`** purely for backward compatibility
 - [status/protobuf/](https://github.com/apache/spark/tree/v4.2.0/core/src/main/scala/org/apache/spark/status/protobuf) — one serializer class per stored type; adding a field to a `LiveEntity` means editing one of these too
 
 !!! warning "The History Server's default serializer is the slow one"
@@ -585,10 +585,10 @@ Three smaller knobs round it out. `spark.log.level` overrides all user log setti
 
 **Anchor files:**
 
-- [JWSFilter.scala:44](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ui/JWSFilter.scala#L44) — the filter; the shared secret arrives as a filter init parameter, not a `spark.*` value read directly
-- [JWSFilter.scala:54](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ui/JWSFilter.scala#L54) — `Keys.hmacShaKeyFor(Decoders.BASE64URL.decode(...))`: the key must be BASE64URL and long enough, or startup throws `WeakKeyException`
-- [JWSFilter.scala:66](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ui/JWSFilter.scala#L66) — a missing `Authorization` header is a flat **403**, so an unauthenticated browser gets no UI at all — this is an API/automation control, not a login screen
-- [CspNonce.scala:28](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ui/CspNonce.scala#L28) — a `ThreadLocal` nonce generated per request and referenced by the emitted `<script nonce=…>`
+- [JWSFilter.scala:44](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ui/JWSFilter.scala#L44) — the filter; the shared secret arrives as a filter init parameter, not a `spark.*` value read directly
+- [JWSFilter.scala:54](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ui/JWSFilter.scala#L54) — `Keys.hmacShaKeyFor(Decoders.BASE64URL.decode(...))`: the key must be BASE64URL and long enough, or startup throws `WeakKeyException`
+- [JWSFilter.scala:66](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ui/JWSFilter.scala#L66) — a missing `Authorization` header is a flat **403**, so an unauthenticated browser gets no UI at all — this is an API/automation control, not a login screen
+- [CspNonce.scala:28](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ui/CspNonce.scala#L28) — a `ThreadLocal` nonce generated per request and referenced by the emitted `<script nonce=…>`
 
 !!! info "This is the documented fix for the open REST submission endpoint"
 
@@ -606,11 +606,11 @@ Three smaller knobs round it out. `spark.log.level` overrides all user log setti
 
 **Anchor files:**
 
-- [RDDOperationGraph.scala:131](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ui/scope/RDDOperationGraph.scala#L131) — `makeOperationGraph(stage, retainedNodes)`
-- [RDDOperationGraph.scala:153](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ui/scope/RDDOperationGraph.scala#L153) — the `rootNodeCount <= retainedNodes` cut-off
-- [RDDOperationGraph.scala:68](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ui/scope/RDDOperationGraph.scala#L68) — `RDDOperationCluster`, the nesting unit that comes straight from the scope stack
-- [RDDOperationGraph.scala:236](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ui/scope/RDDOperationGraph.scala#L236) — `makeDotFile`; the UI ships DOT to the client rather than an image
-- [Status.scala:61](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/Status.scala#L61) — `spark.ui.dagGraph.retainedRootRDDs`
+- [RDDOperationGraph.scala:131](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ui/scope/RDDOperationGraph.scala#L131) — `makeOperationGraph(stage, retainedNodes)`
+- [RDDOperationGraph.scala:153](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ui/scope/RDDOperationGraph.scala#L153) — the `rootNodeCount <= retainedNodes` cut-off
+- [RDDOperationGraph.scala:68](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ui/scope/RDDOperationGraph.scala#L68) — `RDDOperationCluster`, the nesting unit that comes straight from the scope stack
+- [RDDOperationGraph.scala:236](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ui/scope/RDDOperationGraph.scala#L236) — `makeDotFile`; the UI ships DOT to the client rather than an image
+- [Status.scala:61](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/Status.scala#L61) — `spark.ui.dagGraph.retainedRootRDDs`
 
 !!! warning "A truncated DAG view is a config, not a bug"
 
@@ -630,13 +630,13 @@ Three smaller knobs round it out. `spark.log.level` overrides all user log setti
 
 **Anchor files:**
 
-- [PluginContainer.scala:206](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/plugin/PluginContainer.scala#L206) — the factory; `conf.get(PLUGINS).distinct` means a duplicated class name loads once, and an empty list yields `None` so the container never exists
-- [PluginContainer.scala:53](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/plugin/PluginContainer.scala#L53) — `driverPlugin.init(sc, ctx)` returns a `Map[String, String]` of **extra conf**
-- [PluginContainer.scala:56](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/plugin/PluginContainer.scala#L56) — that map is written back into the `SparkConf` under `spark.plugins.internal.conf.<pluginClass>.<key>`
-- [PluginContainer.scala:111](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/plugin/PluginContainer.scala#L111) — the executor side reads that prefix back and strips it, so **the driver component configures the executor component** — the one channel a plugin has for propagating state at startup
-- [PluginContainer.scala:68](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/plugin/PluginContainer.scala#L68) — a `PluginEndpoint` is registered on the driver's `RpcEnv` **only if some plugin has a driver component**, which is how an executor plugin sends messages back
-- [PluginContainer.scala:72](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/plugin/PluginContainer.scala#L72) — `registerMetrics(appId)` is a separate phase from `init`, because the metrics system needs the application id
-- [PluginContainer.scala:191](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/plugin/PluginContainer.scala#L191) — `EXTRA_CONF_PREFIX`
+- [PluginContainer.scala:206](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/plugin/PluginContainer.scala#L206) — the factory; `conf.get(PLUGINS).distinct` means a duplicated class name loads once, and an empty list yields `None` so the container never exists
+- [PluginContainer.scala:53](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/plugin/PluginContainer.scala#L53) — `driverPlugin.init(sc, ctx)` returns a `Map[String, String]` of **extra conf**
+- [PluginContainer.scala:56](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/plugin/PluginContainer.scala#L56) — that map is written back into the `SparkConf` under `spark.plugins.internal.conf.<pluginClass>.<key>`
+- [PluginContainer.scala:111](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/plugin/PluginContainer.scala#L111) — the executor side reads that prefix back and strips it, so **the driver component configures the executor component** — the one channel a plugin has for propagating state at startup
+- [PluginContainer.scala:68](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/plugin/PluginContainer.scala#L68) — a `PluginEndpoint` is registered on the driver's `RpcEnv` **only if some plugin has a driver component**, which is how an executor plugin sends messages back
+- [PluginContainer.scala:72](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/plugin/PluginContainer.scala#L72) — `registerMetrics(appId)` is a separate phase from `init`, because the metrics system needs the application id
+- [PluginContainer.scala:191](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/plugin/PluginContainer.scala#L191) — `EXTRA_CONF_PREFIX`
 
 !!! info "Metric registration is two-phase, and that ordering is visible"
 

@@ -1,6 +1,6 @@
 ---
 subsystem: resource-managers/kubernetes
-spark_version: "4.2.0"
+spark_version: "4.2.1"
 swept_at: 2026-08-07
 group: auth-networking
 all_groups: [driver-executor, auth-networking]
@@ -91,14 +91,14 @@ auto-configured client.
 
 **Anchor files:**
 
-- [SparkKubernetesClientFactory.scala:51](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/SparkKubernetesClientFactory.scala#L51) — the single entry point, `@Stable @DeveloperApi @Since("4.0.0")` so external cluster managers can reuse it
-- [SparkKubernetesClientFactory.scala:38](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/SparkKubernetesClientFactory.scala#L38) — the scaladoc names the design: "a prefix plus common suffixes … similar to the manner in which Spark's `SecurityManager` parses SSL options"
-- [SparkKubernetesClientFactory.scala:63](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/SparkKubernetesClientFactory.scala#L63) — `requireNandDefined`: an OAuth token may come from a value **or** a file, never both
-- [SparkKubernetesClientFactory.scala:69](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/SparkKubernetesClientFactory.scala#L69) — the CA cert falls back to `defaultServiceAccountCaCert`, which in cluster mode is the mounted `/var/run/secrets/kubernetes.io/serviceaccount/ca.crt`
-- [SparkKubernetesClientFactory.scala:91](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/SparkKubernetesClientFactory.scala#L91) — the base is fabric8's `autoConfigure(context)`, i.e. **your kubeconfig, in-cluster service account, and `KUBERNETES_*` env vars are all still in play**; Spark's settings are layered on top
-- [SparkKubernetesClientFactory.scala:97](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/SparkKubernetesClientFactory.scala#L97) — the `withOption` chain, applying each credential only if present
-- [SparkKubernetesClientFactory.scala:84](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/SparkKubernetesClientFactory.scala#L84) — a **global `System.setProperty`** for the fabric8 retry backoff limit, set to 3 if not already set
-- [SparkKubernetesClientFactory.scala:127](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/SparkKubernetesClientFactory.scala#L127) — `ClientType`, whose only job is choosing which timeout pair applies: `Driver` or `Submission`
+- [SparkKubernetesClientFactory.scala:50](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/SparkKubernetesClientFactory.scala#L50) — the single entry point, `@Stable @DeveloperApi @Since("4.0.0")` so external cluster managers can reuse it
+- [SparkKubernetesClientFactory.scala:37](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/SparkKubernetesClientFactory.scala#L37) — the scaladoc names the design: "a prefix plus common suffixes … similar to the manner in which Spark's `SecurityManager` parses SSL options"
+- [SparkKubernetesClientFactory.scala:62](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/SparkKubernetesClientFactory.scala#L62) — `requireNandDefined`: an OAuth token may come from a value **or** a file, never both
+- [SparkKubernetesClientFactory.scala:68](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/SparkKubernetesClientFactory.scala#L68) — the CA cert falls back to `defaultServiceAccountCaCert`, which in cluster mode is the mounted `/var/run/secrets/kubernetes.io/serviceaccount/ca.crt`
+- [SparkKubernetesClientFactory.scala:90](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/SparkKubernetesClientFactory.scala#L90) — the base is fabric8's `autoConfigure(context)`, i.e. **your kubeconfig, in-cluster service account, and `KUBERNETES_*` env vars are all still in play**; Spark's settings are layered on top
+- [SparkKubernetesClientFactory.scala:96](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/SparkKubernetesClientFactory.scala#L96) — the `withOption` chain, applying each credential only if present
+- [SparkKubernetesClientFactory.scala:83](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/SparkKubernetesClientFactory.scala#L83) — a **global `System.setProperty`** for the fabric8 retry backoff limit, set to 3 if not already set
+- [SparkKubernetesClientFactory.scala:130](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/SparkKubernetesClientFactory.scala#L130) — `ClientType`, whose only job is choosing which timeout pair applies: `Driver` or `Submission`
 
 The three identities, and where each prefix is chosen:
 
@@ -110,7 +110,7 @@ The three identities, and where each prefix is chosen:
 
 !!! warning "The client config is logged in full at DEBUG"
 
-    [SparkKubernetesClientFactory.scala:110](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/SparkKubernetesClientFactory.scala#L110)
+    [SparkKubernetesClientFactory.scala:109](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/SparkKubernetesClientFactory.scala#L109)
     serialises the entire fabric8 `Config` to pretty-printed JSON and logs it. That object holds the
     resolved OAuth token and client key paths. It is DEBUG-level and Spark's `spark.redaction.regex`
     does **not** apply — that only covers the Spark conf surfaces the
@@ -120,7 +120,7 @@ The three identities, and where each prefix is chosen:
 
 !!! info "`spark.kubernetes.context` selects a kubeconfig context, and `null` means 'current'"
 
-    [:78](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/SparkKubernetesClientFactory.scala#L78)
+    [:77](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/SparkKubernetesClientFactory.scala#L77)
     filters out an empty string first, then passes `orNull` because fabric8 treats `null` as "use the
     current context". Useful for submitting to a non-default cluster without switching contexts
     globally.
@@ -139,9 +139,9 @@ Spark-on-Kubernetes' most operationally significant config surface.
 
 **Anchor files:**
 
-- [Config.scala:292](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/Config.scala#L292) — the four prefix constants: `…authenticate.driver`, `…authenticate.executor`, `…authenticate.driver.mounted`, `…authenticate`
-- [Config.scala:296](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/Config.scala#L296) — the five suffixes: `oauthToken`, `oauthTokenFile`, `clientKeyFile`, `clientCertFile`, `caCertFile`
-- [Config.scala:330](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/Config.scala#L330) and [:340](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/Config.scala#L340) — the two `serviceAccountName` entries, declared as `ConfigBuilder(s"$PREFIX.serviceAccountName")`
+- [Config.scala:292](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/Config.scala#L292) — the four prefix constants: `…authenticate.driver`, `…authenticate.executor`, `…authenticate.driver.mounted`, `…authenticate`
+- [Config.scala:296](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/Config.scala#L296) — the five suffixes: `oauthToken`, `oauthTokenFile`, `clientKeyFile`, `clientCertFile`, `caCertFile`
+- [Config.scala:330](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/Config.scala#L330) and [:340](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/Config.scala#L340) — the two `serviceAccountName` entries, declared as `ConfigBuilder(s"$PREFIX.serviceAccountName")`
 
 The full key set this group reads is therefore **prefix × suffix**, constructed at call time:
 
@@ -188,17 +188,17 @@ mount paths.
 
 **Anchor files:**
 
-- [DriverKubernetesCredentialsFeatureStep.scala:33](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverKubernetesCredentialsFeatureStep.scala#L33) — the class, opening with a `TODO clean up this class, and credentials in general`
-- [DriverKubernetesCredentialsFeatureStep.scala:65](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverKubernetesCredentialsFeatureStep.scala#L65) — `shouldMountSecret`: the Secret exists only if at least one credential was supplied
-- [DriverKubernetesCredentialsFeatureStep.scala:75](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverKubernetesCredentialsFeatureStep.scala#L75) — **otherwise** it just sets the service account, which is the common path
-- [DriverKubernetesCredentialsFeatureStep.scala:151](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverKubernetesCredentialsFeatureStep.scala#L151) — `safeFileConfToBase64`, with a `require(file.isFile)` that fails submission early on a bad path
-- [DriverKubernetesCredentialsFeatureStep.scala:178](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverKubernetesCredentialsFeatureStep.scala#L178) — `resolveSecretLocation`: an explicitly-mounted path wins; otherwise the canonical `/mnt/secrets/spark-kubernetes-credentials/<name>`
-- [DriverKubernetesCredentialsFeatureStep.scala:187](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverKubernetesCredentialsFeatureStep.scala#L187) — `createCredentialsSecret`, `withImmutable(true)` at [:206](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverKubernetesCredentialsFeatureStep.scala#L206)
-- [Constants.scala:44](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/Constants.scala#L44) — the four canonical secret keys: `ca-cert`, `client-key`, `client-cert`, `oauth-token`
+- [DriverKubernetesCredentialsFeatureStep.scala:33](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverKubernetesCredentialsFeatureStep.scala#L33) — the class, opening with a `TODO clean up this class, and credentials in general`
+- [DriverKubernetesCredentialsFeatureStep.scala:62](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverKubernetesCredentialsFeatureStep.scala#L62) — `shouldMountSecret`: the Secret exists only if at least one credential was supplied
+- [DriverKubernetesCredentialsFeatureStep.scala:72](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverKubernetesCredentialsFeatureStep.scala#L72) — **otherwise** it just sets the service account, which is the common path
+- [DriverKubernetesCredentialsFeatureStep.scala:148](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverKubernetesCredentialsFeatureStep.scala#L148) — `safeFileConfToBase64`, with a `require(file.isFile)` that fails submission early on a bad path
+- [DriverKubernetesCredentialsFeatureStep.scala:175](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverKubernetesCredentialsFeatureStep.scala#L175) — `resolveSecretLocation`: an explicitly-mounted path wins; otherwise the canonical `/mnt/secrets/spark-kubernetes-credentials/<name>`
+- [DriverKubernetesCredentialsFeatureStep.scala:184](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverKubernetesCredentialsFeatureStep.scala#L184) — `createCredentialsSecret`, `withImmutable(true)` at [:203](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverKubernetesCredentialsFeatureStep.scala#L203)
+- [Constants.scala:44](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/Constants.scala#L44) — the four canonical secret keys: `ca-cert`, `client-key`, `client-cert`, `oauth-token`
 
 !!! info "The token is redacted from the pod's system properties — by suffix match"
 
-    [:116](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverKubernetesCredentialsFeatureStep.scala#L116)
+    [:113](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverKubernetesCredentialsFeatureStep.scala#L113)
     replaces every conf key **ending in `oauthToken`** with `<present_but_redacted>` in the properties
     written into the driver's ConfigMap, so the raw token does not land in `spark-defaults.conf`
     inside the pod. Two things this does not do: it does not redact the *file*-based credentials
@@ -207,7 +207,7 @@ mount paths.
 
 !!! warning "A Kubernetes Secret is base64, not encryption"
 
-    `Base64.getEncoder` at [:51](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverKubernetesCredentialsFeatureStep.scala#L51)
+    `Base64.getEncoder` at [:49](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverKubernetesCredentialsFeatureStep.scala#L49)
     is the Kubernetes Secret wire format, not a protection measure. Anyone who can `get secrets` in
     the namespace can read the API credentials the driver uses — which are, by construction, credentials
     that can create and delete pods there. Prefer a service account with a scoped Role over shipping
@@ -228,16 +228,16 @@ service account with a Role that lets it manage pods; executors usually need not
 
 **Anchor files:**
 
-- [KubernetesUtils.scala:339](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/KubernetesUtils.scala#L339) — `buildPodWithServiceAccount`, which sets **both** `serviceAccount` (deprecated) and `serviceAccountName`
-- [ExecutorKubernetesCredentialsFeatureStep.scala:23](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/ExecutorKubernetesCredentialsFeatureStep.scala#L23) — 41 lines, the whole executor-side story
-- [ExecutorKubernetesCredentialsFeatureStep.scala:34](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/ExecutorKubernetesCredentialsFeatureStep.scala#L34) — the three-level fallback, stated in-source: **pod template → executor SA → driver SA**
-- [Config.scala:330](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/Config.scala#L330) — the driver SA doc says outright that explicit credentials win over it
-- [KubernetesClusterManager.scala:81](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/scheduler/cluster/k8s/KubernetesClusterManager.scala#L81) — in cluster mode the driver's CA cert defaults to the mounted service-account CA, which is what makes "just set a service account" work at all
+- [KubernetesUtils.scala:339](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/KubernetesUtils.scala#L339) — `buildPodWithServiceAccount`, which sets **both** `serviceAccount` (deprecated) and `serviceAccountName`
+- [ExecutorKubernetesCredentialsFeatureStep.scala:23](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/ExecutorKubernetesCredentialsFeatureStep.scala#L23) — 41 lines, the whole executor-side story
+- [ExecutorKubernetesCredentialsFeatureStep.scala:34](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/ExecutorKubernetesCredentialsFeatureStep.scala#L34) — the three-level fallback, stated in-source: **pod template → executor SA → driver SA**
+- [Config.scala:330](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/Config.scala#L330) — the driver SA doc says outright that explicit credentials win over it
+- [KubernetesClusterManager.scala:81](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/scheduler/cluster/k8s/KubernetesClusterManager.scala#L81) — in cluster mode the driver's CA cert defaults to the mounted service-account CA, which is what makes "just set a service account" work at all
 
 !!! warning "The pod-template check reads the deprecated `serviceAccount` field"
 
     `Option(pod.pod.getSpec.getServiceAccount).isEmpty` at
-    [:34](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/ExecutorKubernetesCredentialsFeatureStep.scala#L34)
+    [:34](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/ExecutorKubernetesCredentialsFeatureStep.scala#L34)
     inspects `spec.serviceAccount`, the field Kubernetes deprecated in favour of
     `spec.serviceAccountName`. An executor pod template that sets only the modern
     `serviceAccountName:` leaves the deprecated field null, so the step concludes nothing was set and
@@ -268,18 +268,18 @@ ticket cache, and the pod may not even have a `krb5.conf`.
 
 **Anchor files:**
 
-- [KerberosConfDriverFeatureStep.scala:41](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L41) — the three use cases "in order of precedence", with who renews what
-- [KerberosConfDriverFeatureStep.scala:61](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L61) — three startup validations: krb5 file **nand** ConfigMap; keytab **iff** principal; DT secret name **iff** item key
-- [KerberosConfDriverFeatureStep.scala:114](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L114) — `needKeytabUpload = keytab.exists(!Utils.isLocalUri(_))`: a `local:` URI means the keytab is already baked into the image and is **not** uploaded
-- [KerberosConfDriverFeatureStep.scala:124](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L124) — `configurePod` as three chained `SparkPod.transform` partial functions, each a no-op when its condition does not hold
-- [KerberosConfDriverFeatureStep.scala:154](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L154) — the krb5 mount uses `withSubPath("krb5.conf")` so it lands as a single file rather than replacing `/etc`
-- [KerberosConfDriverFeatureStep.scala:207](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L207) — `HADOOP_TOKEN_FILE_LOCATION` env, the standard Hadoop handoff
-- [KerberosConfDriverFeatureStep.scala:217](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L217) — an uploaded keytab causes `spark.kerberos.keytab` to be **rewritten** to its in-pod mount path
-- All three generated objects are `withImmutable(true)`: the krb5 ConfigMap [:237](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L237), the keytab Secret [:250](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L250), the DT Secret [:262](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L262)
+- [KerberosConfDriverFeatureStep.scala:41](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L41) — the three use cases "in order of precedence", with who renews what
+- [KerberosConfDriverFeatureStep.scala:61](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L61) — three startup validations: krb5 file **nand** ConfigMap; keytab **iff** principal; DT secret name **iff** item key
+- [KerberosConfDriverFeatureStep.scala:114](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L114) — `needKeytabUpload = keytab.exists(!Utils.isLocalUri(_))`: a `local:` URI means the keytab is already baked into the image and is **not** uploaded
+- [KerberosConfDriverFeatureStep.scala:124](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L124) — `configurePod` as three chained `SparkPod.transform` partial functions, each a no-op when its condition does not hold
+- [KerberosConfDriverFeatureStep.scala:154](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L154) — the krb5 mount uses `withSubPath("krb5.conf")` so it lands as a single file rather than replacing `/etc`
+- [KerberosConfDriverFeatureStep.scala:207](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L207) — `HADOOP_TOKEN_FILE_LOCATION` env, the standard Hadoop handoff
+- [KerberosConfDriverFeatureStep.scala:217](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L217) — an uploaded keytab causes `spark.kerberos.keytab` to be **rewritten** to its in-pod mount path
+- All three generated objects are `withImmutable(true)`: the krb5 ConfigMap [:237](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L237), the keytab Secret [:250](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L250), the DT Secret [:262](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L262)
 
 !!! warning "A missing krb5.conf is an INFO log, not an error"
 
-    [:81](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L81) —
+    [:81](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L81) —
     if neither `kerberos.krb5.path` nor `kerberos.krb5.configMapName` is set, the step logs "Make
     sure that you have the krb5.conf locally on the driver image" and continues. If the image does
     not have one, the failure arrives much later as an unhelpful GSS error from inside Hadoop. This
@@ -310,10 +310,10 @@ uses its own TGT to mint Hadoop delegation tokens, serialises them, and ships th
 
 **Anchor files:**
 
-- [KerberosConfDriverFeatureStep.scala:90](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L90) — a `lazy val` specifically so tokens are not minted when another mode applies, with a comment explaining why the laziness is load-bearing
-- [KerberosConfDriverFeatureStep.scala:95](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L95) — `UserGroupInformation.getCurrentUser().getCredentials()` then `HadoopDelegationTokenManager.obtainDelegationTokens` — the same manager the [config & security sweep](core-config-security.md) documents
-- [KerberosConfDriverFeatureStep.scala:99](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L99) — no tokens **and** no secret keys means return `null`, avoiding an empty Secret
-- [KerberosConfDriverFeatureStep.scala:105](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L105) — the failure path: `logWarning("Fail to get credentials", e)` and `null`
+- [KerberosConfDriverFeatureStep.scala:90](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L90) — a `lazy val` specifically so tokens are not minted when another mode applies, with a comment explaining why the laziness is load-bearing
+- [KerberosConfDriverFeatureStep.scala:95](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L95) — `UserGroupInformation.getCurrentUser().getCredentials()` then `HadoopDelegationTokenManager.obtainDelegationTokens` — the same manager the [config & security sweep](core-config-security.md) documents
+- [KerberosConfDriverFeatureStep.scala:99](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L99) — no tokens **and** no secret keys means return `null`, avoiding an empty Secret
+- [KerberosConfDriverFeatureStep.scala:105](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/KerberosConfDriverFeatureStep.scala#L105) — the failure path: `logWarning("Fail to get credentials", e)` and `null`
 
 !!! warning "Token acquisition failure is a warning, and the run continues"
 
@@ -345,12 +345,12 @@ that property.
 
 **Anchor files:**
 
-- [HadoopConfDriverFeatureStep.scala:38](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/HadoopConfDriverFeatureStep.scala#L38) — the source is the `HADOOP_CONF_DIR` **environment variable**, not a Spark conf
-- [HadoopConfDriverFeatureStep.scala:41](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/HadoopConfDriverFeatureStep.scala#L41) — `requireNandDefined`: an env dir and a pre-made ConfigMap are mutually exclusive
-- [HadoopConfDriverFeatureStep.scala:47](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/HadoopConfDriverFeatureStep.scala#L47) — **only top-level files**, non-recursive, and a non-directory path yields `Nil` silently
-- [HadoopConfDriverFeatureStep.scala:107](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/HadoopConfDriverFeatureStep.scala#L107) — the handoff: `HADOOP_CONFIG_MAP_NAME` as a system property
-- [HadoopConfExecutorFeatureStep.scala:31](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/HadoopConfExecutorFeatureStep.scala#L31) — the executor reads that property and mounts the named ConfigMap, whichever way it was produced
-- Both set `ENV_HADOOP_CONF_DIR` in the container so Hadoop finds it ([driver:97](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/HadoopConfDriverFeatureStep.scala#L97), [executor:55](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/HadoopConfExecutorFeatureStep.scala#L55))
+- [HadoopConfDriverFeatureStep.scala:38](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/HadoopConfDriverFeatureStep.scala#L38) — the source is the `HADOOP_CONF_DIR` **environment variable**, not a Spark conf
+- [HadoopConfDriverFeatureStep.scala:41](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/HadoopConfDriverFeatureStep.scala#L41) — `requireNandDefined`: an env dir and a pre-made ConfigMap are mutually exclusive
+- [HadoopConfDriverFeatureStep.scala:47](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/HadoopConfDriverFeatureStep.scala#L47) — **only top-level files**, non-recursive, and a non-directory path yields `Nil` silently
+- [HadoopConfDriverFeatureStep.scala:107](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/HadoopConfDriverFeatureStep.scala#L107) — the handoff: `HADOOP_CONFIG_MAP_NAME` as a system property
+- [HadoopConfExecutorFeatureStep.scala:31](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/HadoopConfExecutorFeatureStep.scala#L31) — the executor reads that property and mounts the named ConfigMap, whichever way it was produced
+- Both set `ENV_HADOOP_CONF_DIR` in the container so Hadoop finds it ([driver:97](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/HadoopConfDriverFeatureStep.scala#L97), [executor:55](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/HadoopConfExecutorFeatureStep.scala#L55))
 
 !!! warning "The Hadoop conf ConfigMap has no size guard"
 
@@ -382,10 +382,10 @@ executor. One mounts a Secret as files, the other projects individual keys as en
 
 **Anchor files:**
 
-- [MountSecretsFeatureStep.scala:25](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/MountSecretsFeatureStep.scala#L25) — driven by `spark.kubernetes.{driver,executor}.secrets.<name>=<mountPath>`
-- [MountSecretsFeatureStep.scala:56](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/MountSecretsFeatureStep.scala#L56) — the volume name is `<secretName>-volume`, which is why a secret name that is not a valid DNS label fails at pod creation rather than at config parse
-- [EnvSecretsFeatureStep.scala:25](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/EnvSecretsFeatureStep.scala#L25) — driven by `spark.kubernetes.{driver,executor}.secretKeyRef.<ENV_NAME>=<name>:<key>`
-- [EnvSecretsFeatureStep.scala:33](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/EnvSecretsFeatureStep.scala#L33) — `require(keyRefParts.size == 2, "SecretKeyRef must be in the form name:key.")`
+- [MountSecretsFeatureStep.scala:25](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/MountSecretsFeatureStep.scala#L25) — driven by `spark.kubernetes.{driver,executor}.secrets.<name>=<mountPath>`
+- [MountSecretsFeatureStep.scala:56](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/MountSecretsFeatureStep.scala#L56) — the volume name is `<secretName>-volume`, which is why a secret name that is not a valid DNS label fails at pod creation rather than at config parse
+- [EnvSecretsFeatureStep.scala:25](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/EnvSecretsFeatureStep.scala#L25) — driven by `spark.kubernetes.{driver,executor}.secretKeyRef.<ENV_NAME>=<name>:<key>`
+- [EnvSecretsFeatureStep.scala:33](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/EnvSecretsFeatureStep.scala#L33) — `require(keyRefParts.size == 2, "SecretKeyRef must be in the form name:key.")`
 - Both use `secretKeyRef`/`secret` volume sources rather than reading anything at submission time — the values never pass through the submitting client
 
 !!! info "Prefer these over `--conf spark.something=<password>`"
@@ -417,10 +417,10 @@ Every Kubernetes submission now creates a `NetworkPolicy` restricting which pods
 
 **Anchor files:**
 
-- [NetworkPolicyFeatureStep.scala:30](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/NetworkPolicyFeatureStep.scala#L30) — the class; `configurePod` at [:34](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/NetworkPolicyFeatureStep.scala#L34) is a pass-through — all the work is the extra resource
-- [NetworkPolicyFeatureStep.scala:45](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/NetworkPolicyFeatureStep.scala#L45) — the policy **selects executor pods only** (`spark-role=executor` plus the app id)
-- [NetworkPolicyFeatureStep.scala:49](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/NetworkPolicyFeatureStep.scala#L49) — one ingress rule, from any pod carrying the same `spark-app-selector`, which is the driver and the app's other executors
-- [KubernetesDriverBuilder.scala:80](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/submit/KubernetesDriverBuilder.scala#L80) — **no config gates it**: the step is unconditionally in the driver's feature list
+- [NetworkPolicyFeatureStep.scala:30](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/NetworkPolicyFeatureStep.scala#L30) — the class; `configurePod` at [:34](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/NetworkPolicyFeatureStep.scala#L34) is a pass-through — all the work is the extra resource
+- [NetworkPolicyFeatureStep.scala:45](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/NetworkPolicyFeatureStep.scala#L45) — the policy **selects executor pods only** (`spark-role=executor` plus the app id)
+- [NetworkPolicyFeatureStep.scala:49](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/NetworkPolicyFeatureStep.scala#L49) — one ingress rule, from any pod carrying the same `spark-app-selector`, which is the driver and the app's other executors
+- [KubernetesDriverBuilder.scala:80](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/submit/KubernetesDriverBuilder.scala#L80) — **no config gates it**: the step is unconditionally in the driver's feature list
 
 !!! warning "This is on by default and needs RBAC you may not have granted"
 
@@ -428,7 +428,7 @@ Every Kubernetes submission now creates a `NetworkPolicy` restricting which pods
     4.2.0 tries to create a `networking.k8s.io/v1 NetworkPolicy` as a post-pod resource. If the
     submission service account lacks `create networkpolicies`, the submission fails in the
     `otherKubernetesResources` block of
-    [`Client.run`](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/submit/KubernetesClientApplication.scala#L174),
+    [`Client.run`](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/submit/KubernetesClientApplication.scala#L174),
     which **deletes the driver pod it just created** and rethrows. The escape hatch is the 4.1.0
     exclusion mechanism:
     `spark.kubernetes.driver.pod.excludedFeatureSteps=org.apache.spark.deploy.k8s.features.NetworkPolicyFeatureStep`.
@@ -463,13 +463,13 @@ Service selecting the driver pod, and rewrites `spark.driver.host` to its DNS na
 
 **Anchor files:**
 
-- [DriverServiceFeatureStep.scala:33](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverServiceFeatureStep.scala#L33) — two hard `require`s: `spark.driver.bindAddress` and `spark.driver.host` are **rejected outright** in Kubernetes mode, because both are managed here
-- [DriverServiceFeatureStep.scala:57](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverServiceFeatureStep.scala#L57) — the driver hostname becomes `<service>.<namespace>.svc`
-- [DriverServiceFeatureStep.scala:72](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverServiceFeatureStep.scala#L72) — `withClusterIP("None")`: headless, so DNS resolves straight to the pod IP with no proxying
-- [DriverServiceFeatureStep.scala:75](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverServiceFeatureStep.scala#L75) — the selector is **every** driver label, including `spark-app-selector`
-- Four ports: driver RPC, block manager, UI, and — since 4.x — the **Spark Connect gRPC port** at [:91](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverServiceFeatureStep.scala#L91), with `appProtocol: grpc`
-- [KubernetesConf.scala:104](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/KubernetesConf.scala#L104) — the name falls back to a random `spark-<id>-driver-svc` past 63 characters
-- [DriverServiceFeatureStep.scala:41](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverServiceFeatureStep.scala#L41) — dual-stack support via `driver.service.ipFamilyPolicy` (`SingleStack`) and `ipFamilies` (`IPv4`), both since 3.4.0
+- [DriverServiceFeatureStep.scala:33](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverServiceFeatureStep.scala#L33) — two hard `require`s: `spark.driver.bindAddress` and `spark.driver.host` are **rejected outright** in Kubernetes mode, because both are managed here
+- [DriverServiceFeatureStep.scala:57](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverServiceFeatureStep.scala#L57) — the driver hostname becomes `<service>.<namespace>.svc`
+- [DriverServiceFeatureStep.scala:72](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverServiceFeatureStep.scala#L72) — `withClusterIP("None")`: headless, so DNS resolves straight to the pod IP with no proxying
+- [DriverServiceFeatureStep.scala:75](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverServiceFeatureStep.scala#L75) — the selector is **every** driver label, including `spark-app-selector`
+- Four ports: driver RPC, block manager, UI, and — since 4.x — the **Spark Connect gRPC port** at [:91](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverServiceFeatureStep.scala#L91), with `appProtocol: grpc`
+- [KubernetesConf.scala:104](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/KubernetesConf.scala#L104) — the name falls back to a random `spark-<id>-driver-svc` past 63 characters
+- [DriverServiceFeatureStep.scala:41](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverServiceFeatureStep.scala#L41) — dual-stack support via `driver.service.ipFamilyPolicy` (`SingleStack`) and `ipFamilies` (`IPv4`), both since 3.4.0
 
 !!! info "The Service exposes the UI and the Connect port cluster-wide"
 
@@ -501,7 +501,7 @@ Service selecting the driver pod, and rewrites `spark.driver.host` to its DNS na
 
 **Anchor files:**
 
-- [SparkKubernetesClientFactory.scala:96](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/SparkKubernetesClientFactory.scala#L96) — `withTrustCerts(sparkConf.get(KUBERNETES_TRUST_CERTIFICATES))`, applied to every client this factory builds
+- [SparkKubernetesClientFactory.scala:95](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/SparkKubernetesClientFactory.scala#L95) — `withTrustCerts(sparkConf.get(KUBERNETES_TRUST_CERTIFICATES))`, applied to every client this factory builds
 - The config is `spark.kubernetes.trust.certificates`, default **false**, since 3.2.0
 
 !!! warning "Setting it to `true` disables API-server certificate verification"
@@ -512,7 +512,7 @@ Service selecting the driver pod, and rewrites `spark.driver.host` to its DNS na
     server-to-client direction, so anything that can intercept it can impersonate the API server to
     the driver. Prefer supplying `…caCertFile`; in cluster mode the mounted service-account CA is
     picked up automatically at
-    [:69](https://github.com/apache/spark/blob/v4.2.0/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/SparkKubernetesClientFactory.scala#L69)
+    [:68](https://github.com/apache/spark/blob/v4.2.1/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/SparkKubernetesClientFactory.scala#L68)
     and this should never be needed.
 
 **Configs:** `trust.certificates` (false, 3.2.0)

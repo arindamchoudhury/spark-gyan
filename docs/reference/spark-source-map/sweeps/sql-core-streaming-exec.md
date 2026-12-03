@@ -1,6 +1,6 @@
 ---
 subsystem: sql/core
-spark_version: "4.2.0"
+spark_version: "4.2.1"
 swept_at: 2026-08-09
 group: streaming-exec
 all_groups: [query-execution, joins-exec, adaptive, datasources, agg-window-exchange, python-arrow, streaming-exec, classic-api, sql-scripting]
@@ -164,12 +164,12 @@ one.
 
 **Anchor files:**
 
-- [runtime/StreamExecution.scala:74](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/StreamExecution.scala#L74) — the abstract class; the state trait at :58
-- [runtime/StreamExecution.scala:230](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/StreamExecution.scala#L230) — `queryExecutionThread`
-- [runtime/StreamExecution.scala:282](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/StreamExecution.scala#L282) — `runStream`, the whole lifecycle including where `streamDeathCause` is set
-- [runtime/StreamExecution.scala:500](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/StreamExecution.scala#L500) — `interruptAndAwaitExecutionThreadTermination`
-- [runtime/StreamingQueryWrapper.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/StreamingQueryWrapper.scala) — the serializable façade handed to user code, so a `StreamingQuery` reference in a closure does not drag the executor in
-- [runtime/ErrorNotifier.scala:27](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/ErrorNotifier.scala#L27) — how an async background failure is surfaced back into the batch loop
+- [runtime/StreamExecution.scala:74](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/StreamExecution.scala#L74) — the abstract class; the state trait at :58
+- [runtime/StreamExecution.scala:230](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/StreamExecution.scala#L230) — `queryExecutionThread`
+- [runtime/StreamExecution.scala:282](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/StreamExecution.scala#L282) — `runStream`, the whole lifecycle including where `streamDeathCause` is set
+- [runtime/StreamExecution.scala:500](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/StreamExecution.scala#L500) — `interruptAndAwaitExecutionThreadTermination`
+- [runtime/StreamingQueryWrapper.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/StreamingQueryWrapper.scala) — the serializable façade handed to user code, so a `StreamingQuery` reference in a closure does not drag the executor in
+- [runtime/ErrorNotifier.scala:27](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/ErrorNotifier.scala#L27) — how an async background failure is surfaced back into the batch loop
 
 **Maps to topics:** A7
 
@@ -194,8 +194,8 @@ rather than a bug.
 
 **Anchor files:**
 
-- [runtime/TriggerExecutor.scala:25](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/TriggerExecutor.scala#L25) — the trait, and all four implementations below it
-- [runtime/TriggerExecutor.scala:79](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/TriggerExecutor.scala#L79) — `ProcessingTimeExecutor.execute` and the falling-behind path
+- [runtime/TriggerExecutor.scala:25](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/TriggerExecutor.scala#L25) — the trait, and all four implementations below it
+- [runtime/TriggerExecutor.scala:79](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/TriggerExecutor.scala#L79) — `ProcessingTimeExecutor.execute` and the falling-behind path
 
 **Maps to topics:** A7
 
@@ -232,12 +232,12 @@ fails here rather than silently restarting from the wrong place.
 
 **Anchor files:**
 
-- [runtime/MicroBatchExecution.scala:601](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MicroBatchExecution.scala#L601) — `runActivatedStream`
-- [runtime/MicroBatchExecution.scala:613](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MicroBatchExecution.scala#L613) — `executeOneBatch`, the whole trigger body
-- [runtime/MicroBatchExecution.scala:743](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MicroBatchExecution.scala#L743) — `populateStartOffsets`, the restart decision and the watermark restore
-- [runtime/MicroBatchExecution.scala:984](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MicroBatchExecution.scala#L984) — the `walCommit` block, with the comment on why cleanup must follow the log write
-- [runtime/MicroBatchExecution.scala:1276](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MicroBatchExecution.scala#L1276) — `markMicroBatchStart`, and the `concurrentStreamLogUpdate` error when two writers race
-- [runtime/MicroBatchExecution.scala:704](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MicroBatchExecution.scala#L704) — `validateOffsetLogAndGetPrevOffset`
+- [runtime/MicroBatchExecution.scala:602](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MicroBatchExecution.scala#L602) — `runActivatedStream`
+- [runtime/MicroBatchExecution.scala:614](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MicroBatchExecution.scala#L614) — `executeOneBatch`, the whole trigger body
+- [runtime/MicroBatchExecution.scala:744](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MicroBatchExecution.scala#L744) — `populateStartOffsets`, the restart decision and the watermark restore
+- [runtime/MicroBatchExecution.scala:1035](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MicroBatchExecution.scala#L1035) — the `walCommit` block, with the comment on why cleanup must follow the log write
+- [runtime/MicroBatchExecution.scala:1327](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MicroBatchExecution.scala#L1327) — `markMicroBatchStart`, and the `concurrentStreamLogUpdate` error when two writers race
+- [runtime/MicroBatchExecution.scala:705](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MicroBatchExecution.scala#L705) — `validateOffsetLogAndGetPrevOffset`
 
 **Configs:** `spark.sql.streaming.minBatchesToRetain`,
 `spark.sql.streaming.offsetLog.formatVersion` (`1`, 4.2.0),
@@ -263,8 +263,8 @@ that windows stop being emitted once input stops.
 
 **Anchor files:**
 
-- [runtime/MicroBatchExecution.scala:971](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MicroBatchExecution.scala#L971) — `lastExecutionRequiresAnotherBatch`
-- [operators/stateful/statefulOperators.scala:526](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/statefulOperators.scala#L526) — `shouldRunAnotherBatch`, default `false`, overridden per operator
+- [runtime/MicroBatchExecution.scala:1022](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MicroBatchExecution.scala#L1022) — `lastExecutionRequiresAnotherBatch`
+- [operators/stateful/statefulOperators.scala:526](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/statefulOperators.scala#L526) — `shouldRunAnotherBatch`, default `false`, overridden per operator
 
 **Configs:** `spark.sql.streaming.noDataMicroBatches.enabled`
 
@@ -283,11 +283,11 @@ or removing a source changes the map's shape — which is the problem 4.2.0's na
 
 **Anchor files:**
 
-- [runtime/StreamExecutionContext.scala:33](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/StreamExecutionContext.scala#L33) — the abstract context and its micro-batch subclass
-- [runtime/StreamProgress.scala:29](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/StreamProgress.scala#L29) — the offset map
-- [runtime/StreamingRelation.scala:36](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/StreamingRelation.scala#L36) — the logical leaf that carries a source into the plan
-- [runtime/ResolveWriteToStream.scala:41](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/ResolveWriteToStream.scala#L41) — the analyzer rule that resolves the sink and validates the checkpoint location
-- [runtime/LongOffset.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/LongOffset.scala) / [runtime/SerializedOffset.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/SerializedOffset.scala) / [runtime/RateStreamOffset.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/RateStreamOffset.scala) — the trivial offset types every source example uses; `RateStreamOffset` is a per-partition map rather than a single number, which is the smallest illustration of why an offset is source-defined
+- [runtime/StreamExecutionContext.scala:33](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/StreamExecutionContext.scala#L33) — the abstract context and its micro-batch subclass
+- [runtime/StreamProgress.scala:29](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/StreamProgress.scala#L29) — the offset map
+- [runtime/StreamingRelation.scala:36](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/StreamingRelation.scala#L36) — the logical leaf that carries a source into the plan
+- [runtime/ResolveWriteToStream.scala:41](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/ResolveWriteToStream.scala#L41) — the analyzer rule that resolves the sink and validates the checkpoint location
+- [runtime/LongOffset.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/LongOffset.scala) / [runtime/SerializedOffset.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/SerializedOffset.scala) / [runtime/RateStreamOffset.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/RateStreamOffset.scala) — the trivial offset types every source example uses; `RateStreamOffset` is a per-partition map rather than a single number, which is the smallest illustration of why an offset is source-defined
 
 **Maps to topics:** A7
 
@@ -306,10 +306,10 @@ one giant batch.
 
 **Anchor files:**
 
-- [runtime/AvailableNowDataStreamWrapper.scala:30](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/AvailableNowDataStreamWrapper.scala#L30) — the base wrapper
-- [runtime/AvailableNowSourceWrapper.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/AvailableNowSourceWrapper.scala) / [runtime/AvailableNowMicroBatchStreamWrapper.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/AvailableNowMicroBatchStreamWrapper.scala) — the V1 and V2 forms
-- [runtime/AcceptsLatestSeenOffsetHandler.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/AcceptsLatestSeenOffsetHandler.scala) — how a source is told the latest offset the engine has seen, on restart
-- [runtime/MicroBatchExecution.scala:688](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MicroBatchExecution.scala#L688) — where a `MultiBatchExecutor` query sets itself `TERMINATED`
+- [runtime/AvailableNowDataStreamWrapper.scala:30](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/AvailableNowDataStreamWrapper.scala#L30) — the base wrapper
+- [runtime/AvailableNowSourceWrapper.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/AvailableNowSourceWrapper.scala) / [runtime/AvailableNowMicroBatchStreamWrapper.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/AvailableNowMicroBatchStreamWrapper.scala) — the V1 and V2 forms
+- [runtime/AcceptsLatestSeenOffsetHandler.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/AcceptsLatestSeenOffsetHandler.scala) — how a source is told the latest offset the engine has seen, on restart
+- [runtime/MicroBatchExecution.scala:689](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MicroBatchExecution.scala#L689) — where a `MultiBatchExecutor` query sets itself `TERMINATED`
 
 **Maps to topics:** A7
 
@@ -327,11 +327,11 @@ in durable storage, and `AsyncLogPurge` moves log purging off the critical path 
 
 **Anchor files:**
 
-- [runtime/AsyncProgressTrackingMicroBatchExecution.scala:36](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/AsyncProgressTrackingMicroBatchExecution.scala#L36) — the subclass and its executor pool
-- [runtime/AsyncProgressTrackingMicroBatchExecution.scala:144](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/AsyncProgressTrackingMicroBatchExecution.scala#L144) — the async `markMicroBatchStart`
-- [checkpointing/AsyncOffsetSeqLog.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/checkpointing/AsyncOffsetSeqLog.scala) / [checkpointing/AsyncCommitLog.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/checkpointing/AsyncCommitLog.scala)
-- [runtime/AsyncLogPurge.scala:31](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/AsyncLogPurge.scala#L31)
-- [runtime/AsyncStreamingQueryCheckpointMetadata.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/AsyncStreamingQueryCheckpointMetadata.scala)
+- [runtime/AsyncProgressTrackingMicroBatchExecution.scala:36](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/AsyncProgressTrackingMicroBatchExecution.scala#L36) — the subclass and its executor pool
+- [runtime/AsyncProgressTrackingMicroBatchExecution.scala:145](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/AsyncProgressTrackingMicroBatchExecution.scala#L145) — the async `markMicroBatchStart`
+- [checkpointing/AsyncOffsetSeqLog.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/checkpointing/AsyncOffsetSeqLog.scala) / [checkpointing/AsyncCommitLog.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/checkpointing/AsyncCommitLog.scala)
+- [runtime/AsyncLogPurge.scala:31](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/AsyncLogPurge.scala#L31)
+- [runtime/AsyncStreamingQueryCheckpointMetadata.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/AsyncStreamingQueryCheckpointMetadata.scala)
 
 **Maps to topics:** A7
 
@@ -350,9 +350,9 @@ The practical point: `query.lastProgress` and the listener event are the *same* 
 
 **Anchor files:**
 
-- [runtime/ProgressReporter.scala:55](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/ProgressReporter.scala#L55)
-- [runtime/MetricsReporter.scala:34](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MetricsReporter.scala#L34)
-- [runtime/StreamingQueryListenerBus.scala:43](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/StreamingQueryListenerBus.scala#L43)
+- [runtime/ProgressReporter.scala:55](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/ProgressReporter.scala#L55)
+- [runtime/MetricsReporter.scala:34](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MetricsReporter.scala#L34)
+- [runtime/StreamingQueryListenerBus.scala:43](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/StreamingQueryListenerBus.scala#L43)
 
 **Configs:** `spark.sql.streaming.metricsEnabled`,
 `spark.sql.streaming.numRecentProgressUpdates`
@@ -383,14 +383,14 @@ entry and refuses a version from the future, which is how a downgrade fails loud
 
 **Anchor files:**
 
-- [checkpointing/HDFSMetadataLog.scala:51](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/checkpointing/HDFSMetadataLog.scala#L51) — the log; `MetadataLog` trait in [MetadataLog.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/checkpointing/MetadataLog.scala)
-- [runtime/CompactibleFileStreamLog.scala:46](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/CompactibleFileStreamLog.scala#L46) — compaction
-- [checkpointing/OffsetSeqLog.scala:54](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/checkpointing/OffsetSeqLog.scala#L54) and [checkpointing/OffsetSeq.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/checkpointing/OffsetSeq.scala) — the offset log and the metadata (watermark, batch timestamp, and the confs pinned into the checkpoint)
-- [checkpointing/CommitLog.scala:51](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/checkpointing/CommitLog.scala#L51) — the commit log and its `nextBatchWatermarkMs`
-- [checkpointing/MetadataVersionUtil.scala:22](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/checkpointing/MetadataVersionUtil.scala#L22)
-- [runtime/StreamMetadata.scala:44](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/StreamMetadata.scala#L44) — the `metadata` file holding the query's stable id
-- [runtime/StreamingQueryCheckpointMetadata.scala:33](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/StreamingQueryCheckpointMetadata.scala#L33) — the object that owns all of the above for one query
-- [runtime/StreamingCheckpointConstants.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/StreamingCheckpointConstants.scala) — the directory names (`offsets`, `commits`, `sources`, `state`, `metadata`)
+- [checkpointing/HDFSMetadataLog.scala:51](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/checkpointing/HDFSMetadataLog.scala#L51) — the log; `MetadataLog` trait in [MetadataLog.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/checkpointing/MetadataLog.scala)
+- [runtime/CompactibleFileStreamLog.scala:46](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/CompactibleFileStreamLog.scala#L46) — compaction
+- [checkpointing/OffsetSeqLog.scala:54](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/checkpointing/OffsetSeqLog.scala#L54) and [checkpointing/OffsetSeq.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/checkpointing/OffsetSeq.scala) — the offset log and the metadata (watermark, batch timestamp, and the confs pinned into the checkpoint)
+- [checkpointing/CommitLog.scala:51](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/checkpointing/CommitLog.scala#L51) — the commit log and its `nextBatchWatermarkMs`
+- [checkpointing/MetadataVersionUtil.scala:22](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/checkpointing/MetadataVersionUtil.scala#L22)
+- [runtime/StreamMetadata.scala:44](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/StreamMetadata.scala#L44) — the `metadata` file holding the query's stable id
+- [runtime/StreamingQueryCheckpointMetadata.scala:33](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/StreamingQueryCheckpointMetadata.scala#L33) — the object that owns all of the above for one query
+- [runtime/StreamingCheckpointConstants.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/StreamingCheckpointConstants.scala) — the directory names (`offsets`, `commits`, `sources`, `state`, `metadata`)
 
 **Configs:** `spark.sql.streaming.fileSource.log.compactInterval`,
 `spark.sql.streaming.fileSink.log.compactInterval`, `…log.cleanupDelay`, `…log.deletion`
@@ -412,8 +412,8 @@ partially written log entry — the failure mode that used to present as an unpa
 
 **Anchor files:**
 
-- [checkpointing/CheckpointFileManager.scala:52](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/checkpointing/CheckpointFileManager.scala#L52) — the trait and its implementations
-- [checkpointing/ChecksumCheckpointFileManager.scala:105](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/checkpointing/ChecksumCheckpointFileManager.scala#L105) — the decorator; the checksum record at :59
+- [checkpointing/CheckpointFileManager.scala:52](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/checkpointing/CheckpointFileManager.scala#L52) — the trait and its implementations
+- [checkpointing/ChecksumCheckpointFileManager.scala:105](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/checkpointing/ChecksumCheckpointFileManager.scala#L105) — the decorator; the checksum record at :59
 
 **Configs:** `spark.sql.streaming.checkpointFileManagerClass`,
 `spark.sql.streaming.checkpoint.fileChecksum.enabled` (`true`, 4.1.0),
@@ -448,13 +448,13 @@ plan properties come from:
 
 **Anchor files:**
 
-- [runtime/IncrementalExecution.scala:112](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/IncrementalExecution.scala#L112) — `numStateStores`, read from the offset-log metadata
-- [runtime/IncrementalExecution.scala:159](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/IncrementalExecution.scala#L159) — `nextStatefulOperationStateInfo`, the counter
-- [runtime/IncrementalExecution.scala:178](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/IncrementalExecution.scala#L178) — `ShufflePartitionsRule`
-- [runtime/IncrementalExecution.scala:198](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/IncrementalExecution.scala#L198) — `ConvertLocalLimitRule`
-- [runtime/IncrementalExecution.scala:236](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/IncrementalExecution.scala#L236) — `StateSchemaAndOperatorMetadataRule`
-- [runtime/IncrementalExecution.scala:315](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/IncrementalExecution.scala#L315) — `StateOpIdRule`
-- [operators/stateful/StatefulOperatorPartitioning.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/StatefulOperatorPartitioning.scala) — how the required distribution is built from that pinned partition count
+- [runtime/IncrementalExecution.scala:112](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/IncrementalExecution.scala#L112) — `numStateStores`, read from the offset-log metadata
+- [runtime/IncrementalExecution.scala:159](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/IncrementalExecution.scala#L159) — `nextStatefulOperationStateInfo`, the counter
+- [runtime/IncrementalExecution.scala:178](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/IncrementalExecution.scala#L178) — `ShufflePartitionsRule`
+- [runtime/IncrementalExecution.scala:198](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/IncrementalExecution.scala#L198) — `ConvertLocalLimitRule`
+- [runtime/IncrementalExecution.scala:236](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/IncrementalExecution.scala#L236) — `StateSchemaAndOperatorMetadataRule`
+- [runtime/IncrementalExecution.scala:315](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/IncrementalExecution.scala#L315) — `StateOpIdRule`
+- [operators/stateful/StatefulOperatorPartitioning.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/StatefulOperatorPartitioning.scala) — how the required distribution is built from that pinned partition count
 
 **Configs:** `spark.sql.streaming.internal.stateStore.partitions` (internal, 4.1.0),
 `spark.sql.adaptive.streaming.stateless.enabled` (`true`, 4.1.0)
@@ -476,9 +476,9 @@ lagging source.
 
 **Anchor files:**
 
-- [runtime/WatermarkTracker.scala:85](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/WatermarkTracker.scala#L85) — the tracker; `updateWatermark` at :106 and the monotonic check at :141
-- [runtime/WatermarkTracker.scala:62](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/WatermarkTracker.scala#L62) — `MinWatermark` / `MaxWatermark`
-- [operators/stateful/EventTimeWatermarkExec.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/EventTimeWatermarkExec.scala) — the operator that observes event times and the `UpdateEventTimeColumnExec` that rewrites the column
+- [runtime/WatermarkTracker.scala:85](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/WatermarkTracker.scala#L85) — the tracker; `updateWatermark` at :106 and the monotonic check at :141
+- [runtime/WatermarkTracker.scala:62](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/WatermarkTracker.scala#L62) — `MinWatermark` / `MaxWatermark`
+- [operators/stateful/EventTimeWatermarkExec.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/EventTimeWatermarkExec.scala) — the operator that observes event times and the `UpdateEventTimeColumnExec` that rewrites the column
 
 **Configs:** `spark.sql.streaming.multipleWatermarkPolicy` (`min`),
 `spark.sql.streaming.validateEventTimeWatermarkColumn` (`true`, 4.2.0)
@@ -504,10 +504,10 @@ operator had not yet seen.
 
 **Anchor files:**
 
-- [runtime/WatermarkPropagator.scala:39](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/WatermarkPropagator.scala#L39) — the trait and the two-watermark contract
-- [runtime/WatermarkPropagator.scala:79](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/WatermarkPropagator.scala#L79) — `UseSingleWatermarkPropagator`
-- [runtime/WatermarkPropagator.scala:160](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/WatermarkPropagator.scala#L160) — `PropagateWatermarkSimulator` and `doSimulate`
-- [operators/stateful/statefulOperators.scala:530](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/statefulOperators.scala#L530) — `WatermarkSupport`, where the two values become predicates
+- [runtime/WatermarkPropagator.scala:39](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/WatermarkPropagator.scala#L39) — the trait and the two-watermark contract
+- [runtime/WatermarkPropagator.scala:79](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/WatermarkPropagator.scala#L79) — `UseSingleWatermarkPropagator`
+- [runtime/WatermarkPropagator.scala:160](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/WatermarkPropagator.scala#L160) — `PropagateWatermarkSimulator` and `doSimulate`
+- [operators/stateful/statefulOperators.scala:530](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/statefulOperators.scala#L530) — `WatermarkSupport`, where the two values become predicates
 
 **Configs:** `spark.sql.streaming.statefulOperator.useStrictDistribution`,
 `spark.sql.streaming.statefulOperator.allowMultiple`
@@ -538,13 +538,13 @@ would see a half-written version.
 
 **Anchor files:**
 
-- [state/StateStore.scala:102](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStore.scala#L102) — `ReadStateStore`; `StateStore` at :285
-- [state/StateStore.scala:660](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStore.scala#L660) — `KeyStateEncoderSpec` and the five variants
-- [state/StateStore.scala:793](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStore.scala#L793) — `StateStoreProvider`, the SPI
-- [state/StateStore.scala:491](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStore.scala#L491) — `StateStoreMetrics`; instance metrics at :563
-- [state/StateStoreConf.scala:24](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStoreConf.scala#L24) — every state-store config in one place, which is the fastest way to read the surface
-- [state/StateStoreErrors.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStoreErrors.scala) — the error catalogue, worth skimming for what the engine considers a violation
-- [state/StateStoreRow.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStoreRow.scala) / [state/package.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/package.scala)
+- [state/StateStore.scala:102](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStore.scala#L102) — `ReadStateStore`; `StateStore` at :285
+- [state/StateStore.scala:660](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStore.scala#L660) — `KeyStateEncoderSpec` and the five variants
+- [state/StateStore.scala:793](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStore.scala#L793) — `StateStoreProvider`, the SPI
+- [state/StateStore.scala:491](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStore.scala#L491) — `StateStoreMetrics`; instance metrics at :563
+- [state/StateStoreConf.scala:24](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStoreConf.scala#L24) — every state-store config in one place, which is the fastest way to read the surface
+- [state/StateStoreErrors.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStoreErrors.scala) — the error catalogue, worth skimming for what the engine considers a violation
+- [state/StateStoreRow.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStoreRow.scala) / [state/package.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/package.scala)
 
 **Configs:** `spark.sql.streaming.stateStore.providerClass`,
 `spark.sql.streaming.stateStore.minDeltasForSnapshot`,
@@ -567,8 +567,8 @@ how you find the one partition that will take an hour to recover.
 
 **Anchor files:**
 
-- [state/StateStoreRDD.scala:52](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStoreRDD.scala#L52) — `BaseStateStoreRDD` and `getPreferredLocations` at :73
-- [state/StateStoreCoordinator.scala:283](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStoreCoordinator.scala#L283) — the endpoint; `StateStoreCoordinatorRef` at :139
+- [state/StateStoreRDD.scala:52](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStoreRDD.scala#L52) — `BaseStateStoreRDD` and `getPreferredLocations` at :73
+- [state/StateStoreCoordinator.scala:283](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStoreCoordinator.scala#L283) — the endpoint; `StateStoreCoordinatorRef` at :139
 
 **Configs:** `spark.sql.streaming.stateStore.coordinatorReportSnapshotUploadLag` (`true`, 4.1.0),
 `…snapshotLagReportInterval` (5 min), `…maxLaggingStoresToReport` (`5`),
@@ -591,9 +591,9 @@ and GC pressure grows with it. That is the reason the RocksDB provider exists, a
 
 **Anchor files:**
 
-- [state/HDFSBackedStateStoreProvider.scala:72](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/HDFSBackedStateStoreProvider.scala#L72) — the provider; `doMaintenance` at :480, the file naming at :1198
-- [state/HDFSBackedStateStoreMap.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/HDFSBackedStateStoreMap.scala) — the in-heap map, with a prefix-scan variant
-- [state/HDFSBackedStateStoreProvider.scala:1374](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/HDFSBackedStateStoreProvider.scala#L1374) — the change-data reader that backs the state DSv2 source's change feed
+- [state/HDFSBackedStateStoreProvider.scala:72](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/HDFSBackedStateStoreProvider.scala#L72) — the provider; `doMaintenance` at :480, the file naming at :1198
+- [state/HDFSBackedStateStoreMap.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/HDFSBackedStateStoreMap.scala) — the in-heap map, with a prefix-scan variant
+- [state/HDFSBackedStateStoreProvider.scala:1374](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/HDFSBackedStateStoreProvider.scala#L1374) — the change-data reader that backs the state DSv2 source's change feed
 
 **Maps to topics:** A8, E1
 
@@ -627,14 +627,14 @@ write) → maintenance thread → `saveCheckpointToDfs`
 
 **Anchor files:**
 
-- [state/RocksDBStateStoreProvider.scala:41](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateStoreProvider.scala#L41) — the provider; `doMaintenance` at :1039
-- [state/RocksDB.scala:70](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDB.scala#L70) — the instance wrapper; the load path with snapshot selection and changelog replay from :507
-- [state/RocksDB.scala:374](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDB.scala#L374) — `snapshotsToUploadQueue`
-- [state/RocksDBFileManager.scala:129](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBFileManager.scala#L129) — the file manager, with the immutable-file sharing model in its scaladoc from :64; `saveCheckpointToDfs` at :290, `loadCheckpointFromDfs` at :361, `deleteOldVersions` at :658
-- [state/StateStoreChangelog.scala:100](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStoreChangelog.scala#L100) — the changelog writer, its versions, and the `RecordType` enum
-- [state/RocksDBStateEncoder.scala:46](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateEncoder.scala#L46) — the key encoders
-- [state/RocksDBMemoryManager.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBMemoryManager.scala) / [state/RocksDBLoader.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBLoader.scala) / [state/RocksDBStateMachine.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateMachine.scala)
-- [state/RangeScanBoundaryUtils.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RangeScanBoundaryUtils.scala)
+- [state/RocksDBStateStoreProvider.scala:41](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateStoreProvider.scala#L41) — the provider; `doMaintenance` at :1039
+- [state/RocksDB.scala:70](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDB.scala#L70) — the instance wrapper; the load path with snapshot selection and changelog replay from :507
+- [state/RocksDB.scala:374](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDB.scala#L374) — `snapshotsToUploadQueue`
+- [state/RocksDBFileManager.scala:129](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBFileManager.scala#L129) — the file manager, with the immutable-file sharing model in its scaladoc from :64; `saveCheckpointToDfs` at :290, `loadCheckpointFromDfs` at :361, `deleteOldVersions` at :658
+- [state/StateStoreChangelog.scala:100](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStoreChangelog.scala#L100) — the changelog writer, its versions, and the `RecordType` enum
+- [state/RocksDBStateEncoder.scala:46](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateEncoder.scala#L46) — the key encoders
+- [state/RocksDBMemoryManager.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBMemoryManager.scala) / [state/RocksDBLoader.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBLoader.scala) / [state/RocksDBStateMachine.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateMachine.scala)
+- [state/RangeScanBoundaryUtils.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RangeScanBoundaryUtils.scala)
 
 **Configs:** `spark.sql.streaming.stateStore.rocksdb.changelogCheckpointing.enabled`,
 the whole `spark.sql.streaming.stateStore.rocksdb.*` family (block cache, write buffer, compaction,
@@ -689,11 +689,11 @@ number of state stores on that executor rather than being capped.
 
 **Anchor files:**
 
-- [state/RocksDB.scala:2699](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDB.scala#L2699) — the `RocksDBConf` case class, all 31 fields
-- [state/RocksDB.scala:2733](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDB.scala#L2733) — the `ConfEntry` / `SQLConfEntry` / `ExtraConfEntry` machinery and every default; `apply` at :2855 with the `getOrElse(default)` lookups
-- [state/RocksDB.scala:2774](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDB.scala#L2774) — `formatVersion`, and the comment explaining why the table format version is pinned into the checkpoint so a Spark downgrade still works
-- [state/StateStoreConf.scala:174](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStoreConf.scala#L174) — `sqlConfs`, the prefix sweep that makes the whole thing untyped
-- [state/RocksDBMemoryManager.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBMemoryManager.scala) — the shared block cache and write-buffer manager
+- [state/RocksDB.scala:2699](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDB.scala#L2699) — the `RocksDBConf` case class, all 31 fields
+- [state/RocksDB.scala:2733](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDB.scala#L2733) — the `ConfEntry` / `SQLConfEntry` / `ExtraConfEntry` machinery and every default; `apply` at :2855 with the `getOrElse(default)` lookups
+- [state/RocksDB.scala:2774](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDB.scala#L2774) — `formatVersion`, and the comment explaining why the table format version is pinned into the checkpoint so a Spark downgrade still works
+- [state/StateStoreConf.scala:174](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStoreConf.scala#L174) — `sqlConfs`, the prefix sweep that makes the whole thing untyped
+- [state/RocksDBMemoryManager.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBMemoryManager.scala) — the shared block cache and write-buffer manager
 
 **Configs:** `spark.sql.streaming.stateStore.rocksdb.formatVersion` (`5`),
 `…rocksdb.mergeOperatorVersion` (`2`, 4.2.0) — the only two in the catalog; the rest are
@@ -734,10 +734,10 @@ builds recursive byte-wise-minimum defaults, with one explicit exception — `Ch
 
 **Anchor files:**
 
-- [state/RocksDBStateEncoder.scala:512](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateEncoder.scala#L512) — `encodePrefixKeyForRangeScan`, the whole per-type encoding
-- [state/RocksDBStateEncoder.scala:398](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateEncoder.scala#L398) — the flip masks and the three marker bytes, with the comment stating the intended sort order
-- [state/RocksDBStateEncoder.scala:1540](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateEncoder.scala#L1540) — `RangeKeyScanStateEncoder`; the fixed-size check at :1561 and `restoreKeyProjection` at :1598
-- [state/RangeScanBoundaryUtils.scala:25](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RangeScanBoundaryUtils.scala#L25) — the docstring on silent `seek()` skipping; `recursiveDefaultValue` at :93 and the `VariantType` assertion at :111
+- [state/RocksDBStateEncoder.scala:512](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateEncoder.scala#L512) — `encodePrefixKeyForRangeScan`, the whole per-type encoding
+- [state/RocksDBStateEncoder.scala:398](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateEncoder.scala#L398) — the flip masks and the three marker bytes, with the comment stating the intended sort order
+- [state/RocksDBStateEncoder.scala:1540](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateEncoder.scala#L1540) — `RangeKeyScanStateEncoder`; the fixed-size check at :1561 and `restoreKeyProjection` at :1598
+- [state/RangeScanBoundaryUtils.scala:25](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RangeScanBoundaryUtils.scala#L25) — the docstring on silent `seek()` skipping; `recursiveDefaultValue` at :93 and the `VariantType` assertion at :111
 
 **Maps to topics:** E27, A8
 
@@ -761,9 +761,9 @@ one thread.
 
 **Anchor files:**
 
-- [state/RocksDBStateEncoder.scala:1751](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateEncoder.scala#L1751) — `TimestampKeyStateEncoder`, `keySchemaWithTimestamp`, and the attach/detach projections
-- [state/RocksDBStateEncoder.scala:1824](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateEncoder.scala#L1824) — `encodeTimestamp` and the sign-bit flip; the thread-safety note at :1815
-- [state/RocksDBStateEncoder.scala:1860](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateEncoder.scala#L1860) — `TimestampAsPrefixKeyStateEncoder`; `TimestampAsPostfixKeyStateEncoder` at :1907
+- [state/RocksDBStateEncoder.scala:1751](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateEncoder.scala#L1751) — `TimestampKeyStateEncoder`, `keySchemaWithTimestamp`, and the attach/detach projections
+- [state/RocksDBStateEncoder.scala:1824](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateEncoder.scala#L1824) — `encodeTimestamp` and the sign-bit flip; the thread-safety note at :1815
+- [state/RocksDBStateEncoder.scala:1860](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateEncoder.scala#L1860) — `TimestampAsPrefixKeyStateEncoder`; `TimestampAsPostfixKeyStateEncoder` at :1907
 
 **Maps to topics:** A8
 
@@ -816,13 +816,13 @@ is called with `usingAvro`, so **turning on Avro encoding forces every state fie
 
 **Anchor files:**
 
-- [state/RocksDBStateEncoder.scala:732](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateEncoder.scala#L732) — `AvroStateEncoder`, with the byte layouts in its scaladoc from :707
-- [state/RocksDBStateEncoder.scala:412](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateEncoder.scala#L412) — `encodeWithStateSchemaId`, the two-byte prefix
-- [state/RocksDBStateEncoder.scala:497](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateEncoder.scala#L497) — `UnsafeRowDataEncoder`, and `supportsSchemaEvolution = false` at :502
-- [state/RocksDBStateEncoder.scala:63](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateEncoder.scala#L63) — `StateSchemaProvider`; `StateSchemaBroadcast` at :138, `StateSchemaMetadata.createStateSchemaMetadata` at :176
-- [state/StateSchemaCompatibilityChecker.scala:188](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateSchemaCompatibilityChecker.scala#L188) — `check`: the Avro validator at :223, the evolution threshold at :235, the schema-file threshold at :297
-- [operators/stateful/statefulOperators.scala:1553](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/statefulOperators.scala#L1553) — `SchemaValidationUtils`, `schemaEvolutionEnabledForOperator = false` at :1556 and the `usingAvro &&` gate at :1605
-- [operators/stateful/transformwithstate/TransformWithStateVariableUtils.scala:185](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/TransformWithStateVariableUtils.scala#L185) — the single `= true` override
+- [state/RocksDBStateEncoder.scala:732](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateEncoder.scala#L732) — `AvroStateEncoder`, with the byte layouts in its scaladoc from :707
+- [state/RocksDBStateEncoder.scala:412](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateEncoder.scala#L412) — `encodeWithStateSchemaId`, the two-byte prefix
+- [state/RocksDBStateEncoder.scala:497](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateEncoder.scala#L497) — `UnsafeRowDataEncoder`, and `supportsSchemaEvolution = false` at :502
+- [state/RocksDBStateEncoder.scala:63](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateEncoder.scala#L63) — `StateSchemaProvider`; `StateSchemaBroadcast` at :138, `StateSchemaMetadata.createStateSchemaMetadata` at :176
+- [state/StateSchemaCompatibilityChecker.scala:188](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateSchemaCompatibilityChecker.scala#L188) — `check`: the Avro validator at :223, the evolution threshold at :235, the schema-file threshold at :297
+- [operators/stateful/statefulOperators.scala:1553](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/statefulOperators.scala#L1553) — `SchemaValidationUtils`, `schemaEvolutionEnabledForOperator = false` at :1556 and the `usingAvro &&` gate at :1605
+- [operators/stateful/transformwithstate/TransformWithStateVariableUtils.scala:185](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/TransformWithStateVariableUtils.scala#L185) — the single `= true` override
 
 **Configs:** `spark.sql.streaming.stateStore.encodingFormat` (`unsaferow`; `avro` the alternative,
 4.0.0), `spark.sql.streaming.transformWithState.stateSchemaVersion` (`3`, 4.0.0),
@@ -846,10 +846,10 @@ wrong results.
 
 **Anchor files:**
 
-- [runtime/MicroBatchExecution.scala:1306](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MicroBatchExecution.scala#L1306) — `updateStateStoreCkptIdForOperator` and the mismatch check
-- [state/RocksDB.scala:385](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDB.scala#L385) — `getLineageFromChangelogFile`; `getFullLineage` at :409
-- [operators/stateful/statefulOperators.scala:159](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/statefulOperators.scala#L159) — `StatefulOpStateStoreCheckpointInfo`
-- [state/StateStore.scala:506](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStore.scala#L506) — `StateStoreCheckpointInfo`
+- [runtime/MicroBatchExecution.scala:1357](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MicroBatchExecution.scala#L1357) — `updateStateStoreCkptIdForOperator` and the mismatch check
+- [state/RocksDB.scala:385](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDB.scala#L385) — `getLineageFromChangelogFile`; `getFullLineage` at :409
+- [operators/stateful/statefulOperators.scala:159](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/statefulOperators.scala#L159) — `StatefulOpStateStoreCheckpointInfo`
+- [state/StateStore.scala:506](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStore.scala#L506) — `StateStoreCheckpointInfo`
 
 **Configs:** `spark.sql.streaming.stateStore.checkpointFormatVersion`,
 `spark.sql.streaming.stateStore.commitValidation.enabled` (`true`, 4.1.0)
@@ -872,8 +872,8 @@ wrong results.
 
 **Anchor files:**
 
-- [state/StateStoreRowChecksum.scala:47](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStoreRowChecksum.scala#L47) — `KeyValueIntegrityVerifier` and its sampling `create`
-- [state/AutoSnapshotLoader.scala:45](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/AutoSnapshotLoader.scala#L45) — the repair contract, including `getAdditionalEligibleSnapshots`
+- [state/StateStoreRowChecksum.scala:47](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStoreRowChecksum.scala#L47) — `KeyValueIntegrityVerifier` and its sampling `create`
+- [state/AutoSnapshotLoader.scala:45](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/AutoSnapshotLoader.scala#L45) — the repair contract, including `getAdditionalEligibleSnapshots`
 
 **Configs:** `…rowChecksum.enabled` (`false`), `…rowChecksum.readVerificationRatio`,
 `…autoSnapshotRepair.enabled`, `…autoSnapshotRepair.maxChangeFileReplay` (`500`),
@@ -896,9 +896,9 @@ schema changed rather than just failing to decode.
 
 **Anchor files:**
 
-- [state/StateSchemaCompatibilityChecker.scala:80](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateSchemaCompatibilityChecker.scala#L80) — the checker; `check` at :188
-- [state/OperatorStateMetadata.scala:88](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/OperatorStateMetadata.scala#L88) — V1 and V2
-- [state/SchemaHelper.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/SchemaHelper.scala) — the schema file reader/writer and its versions
+- [state/StateSchemaCompatibilityChecker.scala:80](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateSchemaCompatibilityChecker.scala#L80) — the checker; `check` at :188
+- [state/OperatorStateMetadata.scala:88](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/OperatorStateMetadata.scala#L88) — V1 and V2
+- [state/SchemaHelper.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/SchemaHelper.scala) — the schema file reader/writer and its versions
 
 **Configs:** `spark.sql.streaming.stateStore.stateSchemaCheckEnabled`,
 `spark.sql.streaming.queryEvolution.enableSourceEvolution` / `…enableSinkEvolution`
@@ -923,11 +923,11 @@ repartition batch, and `spark.sql.streaming.checkUnfinishedRepartitionOnRestart`
 
 **Anchor files:**
 
-- [state/OfflineStateRepartitionRunner.scala:50](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/OfflineStateRepartitionRunner.scala#L50) — the runner and its scaladoc describing the batch N+1 model; `run` at :72
-- [state/OfflineStateRepartitionUtils.scala:27](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/OfflineStateRepartitionUtils.scala#L27) — `isRepartitionBatch`, `getShufflePartitions`
-- [state/StatePartitionWriter.scala:47](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StatePartitionWriter.scala#L47) — the writer that rebuilds every column family
-- [state/StatePartitionKeyExtractor.scala:31](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StatePartitionKeyExtractor.scala#L31) and [operators/stateful/StatePartitionKeyExtractorFactory.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/StatePartitionKeyExtractorFactory.scala) — how the partition key is recovered per operator type
-- [state/StateRewriter.scala:64](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateRewriter.scala#L64) / [state/OfflineStateRepartitionErrors.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/OfflineStateRepartitionErrors.scala)
+- [state/OfflineStateRepartitionRunner.scala:50](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/OfflineStateRepartitionRunner.scala#L50) — the runner and its scaladoc describing the batch N+1 model; `run` at :72
+- [state/OfflineStateRepartitionUtils.scala:27](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/OfflineStateRepartitionUtils.scala#L27) — `isRepartitionBatch`, `getShufflePartitions`
+- [state/StatePartitionWriter.scala:47](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StatePartitionWriter.scala#L47) — the writer that rebuilds every column family
+- [state/StatePartitionKeyExtractor.scala:31](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StatePartitionKeyExtractor.scala#L31) and [operators/stateful/StatePartitionKeyExtractorFactory.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/StatePartitionKeyExtractorFactory.scala) — how the partition key is recovered per operator type
+- [state/StateRewriter.scala:64](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateRewriter.scala#L64) / [state/OfflineStateRepartitionErrors.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/OfflineStateRepartitionErrors.scala)
 
 **Configs:** `spark.sql.streaming.checkUnfinishedRepartitionOnRestart` (`true`, 4.2.0)
 
@@ -949,8 +949,8 @@ changes the lifecycle entirely by unloading after each commit, trading reload co
 
 **Anchor files:**
 
-- [state/StateStore.scala:81](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStore.scala#L81) — `MaintenanceTaskType`; the `loadedProviders` registry and the maintenance loop follow in the same object
-- [state/HDFSBackedStateStoreProvider.scala:480](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/HDFSBackedStateStoreProvider.scala#L480) / [state/RocksDBStateStoreProvider.scala:1039](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateStoreProvider.scala#L1039) — the two `doMaintenance` implementations
+- [state/StateStore.scala:81](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/StateStore.scala#L81) — `MaintenanceTaskType`; the `loadedProviders` registry and the maintenance loop follow in the same object
+- [state/HDFSBackedStateStoreProvider.scala:480](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/HDFSBackedStateStoreProvider.scala#L480) / [state/RocksDBStateStoreProvider.scala:1039](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/state/RocksDBStateStoreProvider.scala#L1039) — the two `doMaintenance` implementations
 
 **Configs:** `spark.sql.streaming.stateStore.maintenanceInterval`,
 `…maintenanceProcessingTimeout` (`30`), `…maintenanceShutdownTimeout` (`300`),
@@ -979,9 +979,9 @@ than expected — it counts rows discarded as late, which is otherwise silent.
 
 **Anchor files:**
 
-- [operators/stateful/statefulOperators.scala:107](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/statefulOperators.scala#L107) — `StatefulOperator`; `StateStoreReader` at :150, `StateStoreWriter` at :169
-- [operators/stateful/statefulOperators.scala:212](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/statefulOperators.scala#L212) — the metrics, including `numRowsDroppedByWatermark`
-- [operators/stateful/statefulOperators.scala:72](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/statefulOperators.scala#L72) — `StatefulOperatorStateInfo` and the five-step driver/executor contract in its scaladoc
+- [operators/stateful/statefulOperators.scala:107](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/statefulOperators.scala#L107) — `StatefulOperator`; `StateStoreReader` at :150, `StateStoreWriter` at :169
+- [operators/stateful/statefulOperators.scala:212](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/statefulOperators.scala#L212) — the metrics, including `numRowsDroppedByWatermark`
+- [operators/stateful/statefulOperators.scala:72](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/statefulOperators.scala#L72) — `StatefulOperatorStateInfo` and the five-step driver/executor contract in its scaladoc
 
 **Maps to topics:** A8
 
@@ -999,8 +999,8 @@ order.
 
 **Anchor files:**
 
-- [operators/stateful/StreamingAggregationStateManager.scala:66](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/StreamingAggregationStateManager.scala#L66) — the V1/V2 factory
-- [operators/stateful/StreamingSessionWindowStateManager.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/StreamingSessionWindowStateManager.scala) / [operators/stateful/MergingSortWithSessionWindowStateIterator.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/MergingSortWithSessionWindowStateIterator.scala)
+- [operators/stateful/StreamingAggregationStateManager.scala:66](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/StreamingAggregationStateManager.scala#L66) — the V1/V2 factory
+- [operators/stateful/StreamingSessionWindowStateManager.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/StreamingSessionWindowStateManager.scala) / [operators/stateful/MergingSortWithSessionWindowStateIterator.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/MergingSortWithSessionWindowStateIterator.scala)
 
 **Configs:** `spark.sql.streaming.aggregation.stateFormatVersion`,
 `spark.sql.streaming.sessionWindow.stateFormatVersion`
@@ -1019,8 +1019,8 @@ substitutes above a stateful operator so the limit is stable across batches.
 
 **Anchor files:**
 
-- [operators/stateful/streamingLimits.scala:40](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/streamingLimits.scala#L40) — `StreamingGlobalLimitExec` and its `AllTuples` requirement at :105; `StreamingLocalLimitExec` at :124
-- [operators/stateful/statefulOperators.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/statefulOperators.scala) — the two deduplicate operators live here alongside the base traits
+- [operators/stateful/streamingLimits.scala:40](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/streamingLimits.scala#L40) — `StreamingGlobalLimitExec` and its `AllTuples` requirement at :105; `StreamingLocalLimitExec` at :124
+- [operators/stateful/statefulOperators.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/statefulOperators.scala) — the two deduplicate operators live here alongside the base traits
 
 **Maps to topics:** A8
 
@@ -1038,9 +1038,9 @@ contract: calling `setTimeoutDuration` without having configured a timeout, or r
 
 **Anchor files:**
 
-- [operators/stateful/flatmapgroupswithstate/FlatMapGroupsWithStateExec.scala:44](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/flatmapgroupswithstate/FlatMapGroupsWithStateExec.scala#L44) — the base trait; the timed-out state iterator at :171
-- [operators/stateful/flatmapgroupswithstate/FlatMapGroupsWithStateExecHelper.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/flatmapgroupswithstate/FlatMapGroupsWithStateExecHelper.scala) — the state managers and their formats
-- [operators/stateful/flatmapgroupswithstate/GroupStateImpl.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/flatmapgroupswithstate/GroupStateImpl.scala) — the user-facing handle and its validation
+- [operators/stateful/flatmapgroupswithstate/FlatMapGroupsWithStateExec.scala:44](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/flatmapgroupswithstate/FlatMapGroupsWithStateExec.scala#L44) — the base trait; the timed-out state iterator at :171
+- [operators/stateful/flatmapgroupswithstate/FlatMapGroupsWithStateExecHelper.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/flatmapgroupswithstate/FlatMapGroupsWithStateExecHelper.scala) — the state managers and their formats
+- [operators/stateful/flatmapgroupswithstate/GroupStateImpl.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/flatmapgroupswithstate/GroupStateImpl.scala) — the user-facing handle and its validation
 
 **Configs:** `spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion`
 
@@ -1064,10 +1064,10 @@ eviction no longer scans.
 
 **Anchor files:**
 
-- [operators/stateful/join/StreamingSymmetricHashJoinExec.scala:136](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/join/StreamingSymmetricHashJoinExec.scala#L136) — the operator; `shouldRunAnotherBatch` at :288
-- [operators/stateful/join/SymmetricHashJoinStateManager.scala:53](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/join/SymmetricHashJoinStateManager.scala#L53) — the manager interface; the eviction family at :157–:207; `SymmetricHashJoinStateManagerV4` at :227
-- [operators/stateful/join/StreamingSymmetricHashJoinHelper.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/join/StreamingSymmetricHashJoinHelper.scala) — `JoinStateWatermarkPredicates` and the state-store-aware zip partitioner
-- [operators/stateful/join/StreamingSymmetricHashJoinValueRowConverter.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/join/StreamingSymmetricHashJoinValueRowConverter.scala) — the matched-flag encoding used by outer joins
+- [operators/stateful/join/StreamingSymmetricHashJoinExec.scala:136](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/join/StreamingSymmetricHashJoinExec.scala#L136) — the operator; `shouldRunAnotherBatch` at :288
+- [operators/stateful/join/SymmetricHashJoinStateManager.scala:53](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/join/SymmetricHashJoinStateManager.scala#L53) — the manager interface; the eviction family at :157–:207; `SymmetricHashJoinStateManagerV4` at :227
+- [operators/stateful/join/StreamingSymmetricHashJoinHelper.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/join/StreamingSymmetricHashJoinHelper.scala) — `JoinStateWatermarkPredicates` and the state-store-aware zip partitioner
+- [operators/stateful/join/StreamingSymmetricHashJoinValueRowConverter.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/join/StreamingSymmetricHashJoinValueRowConverter.scala) — the matched-flag encoding used by outer joins
 
 **Configs:** `spark.sql.streaming.join.stateFormatVersion`,
 `spark.sql.streaming.join.stateFormatV4.enabled` (testing-only default, 4.2.0)
@@ -1099,15 +1099,15 @@ user gets a `StatefulProcessorHandle` and declares named state variables, each o
 
 **Anchor files:**
 
-- [operators/stateful/transformwithstate/TransformWithStateExec.scala:58](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/TransformWithStateExec.scala#L58) — the operator; `getDriverProcessorHandle` at :109
-- [operators/stateful/transformwithstate/TransformWithStateExecBase.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/TransformWithStateExecBase.scala) — the shared base with the PySpark operator
-- [operators/stateful/transformwithstate/statefulprocessor/StatefulProcessorHandleImpl.scala:110](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/statefulprocessor/StatefulProcessorHandleImpl.scala#L110) — the handle; the state enum at :79, `ImplicitGroupingKeyTracker` at :48
-- [operators/stateful/transformwithstate/statevariables/ValueStateImpl.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/statevariables/ValueStateImpl.scala), [ListStateImpl.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/statevariables/ListStateImpl.scala), [MapStateImpl.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/statevariables/MapStateImpl.scala), [ListStateMetricsImpl.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/statevariables/ListStateMetricsImpl.scala)
-- [operators/stateful/transformwithstate/ttl/TTLState.scala:72](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/ttl/TTLState.scala#L72) — the TTL index contract, and its three variants: [ValueStateImplWithTTL.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/ttl/ValueStateImplWithTTL.scala), [ListStateImplWithTTL.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/ttl/ListStateImplWithTTL.scala), [MapStateImplWithTTL.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/ttl/MapStateImplWithTTL.scala)
-- [operators/stateful/transformwithstate/statefulprocessor/StatefulProcessorHandleImplBase.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/statefulprocessor/StatefulProcessorHandleImplBase.scala) — the shared base carrying the state-machine verification, so the driver-side and executor-side handles enforce the same rules
-- [operators/stateful/transformwithstate/timers/TimerStateImpl.scala:82](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/timers/TimerStateImpl.scala#L82) — the two timer column families; [ExpiredTimerInfoImpl.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/timers/ExpiredTimerInfoImpl.scala) / [TimerValuesImpl.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/timers/TimerValuesImpl.scala)
-- [operators/stateful/transformwithstate/StateStoreColumnFamilySchemaUtils.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/StateStoreColumnFamilySchemaUtils.scala), [StateTypesEncoderUtils.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/StateTypesEncoderUtils.scala), [TransformWithStateVariableUtils.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/TransformWithStateVariableUtils.scala)
-- [operators/stateful/transformwithstate/testing/InMemoryStatefulProcessorHandle.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/testing/InMemoryStatefulProcessorHandle.scala) — the supported way to unit-test a processor without a checkpoint
+- [operators/stateful/transformwithstate/TransformWithStateExec.scala:58](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/TransformWithStateExec.scala#L58) — the operator; `getDriverProcessorHandle` at :109
+- [operators/stateful/transformwithstate/TransformWithStateExecBase.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/TransformWithStateExecBase.scala) — the shared base with the PySpark operator
+- [operators/stateful/transformwithstate/statefulprocessor/StatefulProcessorHandleImpl.scala:110](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/statefulprocessor/StatefulProcessorHandleImpl.scala#L110) — the handle; the state enum at :79, `ImplicitGroupingKeyTracker` at :48
+- [operators/stateful/transformwithstate/statevariables/ValueStateImpl.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/statevariables/ValueStateImpl.scala), [ListStateImpl.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/statevariables/ListStateImpl.scala), [MapStateImpl.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/statevariables/MapStateImpl.scala), [ListStateMetricsImpl.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/statevariables/ListStateMetricsImpl.scala)
+- [operators/stateful/transformwithstate/ttl/TTLState.scala:72](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/ttl/TTLState.scala#L72) — the TTL index contract, and its three variants: [ValueStateImplWithTTL.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/ttl/ValueStateImplWithTTL.scala), [ListStateImplWithTTL.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/ttl/ListStateImplWithTTL.scala), [MapStateImplWithTTL.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/ttl/MapStateImplWithTTL.scala)
+- [operators/stateful/transformwithstate/statefulprocessor/StatefulProcessorHandleImplBase.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/statefulprocessor/StatefulProcessorHandleImplBase.scala) — the shared base carrying the state-machine verification, so the driver-side and executor-side handles enforce the same rules
+- [operators/stateful/transformwithstate/timers/TimerStateImpl.scala:82](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/timers/TimerStateImpl.scala#L82) — the two timer column families; [ExpiredTimerInfoImpl.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/timers/ExpiredTimerInfoImpl.scala) / [TimerValuesImpl.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/timers/TimerValuesImpl.scala)
+- [operators/stateful/transformwithstate/StateStoreColumnFamilySchemaUtils.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/StateStoreColumnFamilySchemaUtils.scala), [StateTypesEncoderUtils.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/StateTypesEncoderUtils.scala), [TransformWithStateVariableUtils.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/TransformWithStateVariableUtils.scala)
+- [operators/stateful/transformwithstate/testing/InMemoryStatefulProcessorHandle.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/testing/InMemoryStatefulProcessorHandle.scala) — the supported way to unit-test a processor without a checkpoint
 
 **Configs:** `spark.sql.streaming.stateStore.encodingFormat` (avro vs unsaferow),
 `spark.sql.streaming.transformWithState.stateSchemaVersion`
@@ -1152,13 +1152,13 @@ the concrete reason list state with TTL is the most expensive `transformWithStat
 
 **Anchor files:**
 
-- [operators/stateful/transformwithstate/ttl/TTLState.scala:72](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/ttl/TTLState.scala#L72) — the trait; the `$ttl_` column family and its range-scan spec at :106–:137
-- [operators/stateful/transformwithstate/ttl/TTLState.scala:181](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/ttl/TTLState.scala#L181) — `ttlEvictionIterator`, the bounded `[prev+1, now+1)` scan
-- [operators/stateful/transformwithstate/ttl/TTLState.scala:251](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/ttl/TTLState.scala#L251) — `OneToOneTTLState`
-- [operators/stateful/transformwithstate/ttl/TTLState.scala:342](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/ttl/TTLState.scala#L342) — `OneToManyTTLState`, with the merge-operator explanation in its scaladoc; the `$min_` and `$count_` families at :387–:419
-- [operators/stateful/transformwithstate/ttl/ValueStateImplWithTTL.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/ttl/ValueStateImplWithTTL.scala) / [MapStateImplWithTTL.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/ttl/MapStateImplWithTTL.scala) — the one-to-one pair
-- [operators/stateful/transformwithstate/ttl/ListStateImplWithTTL.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/ttl/ListStateImplWithTTL.scala) — the one-to-many case
-- [operators/stateful/transformwithstate/statefulprocessor/StatefulProcessorHandleImplBase.scala:27](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/statefulprocessor/StatefulProcessorHandleImplBase.scala#L27) — where the handle state machine is actually enforced: `verifyTimerOperations` rejects any timer call under `TimeMode.NoTime`, `verifyStateVarOperations` requires an exact handle state. Both the driver-side and executor-side handles inherit it, which is why a processor that misbehaves fails identically at planning time and at run time
+- [operators/stateful/transformwithstate/ttl/TTLState.scala:72](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/ttl/TTLState.scala#L72) — the trait; the `$ttl_` column family and its range-scan spec at :106–:137
+- [operators/stateful/transformwithstate/ttl/TTLState.scala:181](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/ttl/TTLState.scala#L181) — `ttlEvictionIterator`, the bounded `[prev+1, now+1)` scan
+- [operators/stateful/transformwithstate/ttl/TTLState.scala:251](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/ttl/TTLState.scala#L251) — `OneToOneTTLState`
+- [operators/stateful/transformwithstate/ttl/TTLState.scala:342](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/ttl/TTLState.scala#L342) — `OneToManyTTLState`, with the merge-operator explanation in its scaladoc; the `$min_` and `$count_` families at :387–:419
+- [operators/stateful/transformwithstate/ttl/ValueStateImplWithTTL.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/ttl/ValueStateImplWithTTL.scala) / [MapStateImplWithTTL.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/ttl/MapStateImplWithTTL.scala) — the one-to-one pair
+- [operators/stateful/transformwithstate/ttl/ListStateImplWithTTL.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/ttl/ListStateImplWithTTL.scala) — the one-to-many case
+- [operators/stateful/transformwithstate/statefulprocessor/StatefulProcessorHandleImplBase.scala:27](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/operators/stateful/transformwithstate/statefulprocessor/StatefulProcessorHandleImplBase.scala#L27) — where the handle state machine is actually enforced: `verifyTimerOperations` rejects any timer call under `TimeMode.NoTime`, `verifyStateVarOperations` requires an exact handle state. Both the driver-side and executor-side handles inherit it, which is why a processor that misbehaves fails identically at planning time and at run time
 
 **Configs:** `spark.sql.streaming.stateStore.rocksdb.mergeOperatorVersion` (`2` in 4.2.0 — version
 1 joined merged list elements with a `,` delimiter, version 2 with none)
@@ -1185,11 +1185,11 @@ commits. `FileStreamSourceLog` is the compactible log recording what each batch 
 
 **Anchor files:**
 
-- [runtime/FileStreamSource.scala:48](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/FileStreamSource.scala#L48) — the source; `maxFileAgeMs` and the `latestFirst` interaction at :96–:126
-- [runtime/FileStreamSource.scala:171](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/FileStreamSource.scala#L171) — `fetchMaxOffset`, the limit application and the purge
-- [runtime/FileStreamSource.scala:546](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/FileStreamSource.scala#L546) — the `cleanSource` dispatch
-- [runtime/FileStreamOptions.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/FileStreamOptions.scala) — every file-source option in one class
-- [runtime/FileStreamSourceLog.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/FileStreamSourceLog.scala) / [runtime/FileStreamSourceOffset.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/FileStreamSourceOffset.scala) / [runtime/MetadataLogFileIndex.scala:38](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MetadataLogFileIndex.scala#L38)
+- [runtime/FileStreamSource.scala:48](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/FileStreamSource.scala#L48) — the source; `maxFileAgeMs` and the `latestFirst` interaction at :96–:126
+- [runtime/FileStreamSource.scala:171](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/FileStreamSource.scala#L171) — `fetchMaxOffset`, the limit application and the purge
+- [runtime/FileStreamSource.scala:546](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/FileStreamSource.scala#L546) — the `cleanSource` dispatch
+- [runtime/FileStreamOptions.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/FileStreamOptions.scala) — every file-source option in one class
+- [runtime/FileStreamSourceLog.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/FileStreamSourceLog.scala) / [runtime/FileStreamSourceOffset.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/FileStreamSourceOffset.scala) / [runtime/MetadataLogFileIndex.scala:38](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MetadataLogFileIndex.scala#L38)
 
 **Maps to topics:** A7, B4
 
@@ -1207,9 +1207,9 @@ the file sink.
 
 **Anchor files:**
 
-- [sinks/FileStreamSink.scala:128](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sinks/FileStreamSink.scala#L128) — the sink; `hasMetadata` at :47 and the metadata-dir constant at :41
-- [sinks/FileStreamSinkLog.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sinks/FileStreamSinkLog.scala) — the compactible manifest log
-- [ManifestFileCommitProtocol.scala:41](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/ManifestFileCommitProtocol.scala#L41) — `commitJob` at :66, `abortJob` at :85
+- [sinks/FileStreamSink.scala:128](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sinks/FileStreamSink.scala#L128) — the sink; `hasMetadata` at :47 and the metadata-dir constant at :41
+- [sinks/FileStreamSinkLog.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sinks/FileStreamSinkLog.scala) — the compactible manifest log
+- [ManifestFileCommitProtocol.scala:41](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/ManifestFileCommitProtocol.scala#L41) — `commitJob` at :66, `abortJob` at :85
 
 **Maps to topics:** A7, B4
 
@@ -1235,13 +1235,13 @@ query, plus the two generic sinks:
 
 **Anchor files:**
 
-- [sources/RateStreamProvider.scala:47](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/RateStreamProvider.scala#L47) / [sources/RatePerMicroBatchProvider.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/RatePerMicroBatchProvider.scala) / [sources/RateStreamMicroBatchStream.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/RateStreamMicroBatchStream.scala) / [sources/RatePerMicroBatchStream.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/RatePerMicroBatchStream.scala)
-- [sources/TextSocketSourceProvider.scala:39](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/TextSocketSourceProvider.scala#L39) / [sources/TextSocketMicroBatchStream.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/TextSocketMicroBatchStream.scala)
-- [sources/memory.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/memory.scala) / [runtime/memory.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/memory.scala) / [sources/ContinuousMemoryStream.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/ContinuousMemoryStream.scala) / [sources/ContinuousMemory.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/ContinuousMemory.scala) / [sources/LowLatencyMemoryStream.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/LowLatencyMemoryStream.scala)
-- [sources/ForeachBatchSink.scala:31](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/ForeachBatchSink.scala#L31) — and `PythonForeachBatchHelper` at :85
-- [sources/ForeachWriterTable.scala:46](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/ForeachWriterTable.scala#L46) / [sources/PackedRowWriterFactory.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/PackedRowWriterFactory.scala) / [sources/RealTimeRowWriterFactory.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/RealTimeRowWriterFactory.scala)
-- [sources/MicroBatchWrite.scala:29](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/MicroBatchWrite.scala#L29) / [sources/WriteToMicroBatchDataSource.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/WriteToMicroBatchDataSource.scala) / [sources/WriteToMicroBatchDataSourceV1.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/WriteToMicroBatchDataSourceV1.scala) / [sources/ConsoleStreamingWrite.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/ConsoleStreamingWrite.scala) / [console.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/console.scala)
-- [Source.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/Source.scala) / [Sink.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/Sink.scala) — the V1 interfaces everything above implements or adapts; [legacy.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/legacy.scala), [StreamingErrors.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/StreamingErrors.scala), [StreamingQueryPlanTraverseHelper.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/StreamingQueryPlanTraverseHelper.scala), [utils/StreamingUtils.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/utils/StreamingUtils.scala)
+- [sources/RateStreamProvider.scala:47](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/RateStreamProvider.scala#L47) / [sources/RatePerMicroBatchProvider.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/RatePerMicroBatchProvider.scala) / [sources/RateStreamMicroBatchStream.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/RateStreamMicroBatchStream.scala) / [sources/RatePerMicroBatchStream.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/RatePerMicroBatchStream.scala)
+- [sources/TextSocketSourceProvider.scala:39](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/TextSocketSourceProvider.scala#L39) / [sources/TextSocketMicroBatchStream.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/TextSocketMicroBatchStream.scala)
+- [sources/memory.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/memory.scala) / [runtime/memory.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/memory.scala) / [sources/ContinuousMemoryStream.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/ContinuousMemoryStream.scala) / [sources/ContinuousMemory.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/ContinuousMemory.scala) / [sources/LowLatencyMemoryStream.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/LowLatencyMemoryStream.scala)
+- [sources/ForeachBatchSink.scala:31](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/ForeachBatchSink.scala#L31) — and `PythonForeachBatchHelper` at :85
+- [sources/ForeachWriterTable.scala:46](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/ForeachWriterTable.scala#L46) / [sources/PackedRowWriterFactory.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/PackedRowWriterFactory.scala) / [sources/RealTimeRowWriterFactory.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/RealTimeRowWriterFactory.scala)
+- [sources/MicroBatchWrite.scala:29](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/MicroBatchWrite.scala#L29) / [sources/WriteToMicroBatchDataSource.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/WriteToMicroBatchDataSource.scala) / [sources/WriteToMicroBatchDataSourceV1.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/WriteToMicroBatchDataSourceV1.scala) / [sources/ConsoleStreamingWrite.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/ConsoleStreamingWrite.scala) / [console.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/console.scala)
+- [Source.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/Source.scala) / [Sink.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/Sink.scala) — the V1 interfaces everything above implements or adapts; [legacy.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/legacy.scala), [StreamingErrors.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/StreamingErrors.scala), [StreamingQueryPlanTraverseHelper.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/StreamingQueryPlanTraverseHelper.scala), [utils/StreamingUtils.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/utils/StreamingUtils.scala)
 
 **Maps to topics:** A7
 
@@ -1286,10 +1286,10 @@ in the partition metadata, which is what "real time" requires at the source leve
 
 **Anchor files:**
 
-- [sources/RateStreamMicroBatchStream.scala:59](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/RateStreamMicroBatchStream.scala#L59) — `creationTimeMs` and its private `HDFSMetadataLog`; `latestOffset` at :104, `planInputPartitions` at :117
-- [sources/RatePerMicroBatchStream.scala:41](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/RatePerMicroBatchStream.scala#L41) — the refused `latestOffset()`; `getDefaultReadLimit` at :45, `prepareForTriggerAvailableNow` at :60, the two malformed-state errors at :97–:117
-- [sources/TextSocketMicroBatchStream.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/TextSocketMicroBatchStream.scala) — the in-memory buffer that is the reason for the test-only warning
-- [sources/LowLatencyMemoryStream.scala:67](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/LowLatencyMemoryStream.scala#L67) — the `SupportsRealTimeMode` source and its per-record RPC endpoint, contrasted in its own scaladoc with `ContinuousMemoryStream`
+- [sources/RateStreamMicroBatchStream.scala:59](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/RateStreamMicroBatchStream.scala#L59) — `creationTimeMs` and its private `HDFSMetadataLog`; `latestOffset` at :104, `planInputPartitions` at :117
+- [sources/RatePerMicroBatchStream.scala:41](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/RatePerMicroBatchStream.scala#L41) — the refused `latestOffset()`; `getDefaultReadLimit` at :45, `prepareForTriggerAvailableNow` at :60, the two malformed-state errors at :97–:117
+- [sources/TextSocketMicroBatchStream.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/TextSocketMicroBatchStream.scala) — the in-memory buffer that is the reason for the test-only warning
+- [sources/LowLatencyMemoryStream.scala:67](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/LowLatencyMemoryStream.scala#L67) — the `SupportsRealTimeMode` source and its per-record RPC endpoint, contrasted in its own scaladoc with `ContinuousMemoryStream`
 
 **Maps to topics:** A7
 
@@ -1345,14 +1345,14 @@ and both carry the same warning: sending rows to the driver is not production sh
 
 **Anchor files:**
 
-- [sources/MicroBatchWrite.scala:29](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/MicroBatchWrite.scala#L29) — the whole adapter, and `MicroBatchWriterFactory` at :51
-- [sources/WriteToMicroBatchDataSource.scala:42](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/WriteToMicroBatchDataSource.scala#L42) — the V2 node, with the transactional-catalog re-resolution explained in its scaladoc
-- [sources/WriteToMicroBatchDataSourceV1.scala:35](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/WriteToMicroBatchDataSourceV1.scala#L35) — the marker node, documented as pass-through with no physical plan
-- [../../datasources/v2/V2Writes.scala:100](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/datasources/v2/V2Writes.scala#L100) — the rule that builds the `MicroBatchWrite`
-- [runtime/IncrementalExecution.scala:131](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/IncrementalExecution.scala#L131) — the pre-optimization transform that deletes the V1 marker
-- [runtime/MicroBatchExecution.scala:395](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MicroBatchExecution.scala#L395) — the sink dispatch, including the Real-Time Mode rejection of V1 sinks at :422; the per-batch `withNewBatchId` at :1177 and the `addBatch` block at :1236
-- [sources/ForeachWriterTable.scala:46](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/ForeachWriterTable.scala#L46) — the minimal `SupportsWrite`; `ForeachDataWriter` at :135 and the abort/close contract at :162–:175
-- [sources/PackedRowWriterFactory.scala:35](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/PackedRowWriterFactory.scala#L35) / [sources/RealTimeRowWriterFactory.scala:35](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/RealTimeRowWriterFactory.scala#L35)
+- [sources/MicroBatchWrite.scala:29](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/MicroBatchWrite.scala#L29) — the whole adapter, and `MicroBatchWriterFactory` at :51
+- [sources/WriteToMicroBatchDataSource.scala:42](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/WriteToMicroBatchDataSource.scala#L42) — the V2 node, with the transactional-catalog re-resolution explained in its scaladoc
+- [sources/WriteToMicroBatchDataSourceV1.scala:35](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/WriteToMicroBatchDataSourceV1.scala#L35) — the marker node, documented as pass-through with no physical plan
+- [../../datasources/v2/V2Writes.scala:100](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/datasources/v2/V2Writes.scala#L100) — the rule that builds the `MicroBatchWrite`
+- [runtime/IncrementalExecution.scala:131](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/IncrementalExecution.scala#L131) — the pre-optimization transform that deletes the V1 marker
+- [runtime/MicroBatchExecution.scala:396](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MicroBatchExecution.scala#L396) — the sink dispatch, including the Real-Time Mode rejection of V1 sinks at :422; the per-batch `withNewBatchId` at :1177 and the `addBatch` block at :1236
+- [sources/ForeachWriterTable.scala:46](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/ForeachWriterTable.scala#L46) — the minimal `SupportsWrite`; `ForeachDataWriter` at :135 and the abort/close contract at :162–:175
+- [sources/PackedRowWriterFactory.scala:35](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/PackedRowWriterFactory.scala#L35) / [sources/RealTimeRowWriterFactory.scala:35](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/sources/RealTimeRowWriterFactory.scala#L35)
 
 **Configs:** `spark.sql.streaming.disabledV2Writers` — forces a named sink onto the V1 path; note
 it is read in `classic/DataStreamWriter`, not here — and `spark.sql.streaming.commitProtocolClass`
@@ -1415,15 +1415,15 @@ then commit log)
 
 **Anchor files:**
 
-- [continuous/ContinuousExecution.scala:77](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/ContinuousExecution.scala#L77) — `logicalPlan`, the `CONTINUOUS_READ` capability check and the distribution/ordering rejection
-- [continuous/ContinuousExecution.scala:188](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/ContinuousExecution.scala#L188) — `getStartOffsets`, with the at-least-once comment
-- [continuous/ContinuousExecution.scala:219](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/ContinuousExecution.scala#L219) — `runContinuous`: the epoch update thread at :283, the `StopContinuousExecutionWrites` teardown at :342
-- [continuous/ContinuousExecution.scala:361](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/ContinuousExecution.scala#L361) — `addOffset` (offset log) and `commit` at :390 (commit log, source commit, purge)
-- [continuous/EpochCoordinator.scala:106](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/EpochCoordinator.scala#L106) — the coordinator's three-job contract in its scaladoc; `resolveCommitsAtEpoch` at :147, the commit-ordering comment at :202, `checkProcessingQueueBoundaries` at :233
-- [continuous/EpochCoordinator.scala:39](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/EpochCoordinator.scala#L39) — the `StopContinuousExecutionWrites` message and the restart race it exists to prevent
-- [../../datasources/v2/ContinuousScanExec.scala:59](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/datasources/v2/ContinuousScanExec.scala#L59) — the reader-side `SetReaderPartitions`, the one piece of this protocol that lives outside the group
-- [continuous/WriteToContinuousDataSourceExec.scala:45](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/WriteToContinuousDataSourceExec.scala#L45) — `SetWriterPartitions`, and the `rdd.collect()` that starts the never-ending job
-- [continuous/WriteToContinuousDataSource.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/WriteToContinuousDataSource.scala) / [continuous/ContinuousRateStreamSource.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/ContinuousRateStreamSource.scala) / [continuous/ContinuousTextSocketSource.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/ContinuousTextSocketSource.scala) — the write node and the only two continuous sources
+- [continuous/ContinuousExecution.scala:77](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/ContinuousExecution.scala#L77) — `logicalPlan`, the `CONTINUOUS_READ` capability check and the distribution/ordering rejection
+- [continuous/ContinuousExecution.scala:188](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/ContinuousExecution.scala#L188) — `getStartOffsets`, with the at-least-once comment
+- [continuous/ContinuousExecution.scala:219](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/ContinuousExecution.scala#L219) — `runContinuous`: the epoch update thread at :283, the `StopContinuousExecutionWrites` teardown at :342
+- [continuous/ContinuousExecution.scala:361](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/ContinuousExecution.scala#L361) — `addOffset` (offset log) and `commit` at :390 (commit log, source commit, purge)
+- [continuous/EpochCoordinator.scala:106](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/EpochCoordinator.scala#L106) — the coordinator's three-job contract in its scaladoc; `resolveCommitsAtEpoch` at :147, the commit-ordering comment at :202, `checkProcessingQueueBoundaries` at :233
+- [continuous/EpochCoordinator.scala:39](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/EpochCoordinator.scala#L39) — the `StopContinuousExecutionWrites` message and the restart race it exists to prevent
+- [../../datasources/v2/ContinuousScanExec.scala:59](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/datasources/v2/ContinuousScanExec.scala#L59) — the reader-side `SetReaderPartitions`, the one piece of this protocol that lives outside the group
+- [continuous/WriteToContinuousDataSourceExec.scala:45](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/WriteToContinuousDataSourceExec.scala#L45) — `SetWriterPartitions`, and the `rdd.collect()` that starts the never-ending job
+- [continuous/WriteToContinuousDataSource.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/WriteToContinuousDataSource.scala) / [continuous/ContinuousRateStreamSource.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/ContinuousRateStreamSource.scala) / [continuous/ContinuousTextSocketSource.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/ContinuousTextSocketSource.scala) — the write node and the only two continuous sources
 
 **Configs:** `spark.sql.streaming.continuous.epochBacklogQueueSize` (the kill switch above)
 
@@ -1473,11 +1473,11 @@ names `ContinuousCoalesceRDD` as the reason.
 
 **Anchor files:**
 
-- [continuous/ContinuousDataSourceRDD.scala:76](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/ContinuousDataSourceRDD.scala#L76) — the retry rejection and the reused queue reader; the "semantically a lazy val" partition field at :30
-- [continuous/ContinuousQueuedDataReader.scala:43](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/ContinuousQueuedDataReader.scala#L43) — the queue, both background threads; `next()` at :92, `DataReaderThread` at :137, `EpochMarkerGenerator` at :185 with the catch-up loop at :201
-- [continuous/ContinuousWriteRDD.scala:46](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/ContinuousWriteRDD.scala#L46) — the never-exiting write loop and the per-epoch commit
-- [continuous/EpochTracker.scala:26](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/EpochTracker.scala#L26) — the thread-local and its copying `childValue`
-- [continuous/ContinuousTaskRetryException.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/ContinuousTaskRetryException.scala) / [runtime/ContinuousRecordEndpoint.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/ContinuousRecordEndpoint.scala) — the retry marker, and the RPC endpoint the in-memory continuous sources poll
+- [continuous/ContinuousDataSourceRDD.scala:76](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/ContinuousDataSourceRDD.scala#L76) — the retry rejection and the reused queue reader; the "semantically a lazy val" partition field at :30
+- [continuous/ContinuousQueuedDataReader.scala:43](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/ContinuousQueuedDataReader.scala#L43) — the queue, both background threads; `next()` at :92, `DataReaderThread` at :137, `EpochMarkerGenerator` at :185 with the catch-up loop at :201
+- [continuous/ContinuousWriteRDD.scala:46](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/ContinuousWriteRDD.scala#L46) — the never-exiting write loop and the per-epoch commit
+- [continuous/EpochTracker.scala:26](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/EpochTracker.scala#L26) — the thread-local and its copying `childValue`
+- [continuous/ContinuousTaskRetryException.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/continuous/ContinuousTaskRetryException.scala) / [runtime/ContinuousRecordEndpoint.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/ContinuousRecordEndpoint.scala) — the retry marker, and the RPC endpoint the in-memory continuous sources poll
 
 **Configs:** `spark.sql.streaming.continuous.executorQueueSize`,
 `spark.sql.streaming.continuous.executorPollIntervalMs`
@@ -1501,9 +1501,9 @@ known when progress is recorded, so an empty `StreamProgress` is reported instea
 
 **Anchor files:**
 
-- [runtime/RealTimeModeAllowlist.scala:27](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/RealTimeModeAllowlist.scala#L27) — the object; `checkAllowedSink` at :88 and `checkAllowedPhysicalOperator` at :123
-- [runtime/MicroBatchExecution.scala:1290](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MicroBatchExecution.scala#L1290) — the deferred offset logging
-- [runtime/MicroBatchExecution.scala:645](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MicroBatchExecution.scala#L645) — the empty end-offset progress under a real-time trigger
+- [runtime/RealTimeModeAllowlist.scala:27](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/RealTimeModeAllowlist.scala#L27) — the object; `checkAllowedSink` at :88 and `checkAllowedPhysicalOperator` at :123
+- [runtime/MicroBatchExecution.scala:1341](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MicroBatchExecution.scala#L1341) — the deferred offset logging
+- [runtime/MicroBatchExecution.scala:646](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/streaming/runtime/MicroBatchExecution.scala#L646) — the empty end-offset progress under a real-time trigger
 
 **Configs:** `spark.sql.streaming.realTimeMode.allowlistCheck` (`true`, 4.1.0),
 `spark.sql.streaming.realTimeMode.minBatchDuration` (`5000`, 4.1.0)

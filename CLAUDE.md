@@ -53,7 +53,7 @@ This section covers **reading notes** for the Rioux book. Synthesized chapters o
 
 ## The learning path
 
-`docs/learning-path-v2.md` is **the** learning path: 185 topics in strands across four levels.
+`docs/learning-path-v2.md` is **the** learning path: 188 topics in strands across four levels.
 `docs/learning-path.md` is v1 — deprecated and frozen, kept only for its per-topic source-finding
 callouts. Never update v1; its codes mean different topics than v2's, and the crosswalk is at the
 end of v2.
@@ -76,9 +76,9 @@ conventions that came out of those passes, and that any future audit should foll
 
 ## Chapter content conventions
 
-- Open with a source citation line and a 📌 callout noting version differences from Spark 3.2 (book) to current Spark 4.2.0 / Python 3.10+.
+- Open with a source citation line and a 📌 callout noting version differences from Spark 3.2 (book) to current Spark 4.2.1 / Python 3.10+.
 - **Check the current stable version before writing** rather than trusting this line — it drifts. `docs/learning-path-v2.md`'s header records what was last verified (v1, `docs/learning-path.md`, is deprecated and frozen — never update it), and `docs/reference/spark-source-map/configs/catalog.yaml` records the version the config catalog was parsed from.
-- Chapters 01–16 were written against Spark 4.1.x; four carry a 🔄 revisit banner (see `docs/spark-book/index.md`). When touching any pre-4.2.0 chapter, bump its header version line as you go.
+- Chapters 01–16 were written against Spark 4.1.x; four carry a 🔄 revisit banner (see `docs/spark-book/index.md`). Chapters 01 and 02 are re-verified at 4.2.1. When touching any pre-4.2.1 chapter, bump its header version line as you go — and split the claim if the chapter has measured numbers, as ch02 does: source anchors can be re-resolved mechanically, observed figures cannot.
 - Exceptions moved in Spark 4.x live under `pyspark.errors`, not the old paths.
 - Use `❓` to mark open questions inline.
 - PySpark import aliases — always use these exactly:

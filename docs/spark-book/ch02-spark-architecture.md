@@ -1,9 +1,9 @@
 # Chapter 02 — Spark Architecture and the Execution Model
 
 > *Learning-path topic: B1 (Beginner)*
-> *Written: 2026-06-05 · rewritten 2026-08-11 · Spark 4.2.0 / Python 3.10+*
+> *Written: 2026-06-05 · rewritten 2026-08-11 · source re-verified against 4.2.1 on 2026-12-03 · Spark 4.2.1 / Python 3.10+*
 
-This chapter covers the physical architecture of a Spark application — the processes that exist while a job runs, the components inside each one, and the path a single action takes from your Python call to rows coming back. Everything below was checked against Apache Spark 4.2.0: the source at tag `v4.2.0`, and a running instance of the [local stack](https://github.com/arindamchoudhury/spark-delta-unitycatalog) (Spark 4.2.0, Java 21, Python 3.14, `local[*]`). Where a number appears — a stage count, a job count, a partition count — it is a number that was observed, not one derived from the shape of the code.
+This chapter covers the physical architecture of a Spark application — the processes that exist while a job runs, the components inside each one, and the path a single action takes from your Python call to rows coming back. Everything below was checked against Apache Spark 4.2.x, and the two halves of that were checked differently. The **source** anchors are at tag `v4.2.1`, re-resolved on 2026-12-03: all six landed on the identical line they held at `v4.2.0`, so nothing this chapter reads off the code moved. The **numbers** — every stage count, job count and partition count — were observed on a running instance of the [local stack](https://github.com/arindamchoudhury/spark-delta-unitycatalog) at **Spark 4.2.0** (Java 21, Python 3.14, `local[*]`), and have not been re-measured on 4.2.1; the transcripts below are that run verbatim. They are numbers that were observed, not derived from the shape of the code, which is why they are not silently restamped with a version they were not taken on.
 
 That distinction matters more than it sounds. The most common way to get Spark's execution model wrong is to read the stage boundaries off your own transformation chain. That method works most of the time and fails silently the rest of the time, and this chapter's central example is one of the cases where it fails.
 
@@ -525,7 +525,7 @@ Accumulators are deliberately **write-only for executors**. If executors could r
 
 ### Executor memory layout
 
-Each executor JVM heap is divided into three regions by the **unified memory manager** (default since Spark 1.6, still the default in 4.2.0):
+Each executor JVM heap is divided into three regions by the **unified memory manager** (default since Spark 1.6, still the default in 4.2.1):
 
 ```mermaid
 flowchart TD
@@ -543,7 +543,7 @@ flowchart TD
     M --> E
 ```
 
-`RESERVED_SYSTEM_MEMORY_BYTES = 300 * 1024 * 1024` is a literal in `UnifiedMemoryManager.scala`, still there at v4.2.0.
+`RESERVED_SYSTEM_MEMORY_BYTES = 300 * 1024 * 1024` is a literal in `UnifiedMemoryManager.scala`, still there at v4.2.1.
 
 **Execution memory** is used during shuffle, sort, join and aggregation. When a task needs more than is available it **spills** to local disk — the task continues at disk speed instead of RAM speed. Four operation types spill: sort (sorted runs written and later merged), hash aggregation (the in-memory map flushed and merged in a second pass), sort-merge join (one or both sides), and hash-based `groupBy`.
 
@@ -1123,7 +1123,7 @@ spark.sql.adaptive.localShuffleReader.enabled false  # must disable for Celeborn
 ```
 
 !!! warning "Uniffle has no verified Spark 4.x client JAR"
-    As of Spark 4.2.0, Uniffle's official client guide documents Spark 2 and Spark 3 JARs only (`rss-client-spark3-shaded-*.jar`). Do not carry a Spark 3 configuration onto Spark 4.x until a verified Spark 4 client appears on the [Uniffle releases page](https://github.com/apache/uniffle/releases). Use Celeborn for Spark 4.x.
+    As of Spark 4.2.1, Uniffle's official client guide documents Spark 2 and Spark 3 JARs only (`rss-client-spark3-shaded-*.jar`). Do not carry a Spark 3 configuration onto Spark 4.x until a verified Spark 4 client appears on the [Uniffle releases page](https://github.com/apache/uniffle/releases). Use Celeborn for Spark 4.x.
 
 ---
 
@@ -1223,7 +1223,7 @@ Both are concrete classes in `Dependency.scala`:
     - `RangeDependency` — `union`; each output partition maps to a contiguous range of a parent's partitions
 - **`ShuffleDependency`** — *"a dependency on the output of a shuffle stage."*
 
-The `DAGScheduler` walks the lineage backwards; every `ShuffleDependency` it meets becomes a stage boundary, and every `NarrowDependency` continues the traversal. The whole classification reduces to one function: [`getMissingParentStages`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L837).
+The `DAGScheduler` walks the lineage backwards; every `ShuffleDependency` it meets becomes a stage boundary, and every `NarrowDependency` continues the traversal. The whole classification reduces to one function: [`getMissingParentStages`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L837).
 
 ```mermaid
 flowchart LR
@@ -1360,16 +1360,16 @@ The next question is how to configure and initialise the runtime itself. **Chapt
 - [Monitoring and Instrumentation](https://spark.apache.org/docs/latest/monitoring.html) — the UI, the event log and the listener bus underneath both
 - [Spark Connect Overview](https://spark.apache.org/docs/latest/spark-connect-overview.html)
 
-**Source, at tag `v4.2.0`**
+**Source, at tag `v4.2.1`**
 
-- [`DAGScheduler.getMissingParentStages`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L837) — the narrow/wide split, mechanically
-- [`SparkPlan.executeTake`](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/SparkPlan.scala#L524) — the job-scaling loop
-- [`SpecialLimits.planTakeOrdered`](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/SparkStrategies.scala#L115) — `Limit` over `Sort` → `TakeOrderedAndProjectExec`
-- [`SortShuffleManager.getWriter`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/shuffle/sort/SortShuffleManager.scala#L145) — which of the three shuffle writers runs
-- [`AsyncEventQueue`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/AsyncEventQueue.scala#L169) — where UI events are dropped
-- [`HeartbeatReceiver.expireDeadHosts`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/HeartbeatReceiver.scala#L210) — the driver-side liveness timer
+- [`DAGScheduler.getMissingParentStages`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L837) — the narrow/wide split, mechanically
+- [`SparkPlan.executeTake`](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/SparkPlan.scala#L524) — the job-scaling loop
+- [`SpecialLimits.planTakeOrdered`](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/SparkStrategies.scala#L115) — `Limit` over `Sort` → `TakeOrderedAndProjectExec`
+- [`SortShuffleManager.getWriter`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/shuffle/sort/SortShuffleManager.scala#L145) — which of the three shuffle writers runs
+- [`AsyncEventQueue`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/AsyncEventQueue.scala#L169) — where UI events are dropped
+- [`HeartbeatReceiver.expireDeadHosts`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/HeartbeatReceiver.scala#L210) — the driver-side liveness timer
 
 **In this site**
 
-- [B1 source trace](../reference/spark-source-map/topics/b1.md) — the full code path with every anchor, re-verified against `v4.2.0`
+- [B1 source trace](../reference/spark-source-map/topics/b1.md) — the full code path with every anchor, re-verified against `v4.2.1`
 - [Local stack](https://github.com/arindamchoudhury/spark-delta-unitycatalog) — the Spark 4.2.0 / Delta 4.2.0 / Unity Catalog environment every measurement in this chapter came from

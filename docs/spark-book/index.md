@@ -2,10 +2,12 @@
 
 Personal book written as I work through the [learning path](../learning-path-v2.md). Each chapter is my own synthesis of a topic — my own verification against the official docs, not a summary of any single source.
 
-!!! warning "Chapters 03–16 were written against Spark 4.1.x; current stable is 4.2.0"
-    Spark 4.2.0 shipped 2026-07-14, after every chapter below was written. Chapters 01 and 02 have been revised against 4.2.0; the remaining fourteen still carry a `Spark 4.1.x` line in their header that needs bumping. Several have substantive drift and are marked 🔄 in the table — start there. The rest are a version-string edit only; correct them as you next touch each chapter rather than in one sweep.
+!!! warning "Chapters 03–16 were written against Spark 4.1.x; this book is pinned to 4.2.1"
+    Spark 4.2.0 shipped 2026-07-14 and **4.2.1** on 2026-10-27, both after every chapter below was written. Chapters 01 and 02 are revised and re-verified against **4.2.1**; the remaining fourteen still carry a `Spark 4.1.x` line in their header that needs bumping. Several have substantive drift and are marked 🔄 in the table — start there. The rest are a version-string edit only; correct them as you next touch each chapter rather than in one sweep.
 
-    Three chapters carry claims that are outright **wrong** rather than merely dated, and those come first: **Ch 03** (Java 17/21 only — 4.2.0 supports Java 25), **Ch 06** (ANSI mode is on by default, so examples relying on a bad cast returning `null` now raise), and **Ch 15** (Arrow UDFs are the default, invalidating the performance hierarchy as written). Each chapter's own banner says which kind of drift it has.
+    Three chapters carry claims that are outright **wrong** rather than merely dated, and those come first: **Ch 03** (Java 17/21 only — 4.2.x supports Java 25), **Ch 06** (ANSI mode is on by default, so examples relying on a bad cast returning `null` now raise), and **Ch 15** (Arrow UDFs are the default, invalidating the performance hierarchy as written). Each chapter's own banner says which kind of drift it has.
+
+    **4.2.1 adds nothing a chapter must cover**, which is why this is a one-line change rather than another revisit round: it is a maintenance release, and its four config changes land on the [learning path](../learning-path-v2.md) (**A9**, **A13**, **E15**) rather than in any chapter written so far. **Spark 4.3.0 is a different matter** — it shipped 2026-10-30 and nothing in this book or on the path has been read against it, so the whole table below is one feature release behind current Spark, not just the fourteen chapters.
 
 **Status key:** ✅ written and current · 🔄 written, needs revisiting (see the banner at the top of the chapter) · ⬜ not yet written
 

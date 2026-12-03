@@ -4,7 +4,7 @@ A [Zensical](https://zensical.org/) static site built from personal study notes 
 
 Four layers, in dependency order:
 
-- `docs/learning-path-v2.md` — the topic taxonomy (B/I/A/E codes), what to read for each, and where I am. 185 topics in strands across four levels, with every capability area of the feature history audited against Spark 4.2.0
+- `docs/learning-path-v2.md` — the topic taxonomy (B/I/A/E codes), what to read for each, and where I am. 188 topics in strands across four levels, with every capability area of the feature history audited against Spark 4.2.0
 - `docs/learning-path.md` — **v1, deprecated and frozen.** Kept only for its per-topic source-finding callouts; v2 supersedes it and carries a v1 → v2 code crosswalk
 - `docs/reference/spark-source-map/` — what the source itself says, mined from the checkout: a config catalog, per-topic traces, and per-subsystem sweeps. Feeds the path and backs the book with `file:line` anchors
 - `docs/books/<slug>/` — source-faithful reading notes, one directory per external book
@@ -12,7 +12,7 @@ Four layers, in dependency order:
 
 Also `docs/reference/spark-feature-history/` — which release each feature actually shipped in.
 
-Targets **Spark 4.2.0**. Chapters 01–16 were written against 4.1.x; those with real drift are marked 🔄 in `docs/spark-book/index.md`.
+Targets **Spark 4.2.1** (Oct 27 2026) — the config catalog, every `groups.yaml` scope and all 6,161 source anchors are verified at tag `v4.2.1`. Chapters 01–16 were written against 4.1.x, 01 and 02 since re-verified at 4.2.1; those with real drift are marked 🔄 in `docs/spark-book/index.md`. **Spark 4.3.0 (Oct 30 2026) has not been read against any layer of this site** — see the open items in `docs/learning-path-v2.md`.
 
 ## Run with Docker (recommended)
 
@@ -111,13 +111,13 @@ Prints each group with its topics, its scope, and whether it has already been sw
 
 ```
 core
-  rdd-layer                [swept: complete, Spark 4.2.0, core-rdd-layer.md]
+  rdd-layer                [swept: complete, Spark 4.2.1, core-rdd-layer.md]
       topics: I4, I5, I6
       scope:  rdd/, Dependency, Partition, Partitioner, broadcast/, partial/ (CountEvaluator, ...
-  execution-engine         [swept: complete, Spark 4.2.0, core-execution-engine.md]
+  execution-engine         [swept: complete, Spark 4.2.1, core-execution-engine.md]
       topics: B1, E1
       scope:  scheduler/ (DAGScheduler, TaskScheduler, Stage), executor/, TaskContext, BarrierTaskContext
-  shuffle-memory           [swept: complete, Spark 4.2.0, core-shuffle-memory.md]
+  shuffle-memory           [swept: complete, Spark 4.2.1, core-shuffle-memory.md]
       ...
 ```
 
@@ -139,7 +139,7 @@ subsystem: core
 group: rdd-layer
 all_groups: [rdd-layer, execution-engine, shuffle-memory, storage-serializer, submit-standalone]
 status: complete            # or: partial, when the group's scope isn't fully covered
-spark_version: "4.2.0"
+spark_version: "4.2.1"
 concepts:
   - name: broadcast
     topics: [I4, E1]        # learning-path-v2 codes this concept backs
@@ -369,7 +369,7 @@ That handles the bookkeeping, **not the meaning**: a resolved anchor points at t
 
 **Where the tools look for the Spark checkout.** `gen_configs.py` defaults to `C:/opt/learn/spark/repos/spark`, overridable with `--source` or the `SPARK_SRC` environment variable. `check_drift.py` and `refresh_anchors.py` instead read `_meta.source_root` from `groups.yaml`, also overridable with `--source` — so moving the checkout means editing that one field, not chasing an environment variable.
 
-> **Check the checkout before regenerating.** The catalog records whatever it parsed in `meta.spark_version`, with no warning if that isn't what you meant. A checkout left on `master` yields a `5.0.0-SNAPSHOT` catalog that looks perfectly valid. To target a release: `git -C C:/opt/learn/spark/repos/spark checkout v4.2.0`.
+> **Check the checkout before regenerating.** The catalog records whatever it parsed in `meta.spark_version`, with no warning if that isn't what you meant. A checkout left on `master` yields a `5.0.0-SNAPSHOT` catalog that looks perfectly valid. To target a release: `git -C C:/opt/learn/spark/repos/spark checkout v4.2.1`.
 
 ### Sweepable subsystems
 

@@ -1,6 +1,6 @@
 ---
 subsystem: core
-spark_version: "4.2.0"
+spark_version: "4.2.1"
 swept_at: 2026-08-09
 group: execution-engine
 all_groups: [rdd-layer, execution-engine, shuffle-memory, storage-serializer,
@@ -155,11 +155,11 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [DAGScheduler.scala:984](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L984) — `submitJob`
-- [DAGScheduler.scala:1005](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L1005) — zero-partition fast path: synthesises `JobStart`/`JobEnd`, never touches the event loop
-- [DAGScheduler.scala:1063](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L1063) — SPARK-8644: the caller's stack trace is spliced onto the exception so you see your own call site
-- [DAGScheduler.scala:1122](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L1122) — `submitMapStage`, the AQE door; unlike `submitJob` it *throws* on a zero-partition RDD
-- [DAGScheduler.scala:3526](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L3526) — `doOnReceive`, the whole event vocabulary in one dispatch table
+- [DAGScheduler.scala:984](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L984) — `submitJob`
+- [DAGScheduler.scala:1005](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L1005) — zero-partition fast path: synthesises `JobStart`/`JobEnd`, never touches the event loop
+- [DAGScheduler.scala:1063](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L1063) — SPARK-8644: the caller's stack trace is spliced onto the exception so you see your own call site
+- [DAGScheduler.scala:1122](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L1122) — `submitMapStage`, the AQE door; unlike `submitJob` it *throws* on a zero-partition RDD
+- [DAGScheduler.scala:3526](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L3526) — `doOnReceive`, the whole event vocabulary in one dispatch table
 
 **Configs:** none directly; `spark.scheduler.listenerbus.*` governs where `JobStart`/`JobEnd` land
 
@@ -175,19 +175,19 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [DAGScheduler.scala:160](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L160) — `shuffleIdToMapStage`, the reuse table; dropped when the last dependent job finishes
-- [DAGScheduler.scala:574](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L574) — `createShuffleMapStage`
-- [DAGScheduler.scala:593](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L593) — `registerShuffle` only when not already present — the reuse guard
-- [Stage.scala:149](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/Stage.scala#L149) — `equals`/`hashCode` keyed on `id` alone, which is what makes the `HashSet[Stage]` bookkeeping work
-- [DAGScheduler.scala:912](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L912) — `cleanupStateForJobAndIndependentStages`
+- [DAGScheduler.scala:160](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L160) — `shuffleIdToMapStage`, the reuse table; dropped when the last dependent job finishes
+- [DAGScheduler.scala:574](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L574) — `createShuffleMapStage`
+- [DAGScheduler.scala:593](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L593) — `registerShuffle` only when not already present — the reuse guard
+- [Stage.scala:149](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/Stage.scala#L149) — `equals`/`hashCode` keyed on `id` alone, which is what makes the `HashSet[Stage]` bookkeeping work
+- [DAGScheduler.scala:912](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L912) — `cleanupStateForJobAndIndependentStages`
 
 !!! info "This is where grey 'skipped' stages in the UI come from"
 
     A skipped stage is one whose outputs `MapOutputTracker` still holds. After the owning jobs finish, the `shuffleIdToMapStage` entry is dropped but the tracker entry survives — so a later job creates a *fresh* stage object with a new id and still skips its tasks.
 
-- [StageInfo.scala:96](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/StageInfo.scala#L96) — `fromStage`, the listener-facing snapshot; it carries a `shuffleDepId` only for a `ShuffleMapStage`, which is how the UI tells the two stage kinds apart
+- [StageInfo.scala:96](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/StageInfo.scala#L96) — `fromStage`, the listener-facing snapshot; it carries a `shuffleDepId` only for a `ShuffleMapStage`, which is how the UI tells the two stage kinds apart
 
-**Configs:** `spark.scheduler.mode`, `spark.scheduler.allocation.file`; [`spark.scheduler.resource.profileMergeConflicts`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L238) gates stage-level profile merging — with it off, two conflicting `ResourceProfile`s on one stage throw, and the message [names the key](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L662)
+**Configs:** `spark.scheduler.mode`, `spark.scheduler.allocation.file`; [`spark.scheduler.resource.profileMergeConflicts`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L238) gates stage-level profile merging — with it off, two conflicting `ResourceProfile`s on one stage throw, and the message [names the key](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L662)
 
 **Maps to topics:** B1, E1, I7
 
@@ -201,11 +201,11 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [DAGScheduler.scala:754](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L754) — `traverseRDDGraphUntil`, iterative to avoid stack overflow on deep lineage
-- [DAGScheduler.scala:875](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L875) — `eagerlyComputePartitionsForRddAndAncestors`
-- [DAGScheduler.scala:884](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L884) — the debug-level timing log; the *only* visibility a user gets into this cost
-- [DAGScheduler.scala:840](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L840) — cache-location RPC timeout → assume uncached
-- [DAGScheduler.scala:499](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L499) — `getCacheLocs`, memoised per RDD id, invalidated on job submit, stage completion, executor loss and resubmit
+- [DAGScheduler.scala:754](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L754) — `traverseRDDGraphUntil`, iterative to avoid stack overflow on deep lineage
+- [DAGScheduler.scala:875](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L875) — `eagerlyComputePartitionsForRddAndAncestors`
+- [DAGScheduler.scala:884](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L884) — the debug-level timing log; the *only* visibility a user gets into this cost
+- [DAGScheduler.scala:840](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L840) — cache-location RPC timeout → assume uncached
+- [DAGScheduler.scala:499](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L499) — `getCacheLocs`, memoised per RDD id, invalidated on job submit, stage completion, executor loss and resubmit
 
 !!! warning "A transient RPC timeout silently recomputes a cached stage"
 
@@ -229,13 +229,13 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [DAGScheduler.scala:1635](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L1635) — `submitMissingTasks`
-- [ShuffleMapStage.scala:92](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/ShuffleMapStage.scala#L92) — tracker-backed `findMissingPartitions`, falls back to all partitions
-- [ResultStage.scala:62](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/ResultStage.scala#L62) — job-backed `findMissingPartitions`; valid only while an active job exists
-- [DAGScheduler.scala:3443](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L3443) — SPARK-695 visited-set guard against exponential path exploration
-- [DAGScheduler.scala:3448](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L3448) — precedence: cache locations → `rdd.preferredLocations` → first narrow parent with a preference
-- [DAGScheduler.scala:1744](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L1744) — `RDDCheckpointData.synchronized` around task-binary serialization, for a consistent checkpoint view
-- [DAGScheduler.scala:1756](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L1756) — the large-task-binary warning
+- [DAGScheduler.scala:1635](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L1635) — `submitMissingTasks`
+- [ShuffleMapStage.scala:92](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/ShuffleMapStage.scala#L92) — tracker-backed `findMissingPartitions`, falls back to all partitions
+- [ResultStage.scala:62](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/ResultStage.scala#L62) — job-backed `findMissingPartitions`; valid only while an active job exists
+- [DAGScheduler.scala:3443](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L3443) — SPARK-695 visited-set guard against exponential path exploration
+- [DAGScheduler.scala:3448](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L3448) — precedence: cache locations → `rdd.preferredLocations` → first narrow parent with a preference
+- [DAGScheduler.scala:1744](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L1744) — `RDDCheckpointData.synchronized` around task-binary serialization, for a consistent checkpoint view
+- [DAGScheduler.scala:1756](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L1756) — the large-task-binary warning
 
 **Configs:** `spark.stage.maxAttempts`, `spark.scheduler.barrier.maxConcurrentTasksCheck.interval`, `spark.scheduler.barrier.maxConcurrentTasksCheck.maxFailures`
 
@@ -251,12 +251,12 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [DAGScheduler.scala:2203](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2203) — `handleTaskCompletion`
-- [DAGScheduler.scala:2214](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2214) — completions for unknown stages are dropped by the scheduler but still posted to listeners
-- [DAGScheduler.scala:1882](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L1882) — accumulator merge failure logged and swallowed
-- [DAGScheduler.scala:2337](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2337) — epoch guard: "Ignoring possibly bogus … completion" from an executor already declared dead
-- [DAGScheduler.scala:2969](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2969) — `incrementEpoch` on every successful map stage
-- [DAGScheduler.scala:2973](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2973) — a stage can complete and immediately resubmit itself if outputs vanished in between
+- [DAGScheduler.scala:2203](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2203) — `handleTaskCompletion`
+- [DAGScheduler.scala:2214](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2214) — completions for unknown stages are dropped by the scheduler but still posted to listeners
+- [DAGScheduler.scala:1882](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L1882) — accumulator merge failure logged and swallowed
+- [DAGScheduler.scala:2337](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2337) — epoch guard: "Ignoring possibly bogus … completion" from an executor already declared dead
+- [DAGScheduler.scala:2969](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2969) — `incrementEpoch` on every successful map stage
+- [DAGScheduler.scala:2973](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2973) — a stage can complete and immediately resubmit itself if outputs vanished in between
 
 !!! warning "A custom accumulator that throws in `merge` corrupts silently"
 
@@ -276,15 +276,15 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [DAGScheduler.scala:2395](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2395) — `case FetchFailed`
-- [DAGScheduler.scala:2399](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2399) — fetch failures from a stale stage attempt are dropped without retry accounting
-- [DAGScheduler.scala:2407](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2407) — the decommission exemption: `failedAttemptIds.add` happens only in the `else`
-- [DAGScheduler.scala:281](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L281) — `stageAbortReason`: both ceilings plus the test flag
-- [DAGScheduler.scala:213](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L213) — `executorFailureEpoch` vs `shuffleFileLostEpoch`, and exactly why they diverge under an external shuffle service
-- [DAGScheduler.scala:2532](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2532) — host-scope unregistration needs ESS-or-decommission **and** `unRegisterOutputOnHost`
-- [DAGScheduler.scala:2472](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2472) — a fetch failure on a **barrier `ResultStage` aborts the job outright**, no retry
-- [DAGScheduler.scala:3269](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L3269) — `clearFailures()` on success: the consecutive counter resets
-- [DAGScheduler.scala:3620](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L3620) — `RESUBMIT_TIMEOUT = 200 ms`, coalescing the burst one executor loss produces
+- [DAGScheduler.scala:2395](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2395) — `case FetchFailed`
+- [DAGScheduler.scala:2399](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2399) — fetch failures from a stale stage attempt are dropped without retry accounting
+- [DAGScheduler.scala:2407](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2407) — the decommission exemption: `failedAttemptIds.add` happens only in the `else`
+- [DAGScheduler.scala:281](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L281) — `stageAbortReason`: both ceilings plus the test flag
+- [DAGScheduler.scala:213](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L213) — `executorFailureEpoch` vs `shuffleFileLostEpoch`, and exactly why they diverge under an external shuffle service
+- [DAGScheduler.scala:2532](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2532) — host-scope unregistration needs ESS-or-decommission **and** `unRegisterOutputOnHost`
+- [DAGScheduler.scala:2472](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2472) — a fetch failure on a **barrier `ResultStage` aborts the job outright**, no retry
+- [DAGScheduler.scala:3269](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L3269) — `clearFailures()` on success: the consecutive counter resets
+- [DAGScheduler.scala:3620](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L3620) — `RESUBMIT_TIMEOUT = 200 ms`, coalescing the burst one executor loss produces
 
 !!! warning "Four defaults decide whether your job survives, and none is obvious"
 
@@ -304,13 +304,13 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [Stage.scala:75](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/Stage.scala#L75) — `isChecksumMismatched`, `maxChecksumMismatchedId`, `maxAttemptIdToIgnore`
-- [ShuffleMapStage.scala:98](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/ShuffleMapStage.scala#L98) — `isStaticallyIndeterminate` vs `isRuntimeIndeterminate`
-- [DAGScheduler.scala:2358](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2358) — runtime detection at task completion
-- [DAGScheduler.scala:2282](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2282) — a *successful* `ResultTask` from an ignored attempt aborts the stage
-- [DAGScheduler.scala:2705](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2705) — the "eliminate the indeterminacy by checkpointing the RDD before repartition" message
-- [DAGScheduler.scala:2717](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2717) — `spark.shuffle.useOldFetchProtocol` makes rollback impossible, so final stages are aborted rather than silently completing with stale output
-- [DAGScheduler.scala:2100](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2100) — query-level rollback: a completed `ResultStage` in the same SQL execution makes the whole thing unrecoverable
+- [Stage.scala:75](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/Stage.scala#L75) — `isChecksumMismatched`, `maxChecksumMismatchedId`, `maxAttemptIdToIgnore`
+- [ShuffleMapStage.scala:98](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/ShuffleMapStage.scala#L98) — `isStaticallyIndeterminate` vs `isRuntimeIndeterminate`
+- [DAGScheduler.scala:2358](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2358) — runtime detection at task completion
+- [DAGScheduler.scala:2282](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2282) — a *successful* `ResultTask` from an ignored attempt aborts the stage
+- [DAGScheduler.scala:2705](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2705) — the "eliminate the indeterminacy by checkpointing the RDD before repartition" message
+- [DAGScheduler.scala:2717](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2717) — `spark.shuffle.useOldFetchProtocol` makes rollback impossible, so final stages are aborted rather than silently completing with stale output
+- [DAGScheduler.scala:2100](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2100) — query-level rollback: a completed `ResultStage` in the same SQL execution makes the whole thing unrecoverable
 
 !!! warning "A 4.2.0 upgrade will surface corruption that used to be silent"
 
@@ -332,17 +332,17 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [JobWaiter.scala:63](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/JobWaiter.scala#L63) — `taskSucceeded`; the user `resultHandler` runs under `synchronized` because it may not be thread-safe
-- [DAGScheduler.scala:3380](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L3380) — `failJobAndIndependentStages`: the listener is notified **only if cancellation succeeded**
-- [DAGScheduler.scala:1923](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L1923) — `spark.job.interruptOnCancel` is read from job **local properties**, not SparkConf; an unparseable value falls back to `false` with a warning
-- [DAGScheduler.scala:3630](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L3630) — `LimitedSizeFIFOSet`: cancelled job groups evict silently past 1000
-- [DAGScheduler.scala:3604](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L3604) — any uncaught event-loop exception cancels all jobs and stops the SparkContext
+- [JobWaiter.scala:63](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/JobWaiter.scala#L63) — `taskSucceeded`; the user `resultHandler` runs under `synchronized` because it may not be thread-safe
+- [DAGScheduler.scala:3380](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L3380) — `failJobAndIndependentStages`: the listener is notified **only if cancellation succeeded**
+- [DAGScheduler.scala:1923](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L1923) — `spark.job.interruptOnCancel` is read from job **local properties**, not SparkConf; an unparseable value falls back to `false` with a warning
+- [DAGScheduler.scala:3630](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L3630) — `LimitedSizeFIFOSet`: cancelled job groups evict silently past 1000
+- [DAGScheduler.scala:3604](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L3604) — any uncaught event-loop exception cancels all jobs and stops the SparkContext
 
 !!! warning "An unkillable backend hangs the caller forever"
 
     If `killAllTaskAttempts` throws `UnsupportedOperationException`, `ableToCancelStages` is false and the job listener is **never notified** — a caller blocked in `runJob` waits indefinitely. Similarly, once a job group is evicted from the bounded tracking set, future jobs in that group are silently not cancelled.
 
-- [JobResult.scala:27](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/JobResult.scala#L27) — the entire result vocabulary is `JobSucceeded` and `JobFailed(exception)`; a cancelled job is a `JobFailed`, which is why cancellation and failure are indistinguishable to a listener that reads only the result
+- [JobResult.scala:27](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/JobResult.scala#L27) — the entire result vocabulary is `JobSucceeded` and `JobFailed(exception)`; a cancelled job is a `JobFailed`, which is why cancellation and failure are indistinguishable to a listener that reads only the result
 
 **Configs:** `spark.job.interruptOnCancel` (local property), `spark.scheduler.numCancelledJobGroupsToTrack`, `spark.scheduler.stage.legacyAbortAfterKillTasks`
 
@@ -356,9 +356,9 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [DAGScheduler.scala:856](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L856) — the `!isAvailable || !shuffleMergeFinalized` condition that blocks child stages
-- [DAGScheduler.scala:2987](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2987) — merge statuses arriving after finalization are silently dropped (acknowledged `TODO: SPARK-35549`)
-- [DAGScheduler.scala:352](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L352) — the six push-shuffle timing/threading configs read into fields
+- [DAGScheduler.scala:856](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L856) — the `!isAvailable || !shuffleMergeFinalized` condition that blocks child stages
+- [DAGScheduler.scala:2987](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L2987) — merge statuses arriving after finalization are silently dropped (acknowledged `TODO: SPARK-35549`)
+- [DAGScheduler.scala:352](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L352) — the six push-shuffle timing/threading configs read into fields
 
 !!! info "Covered in full by the shuffle-memory sweep — not a carving gap"
 
@@ -371,7 +371,7 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
     [core — shuffle & memory](core-shuffle-memory.md). What remains genuinely untraced anywhere is
     `cancelFinalizeShuffleMergeFutures` and the finalize thread pool's timeout model.
 
-- [MergeStatus.scala:45](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/MergeStatus.scala#L45) — the merged-block counterpart to `MapStatus`, carrying a `RoaringBitmap` of which map outputs made it into the merge; a reducer needs both to know what to fetch from where
+- [MergeStatus.scala:45](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/MergeStatus.scala#L45) — the merged-block counterpart to `MapStatus`, carrying a `RoaringBitmap` of which map outputs made it into the merge; a reducer needs both to know what to fetch from where
 
 **Configs:** `spark.shuffle.push.*`
 
@@ -385,9 +385,9 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [TaskSchedulerImpl.scala:210](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L210) — `initialize()` picks the builder and throws on anything but FIFO/FAIR
-- [SchedulableBuilder.scala:209](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/SchedulableBuilder.scala#L209) — an unknown pool name is **not an error**: a pool is created with default minShare/weight and only a warning is logged
-- [SchedulingAlgorithm.scala:43](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/SchedulingAlgorithm.scala#L43) — FAIR ordering: "needy" (running < minShare) first, then `minShareRatio`, then `runningTasks/weight`
+- [TaskSchedulerImpl.scala:210](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L210) — `initialize()` picks the builder and throws on anything but FIFO/FAIR
+- [SchedulableBuilder.scala:209](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/SchedulableBuilder.scala#L209) — an unknown pool name is **not an error**: a pool is created with default minShare/weight and only a warning is logged
+- [SchedulingAlgorithm.scala:43](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/SchedulingAlgorithm.scala#L43) — FAIR ordering: "needy" (running < minShare) first, then `minShareRatio`, then `runningTasks/weight`
 
 !!! warning "A typo in `spark.scheduler.pool` degrades silently"
 
@@ -405,13 +405,13 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [CoarseGrainedSchedulerBackend.scala:249](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/cluster/CoarseGrainedSchedulerBackend.scala#L249) — `RegisterExecutor`: duplicate-id and excluded-node rejection at registration time
-- [CoarseGrainedSchedulerBackend.scala:426](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/cluster/CoarseGrainedSchedulerBackend.scala#L426) — a `TaskDescription` at or above `spark.rpc.message.maxSize` **aborts the whole TaskSet**, not just the task
-- [TaskSchedulerImpl.scala:794](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L794) — offers are `Random.shuffle`d, deliberately non-deterministic
-- [CoarseGrainedSchedulerBackend.scala:704](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/cluster/CoarseGrainedSchedulerBackend.scala#L704) — `isReady()`: enough resources registered, **or** the waiting time elapsed
+- [CoarseGrainedSchedulerBackend.scala:249](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/cluster/CoarseGrainedSchedulerBackend.scala#L249) — `RegisterExecutor`: duplicate-id and excluded-node rejection at registration time
+- [CoarseGrainedSchedulerBackend.scala:426](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/cluster/CoarseGrainedSchedulerBackend.scala#L426) — a `TaskDescription` at or above `spark.rpc.message.maxSize` **aborts the whole TaskSet**, not just the task
+- [TaskSchedulerImpl.scala:794](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L794) — offers are `Random.shuffle`d, deliberately non-deterministic
+- [CoarseGrainedSchedulerBackend.scala:704](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/cluster/CoarseGrainedSchedulerBackend.scala#L704) — `isReady()`: enough resources registered, **or** the waiting time elapsed
 
-- [WorkerOffer.scala:26](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/WorkerOffer.scala#L26) — one offer is `(executorId, host, cores, address, resources, resourceProfileId)`; an offer round is a `Seq` of these, rebuilt from `ExecutorData` each time
-- [ExecutorInfo.scala:28](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/cluster/ExecutorInfo.scala#L28) — the listener-visible superclass of `ExecutorData`, which is what reaches `SparkListenerExecutorAdded`
+- [WorkerOffer.scala:26](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/WorkerOffer.scala#L26) — one offer is `(executorId, host, cores, address, resources, resourceProfileId)`; an offer round is a `Seq` of these, rebuilt from `ExecutorData` each time
+- [ExecutorInfo.scala:28](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/cluster/ExecutorInfo.scala#L28) — the listener-visible superclass of `ExecutorData`, which is what reaches `SparkListenerExecutorAdded`
 
 **Configs:** `spark.scheduler.revive.interval`, `spark.scheduler.minRegisteredResourcesRatio`, `spark.scheduler.maxRegisteredResourcesWaitingTime`, `spark.rpc.message.maxSize`
 
@@ -425,12 +425,12 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [TaskSchedulerImpl.scala:243](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L243) — `submitTasks`; the comment block explains the zombie corner case
-- [TaskSetManager.scala:169](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L169) — the zombie definition, with a standing `TODO` that running attempts are not killed
-- [TaskSchedulerImpl.scala:269](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L269) — the starvation timer warns every `spark.starvation.timeout` (15 s) while nothing launches
+- [TaskSchedulerImpl.scala:243](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L243) — `submitTasks`; the comment block explains the zombie corner case
+- [TaskSetManager.scala:169](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L169) — the zombie definition, with a standing `TODO` that running attempts are not killed
+- [TaskSchedulerImpl.scala:269](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L269) — the starvation timer warns every `spark.starvation.timeout` (15 s) while nothing launches
 
-- [TaskSet.scala:29](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSet.scala#L29) — a `TaskSet` is an array of tasks plus stage id, attempt id and priority; its [`id`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSet.scala#L37) is the `stageId.attemptId` string that appears in every scheduler log line
-- [TaskScheduler.scala:36](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskScheduler.scala#L36) — the trait `TaskSchedulerImpl` implements, and the seam an `ExternalClusterManager` replaces
+- [TaskSet.scala:29](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSet.scala#L29) — a `TaskSet` is an array of tasks plus stage id, attempt id and priority; its [`id`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSet.scala#L37) is the `stageId.attemptId` string that appears in every scheduler log line
+- [TaskScheduler.scala:36](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskScheduler.scala#L36) — the trait `TaskSchedulerImpl` implements, and the seam an `ExternalClusterManager` replaces
 
 **Configs:** `spark.starvation.timeout`
 
@@ -444,17 +444,17 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [TaskLocality.scala:23](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskLocality.scala#L23) — the five levels: `PROCESS_LOCAL, NODE_LOCAL, NO_PREF, RACK_LOCAL, ANY`
-- [TaskSetManager.scala:1361](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L1361) — `computeValidLocalityLevels`: a level counts only if a pending task wants it *and* a live executor/host/rack exists
-- [TaskSetManager.scala:621](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L621) — `getAllowedLocalityLevel`, the timer advance
-- [TaskSetManager.scala:413](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L413) — **`NO_PREF` tasks are dequeued after `NODE_LOCAL` but reported as `PROCESS_LOCAL`**
-- [TaskSchedulerImpl.scala:1172](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L1172) — base `getRacksForHosts` returns `None`, so **`RACK_LOCAL` is inert** unless a cluster-manager subclass resolves racks
+- [TaskLocality.scala:23](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskLocality.scala#L23) — the five levels: `PROCESS_LOCAL, NODE_LOCAL, NO_PREF, RACK_LOCAL, ANY`
+- [TaskSetManager.scala:1361](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L1361) — `computeValidLocalityLevels`: a level counts only if a pending task wants it *and* a live executor/host/rack exists
+- [TaskSetManager.scala:621](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L621) — `getAllowedLocalityLevel`, the timer advance
+- [TaskSetManager.scala:413](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L413) — **`NO_PREF` tasks are dequeued after `NODE_LOCAL` but reported as `PROCESS_LOCAL`**
+- [TaskSchedulerImpl.scala:1172](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L1172) — base `getRacksForHosts` returns `None`, so **`RACK_LOCAL` is inert** unless a cluster-manager subclass resolves racks
 
 !!! info "The UI's locality column can lie"
 
     A `NO_PREF` task — one with no preferred location at all, common for the first stage of a `parallelize` job — is reported as `PROCESS_LOCAL`. Seeing 100% `PROCESS_LOCAL` does not mean locality is working.
 
-- [TaskSetManager.scala:1339](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L1339) — `getLocalityWait` maps each level to its own key, and returns **0 immediately** for a barrier TaskSet when `legacyResetOnTaskLaunch` is set
+- [TaskSetManager.scala:1339](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L1339) — `getLocalityWait` maps each level to its own key, and returns **0 immediately** for a barrier TaskSet when `legacyResetOnTaskLaunch` is set
 
 **Configs:** `spark.locality.wait`, `spark.locality.wait.process`, `spark.locality.wait.node`, `spark.locality.wait.rack`, `spark.locality.wait.legacyResetOnTaskLaunch`
 
@@ -468,9 +468,9 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [TaskSchedulerImpl.scala:420](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L420) — the per-offer profile gate; `taskCpus` comes from the **profile**, not the global conf
-- [TaskSchedulerImpl.scala:1239](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L1239) — `calculateAvailableSlots`: limiting-resource logic and fractional task-resource amounts
-- [TaskSetManager.scala:101](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L101) — slots fall back to **1** when the profile's core limit is unknown (standalone, SPARK-30417)
+- [TaskSchedulerImpl.scala:420](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L420) — the per-offer profile gate; `taskCpus` comes from the **profile**, not the global conf
+- [TaskSchedulerImpl.scala:1239](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L1239) — `calculateAvailableSlots`: limiting-resource logic and fractional task-resource amounts
+- [TaskSetManager.scala:101](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L101) — slots fall back to **1** when the profile's core limit is unknown (standalone, SPARK-30417)
 
 **Configs:** `spark.task.cpus`, `spark.executor.cores`, `spark.task.resource.*`, `spark.executor.resource.*`
 
@@ -484,11 +484,11 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [Executor.scala:307](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/Executor.scala#L307) — an **unbounded cached thread pool**; nothing here caps concurrency, the driver's slot accounting does
-- [Executor.scala:887](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/Executor.scala#L887) — `task.run` inside `tryWithSafeFinally`; the finally releases block locks and frees task memory
-- [Executor.scala:901](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/Executor.scala#L901) — managed memory-leak detection: warns by default, throws only under `spark.unsafe.exceptionOnMemoryLeak`
-- [Executor.scala:923](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/Executor.scala#L923) — a task that **swallowed a `FetchFailedException` and then succeeded** is still reported as success, with only an error logged
-- [Executor.scala:1605](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/Executor.scala#L1605) — `SparkOutOfMemoryError` is explicitly **not** fatal: a task OOM fails the task; a JVM `OutOfMemoryError` kills the executor
+- [Executor.scala:307](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/Executor.scala#L307) — an **unbounded cached thread pool**; nothing here caps concurrency, the driver's slot accounting does
+- [Executor.scala:887](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/Executor.scala#L887) — `task.run` inside `tryWithSafeFinally`; the finally releases block locks and frees task memory
+- [Executor.scala:901](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/Executor.scala#L901) — managed memory-leak detection: warns by default, throws only under `spark.unsafe.exceptionOnMemoryLeak`
+- [Executor.scala:923](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/Executor.scala#L923) — a task that **swallowed a `FetchFailedException` and then succeeded** is still reported as success, with only an error logged
+- [Executor.scala:1605](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/Executor.scala#L1605) — `SparkOutOfMemoryError` is explicitly **not** fatal: a task OOM fails the task; a JVM `OutOfMemoryError` kills the executor
 
 **Configs:** `spark.task.maxDirectResultSize`, `spark.driver.maxResultSize`, `spark.executor.userClassPathFirst`, `spark.unsafe.exceptionOnMemoryLeak`
 
@@ -502,10 +502,10 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [Executor.scala:1001](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/Executor.scala#L1001) — the three-branch decision; the oversized branch logs "dropping it" and still sends an `IndirectTaskResult` for a block **that was never written**
-- [TaskResultGetter.scala:89](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskResultGetter.scala#L89) — `TaskResultLost` when the block is gone between finish and fetch
-- [TaskSetManager.scala:793](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L793) — `canFetchMoreResults` accumulates across tasks and **skips the check entirely for shuffle-map tasks**
-- [TaskResultGetter.scala:123](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskResultGetter.scala#L123) — any `NonFatal` while fetching a result aborts the whole TaskSet
+- [Executor.scala:1001](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/Executor.scala#L1001) — the three-branch decision; the oversized branch logs "dropping it" and still sends an `IndirectTaskResult` for a block **that was never written**
+- [TaskResultGetter.scala:89](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskResultGetter.scala#L89) — `TaskResultLost` when the block is gone between finish and fetch
+- [TaskSetManager.scala:793](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L793) — `canFetchMoreResults` accumulates across tasks and **skips the check entirely for shuffle-map tasks**
+- [TaskResultGetter.scala:123](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskResultGetter.scala#L123) — any `NonFatal` while fetching a result aborts the whole TaskSet
 
 !!! warning "The most confusing path in the layer"
 
@@ -523,11 +523,11 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [TaskSetManager.scala:976](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L976) — `FetchFailed` marks the task **successful** and the TSM zombie; the DAG layer owns the retry
-- [TaskSetManager.scala:996](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L996) — `NotSerializableException` and `TaskOutputFileAlreadyExistException` abort immediately, no retry
-- [TaskSetManager.scala:1054](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L1054) — `ExecutorLostFailure(exitCausedByApp = false)` does **not** burn the retry budget
-- [TaskSetManager.scala:866](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L866) — a successful attempt resets that task's failure count to zero
-- [TaskSchedulerImpl.scala:66](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L66) — class doc: exceptions thrown in `resourceOffers`/`statusUpdate` are **swallowed by the RPC framework** (SPARK-31485)
+- [TaskSetManager.scala:976](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L976) — `FetchFailed` marks the task **successful** and the TSM zombie; the DAG layer owns the retry
+- [TaskSetManager.scala:996](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L996) — `NotSerializableException` and `TaskOutputFileAlreadyExistException` abort immediately, no retry
+- [TaskSetManager.scala:1054](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L1054) — `ExecutorLostFailure(exitCausedByApp = false)` does **not** burn the retry budget
+- [TaskSetManager.scala:866](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L866) — a successful attempt resets that task's failure count to zero
+- [TaskSchedulerImpl.scala:66](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L66) — class doc: exceptions thrown in `resourceOffers`/`statusUpdate` are **swallowed by the RPC framework** (SPARK-31485)
 
 !!! info "Repeated identical failures stop printing stack traces"
 
@@ -545,10 +545,10 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [TaskSetManager.scala:1300](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L1300) — no speculation for zombie or **barrier** TaskSets
-- [TaskSetManager.scala:1251](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L1251) — the efficiency gate
-- [TaskSetManager.scala:337](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L337) — a speculative copy never lands on a host that already ran an attempt
-- [TaskSetManager.scala:851](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L851) — when one attempt wins, the others are killed and recorded in `killedByOtherAttempt`
+- [TaskSetManager.scala:1300](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L1300) — no speculation for zombie or **barrier** TaskSets
+- [TaskSetManager.scala:1251](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L1251) — the efficiency gate
+- [TaskSetManager.scala:337](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L337) — a speculative copy never lands on a host that already ran an attempt
+- [TaskSetManager.scala:851](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L851) — when one attempt wins, the others are killed and recorded in `killedByOtherAttempt`
 
 !!! warning "Speculation duplicates side effects, not just computation"
 
@@ -566,11 +566,11 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [HealthTracker.scala:29](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/HealthTracker.scala#L29) — the design commentary, including the "does not know anything about task failures until a taskset completes successfully" constraint
-- [HealthTracker.scala:220](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/HealthTracker.scala#L220) — with an external shuffle service on, **the whole node is excluded on a single fetch failure**
-- [HealthTracker.scala:509](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/HealthTracker.scala#L509) — startup validation: Spark **refuses to start** when `maxTaskAttemptsPerNode >= spark.task.maxFailures` — the valid config is strictly less, or exclusion cannot survive one bad node
-- [TaskSetExcludeList.scala:41](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSetExcludeList.scala#L41) — **dry-run mode**: with app-level exclusion on but task/stage-level off, failures are recorded and nothing is excluded
-- [TaskSchedulerImpl.scala:659](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L659) — the starvation caveat: a steady stream of new TaskSets keeps clearing the expiry map, so the abort timer may never fire
+- [HealthTracker.scala:29](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/HealthTracker.scala#L29) — the design commentary, including the "does not know anything about task failures until a taskset completes successfully" constraint
+- [HealthTracker.scala:220](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/HealthTracker.scala#L220) — with an external shuffle service on, **the whole node is excluded on a single fetch failure**
+- [HealthTracker.scala:509](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/HealthTracker.scala#L509) — startup validation: Spark **refuses to start** when `maxTaskAttemptsPerNode >= spark.task.maxFailures` — the valid config is strictly less, or exclusion cannot survive one bad node
+- [TaskSetExcludeList.scala:41](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSetExcludeList.scala#L41) — **dry-run mode**: with app-level exclusion on but task/stage-level off, failures are recorded and nothing is excluded
+- [TaskSchedulerImpl.scala:659](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L659) — the starvation caveat: a steady stream of new TaskSets keeps clearing the expiry map, so the abort timer may never fire
 
 **Configs:** `spark.excludeOnFailure.enabled`, `spark.excludeOnFailure.timeout`, `spark.excludeOnFailure.taskAndStage.enabled`, `spark.excludeOnFailure.task.maxTaskAttemptsPerExecutor`, `spark.excludeOnFailure.task.maxTaskAttemptsPerNode`, `spark.excludeOnFailure.stage.maxFailedTasksPerExecutor`, `spark.excludeOnFailure.stage.maxFailedExecutorsPerNode`, `spark.excludeOnFailure.application.enabled`, `spark.excludeOnFailure.application.maxFailedTasksPerExecutor`, `spark.excludeOnFailure.application.maxFailedExecutorsPerNode`, `spark.excludeOnFailure.application.fetchFailure.enabled`, `spark.excludeOnFailure.killExcludedExecutors`, `spark.excludeOnFailure.killExcludedExecutors.decommission`, `spark.scheduler.executorTaskExcludeOnFailureTime` (legacy, internal)
 
@@ -584,10 +584,10 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [Executor.scala:1210](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/Executor.scala#L1210) — the reaper doc: best effort, zombie tasks starving slots, disabled by default
-- [Executor.scala:1249](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/Executor.scala#L1249) — poll loop with thread dumps, then `KilledByTaskReaperException` — except in local mode, where it only logs
-- [Executor.scala:428](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/Executor.scala#L428) — `killMarks` with a 10 s TTL, covering a kill that arrives before the launch
-- [Executor.scala:1088](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/Executor.scala#L1088) — during JVM shutdown, failures are deliberately **not** reported to the driver (SPARK-20904)
+- [Executor.scala:1210](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/Executor.scala#L1210) — the reaper doc: best effort, zombie tasks starving slots, disabled by default
+- [Executor.scala:1249](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/Executor.scala#L1249) — poll loop with thread dumps, then `KilledByTaskReaperException` — except in local mode, where it only logs
+- [Executor.scala:428](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/Executor.scala#L428) — `killMarks` with a 10 s TTL, covering a kill that arrives before the launch
+- [Executor.scala:1088](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/Executor.scala#L1088) — during JVM shutdown, failures are deliberately **not** reported to the driver (SPARK-20904)
 
 !!! warning "Uninterruptible user code turns a cancelled job into lost capacity"
 
@@ -605,9 +605,9 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [Executor.scala:1519](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/Executor.scala#L1519) — `reportHeartBeat`; the RPC timeout is the heartbeat interval itself, and 60 failures × 10 s = 10 minutes before self-exit
-- [HeartbeatReceiver.scala:210](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/HeartbeatReceiver.scala#L210) — `expireDeadHosts` explicitly sends `RemoveExecutor` so assigned tasks fail rather than hang (SPARK-27348)
-- [HeartbeatReceiver.scala:84](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/HeartbeatReceiver.scala#L84) — `require(heartbeatInterval <= executorTimeout)`
+- [Executor.scala:1519](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/Executor.scala#L1519) — `reportHeartBeat`; the RPC timeout is the heartbeat interval itself, and 60 failures × 10 s = 10 minutes before self-exit
+- [HeartbeatReceiver.scala:210](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/HeartbeatReceiver.scala#L210) — `expireDeadHosts` explicitly sends `RemoveExecutor` so assigned tasks fail rather than hang (SPARK-27348)
+- [HeartbeatReceiver.scala:84](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/HeartbeatReceiver.scala#L84) — `require(heartbeatInterval <= executorTimeout)`
 
 **Configs:** `spark.executor.heartbeatInterval`, `spark.executor.heartbeat.maxFailures`, `spark.executor.heartbeat.dropZeroAccumulatorUpdates`, `spark.network.timeout`
 
@@ -621,8 +621,8 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [ExecutorMetricsPoller.scala:77](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/ExecutorMetricsPoller.scala#L77) — lock-free peak tracking via `getAndAccumulate(…, math.max)`
-- [ExecutorMetricsPoller.scala:147](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/ExecutorMetricsPoller.scala#L147) — an unknown task returns **all zeros**, so a task killed before `onTaskStart` shows zero peaks in the UI
+- [ExecutorMetricsPoller.scala:77](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/ExecutorMetricsPoller.scala#L77) — lock-free peak tracking via `getAndAccumulate(…, math.max)`
+- [ExecutorMetricsPoller.scala:147](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/ExecutorMetricsPoller.scala#L147) — an unknown task returns **all zeros**, so a task killed before `onTaskStart` shows zero peaks in the UI
 
 **Configs:** `spark.executor.metrics.pollingInterval`, `spark.executor.metrics.fileSystemSchemes`, `spark.metrics.executorMetricsSource.enabled`
 
@@ -636,13 +636,13 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [CoarseGrainedSchedulerBackend.scala:551](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/cluster/CoarseGrainedSchedulerBackend.scala#L551) — the driver-side sequence and the force-kill timer
-- [CoarseGrainedExecutorBackend.scala:355](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/CoarseGrainedExecutorBackend.scala#L355) — the shutdown thread polls every second and **loops forever** if tasks never finish or blocks never migrate
-- [CoarseGrainedExecutorBackend.scala:329](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/CoarseGrainedExecutorBackend.scala#L329) — decommission enabled with neither RDD nor shuffle migration logs an error and migrates nothing
-- [Executor.scala:544](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/Executor.scala#L544) — `decommission()` only flips a flag; a task launched afterwards is logged at ERROR but **still runs**
-- [TaskSetManager.scala:1211](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L1211) — `ExecutorDecommission` sets `exitCausedByApp = false`, sparing the retry budget
+- [CoarseGrainedSchedulerBackend.scala:551](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/cluster/CoarseGrainedSchedulerBackend.scala#L551) — the driver-side sequence and the force-kill timer
+- [CoarseGrainedExecutorBackend.scala:355](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/CoarseGrainedExecutorBackend.scala#L355) — the shutdown thread polls every second and **loops forever** if tasks never finish or blocks never migrate
+- [CoarseGrainedExecutorBackend.scala:329](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/CoarseGrainedExecutorBackend.scala#L329) — decommission enabled with neither RDD nor shuffle migration logs an error and migrates nothing
+- [Executor.scala:544](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/Executor.scala#L544) — `decommission()` only flips a flag; a task launched afterwards is logged at ERROR but **still runs**
+- [TaskSetManager.scala:1211](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L1211) — `ExecutorDecommission` sets `exitCausedByApp = false`, sparing the retry budget
 
-- [ExecutorDecommissionInfo.scala:28](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/ExecutorDecommissionInfo.scala#L28) — `workerHost` being defined is the signal that the *whole node* is going away, not just this executor, which is what escalates shuffle-output unregistration
+- [ExecutorDecommissionInfo.scala:28](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/ExecutorDecommissionInfo.scala#L28) — `workerHost` being defined is the signal that the *whole node* is going away, not just this executor, which is what escalates shuffle-output unregistration
 
 **Configs:** `spark.decommission.enabled`, `spark.executor.decommission.killInterval`, `spark.executor.decommission.forceKillTimeout`, `spark.executor.decommission.signal`, `spark.storage.decommission.*`
 
@@ -656,10 +656,10 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [ExecutorAllocationManager.scala:300](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ExecutorAllocationManager.scala#L300) — `maxNumExecutorsNeededPerResourceProfile`, including the extra request for unschedulable TaskSets
-- [ExecutorAllocationManager.scala:506](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ExecutorAllocationManager.scala#L506) — exponential doubling capped by need and `maxExecutors`
-- [ExecutorAllocationManager.scala:475](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/ExecutorAllocationManager.scala#L475) — an unreachable cluster manager **silently rolls the target back** and logs a warning
-- [ExecutorMonitor.scala:559](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/dynalloc/ExecutorMonitor.scala#L559) — the effective deadline is `max(cacheTimeout, shuffleTimeout, idleTimeout)`
+- [ExecutorAllocationManager.scala:300](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ExecutorAllocationManager.scala#L300) — `maxNumExecutorsNeededPerResourceProfile`, including the extra request for unschedulable TaskSets
+- [ExecutorAllocationManager.scala:506](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ExecutorAllocationManager.scala#L506) — exponential doubling capped by need and `maxExecutors`
+- [ExecutorAllocationManager.scala:475](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/ExecutorAllocationManager.scala#L475) — an unreachable cluster manager **silently rolls the target back** and logs a warning
+- [ExecutorMonitor.scala:559](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/dynalloc/ExecutorMonitor.scala#L559) — the effective deadline is `max(cacheTimeout, shuffleTimeout, idleTimeout)`
 
 !!! warning "`.cache()` pins executors forever under dynamic allocation"
 
@@ -677,13 +677,13 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [TaskSchedulerImpl.scala:570](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L570) — the slot gate; `TODO SPARK-24819` notes a job needing more slots than exist is **not failed at submit — it just waits**
-- [TaskSchedulerImpl.scala:677](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L677) — partial launch reverts all assigned cores and waits, logging at most once a minute
-- [BarrierTaskContext.scala:88](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/BarrierTaskContext.scala#L88) — a deliberately huge 365-day RPC timeout, so the *coordinator's* own timer produces the error
-- [BarrierCoordinator.scala:128](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/BarrierCoordinator.scala#L128) — the timer that fails all current requesters
-- [BarrierTaskContext.scala:129](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/BarrierTaskContext.scala#L129) — the contract doc: unequal numbers of `barrier()` calls **hang the job or time out**
+- [TaskSchedulerImpl.scala:570](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L570) — the slot gate; `TODO SPARK-24819` notes a job needing more slots than exist is **not failed at submit — it just waits**
+- [TaskSchedulerImpl.scala:677](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L677) — partial launch reverts all assigned cores and waits, logging at most once a minute
+- [BarrierTaskContext.scala:88](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/BarrierTaskContext.scala#L88) — a deliberately huge 365-day RPC timeout, so the *coordinator's* own timer produces the error
+- [BarrierCoordinator.scala:128](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/BarrierCoordinator.scala#L128) — the timer that fails all current requesters
+- [BarrierTaskContext.scala:129](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/BarrierTaskContext.scala#L129) — the contract doc: unequal numbers of `barrier()` calls **hang the job or time out**
 
-- [BarrierJobAllocationFailed.scala:45](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/BarrierJobAllocationFailed.scala#L45) — the refusal messages are `val`s on a companion object, so the exact strings are greppable: an unsupported RDD chain, barrier with dynamic allocation, and [not enough slots](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/BarrierJobAllocationFailed.scala#L36)
+- [BarrierJobAllocationFailed.scala:45](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/BarrierJobAllocationFailed.scala#L45) — the refusal messages are `val`s on a companion object, so the exact strings are greppable: an unsupported RDD chain, barrier with dynamic allocation, and [not enough slots](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/BarrierJobAllocationFailed.scala#L36)
 
 **Configs:** `spark.barrier.sync.timeout`, `spark.locality.wait.legacyResetOnTaskLaunch` (interacts destructively)
 
@@ -697,9 +697,9 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [TaskContext.scala:116](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/TaskContext.scala#L116) — the completion-listener contract: "Exceptions thrown by the listener will result in failure of the task"
-- [TaskContext.scala:150](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/TaskContext.scala#L150) — failure listeners now include completion-listener failures, a behaviour change since 3.4.0
-- [TaskContextImpl.scala:222](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/TaskContextImpl.scala#L222) — the single-invocation-thread trick: a second thread calling `markTaskCompleted` returns immediately without running anything
+- [TaskContext.scala:116](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/TaskContext.scala#L116) — the completion-listener contract: "Exceptions thrown by the listener will result in failure of the task"
+- [TaskContext.scala:150](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/TaskContext.scala#L150) — failure listeners now include completion-listener failures, a behaviour change since 3.4.0
+- [TaskContextImpl.scala:222](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/TaskContextImpl.scala#L222) — the single-invocation-thread trick: a second thread calling `markTaskCompleted` returns immediately without running anything
 
 **Configs:** none
 
@@ -713,9 +713,9 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [TaskSchedulerImpl.scala:1006](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L1006) — `executorLost`, the `LossReasonPending` two-phase handling and the deadlock-avoiding call outside the lock
-- [TaskSetManager.scala:1150](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L1150) — re-running map outputs is skipped when shuffle storage is reliable or an external shuffle service is on
-- [TaskSetManager.scala:1193](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L1193) — the un-succeed path: `successful(index) = false`, `tasksSuccessful -= 1`
+- [TaskSchedulerImpl.scala:1006](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L1006) — `executorLost`, the `LossReasonPending` two-phase handling and the deadlock-avoiding call outside the lock
+- [TaskSetManager.scala:1150](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L1150) — re-running map outputs is skipped when shuffle storage is reliable or an external shuffle service is on
+- [TaskSetManager.scala:1193](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L1193) — the un-succeed path: `successful(index) = false`, `tasksSuccessful -= 1`
 
 **Configs:** `spark.shuffle.service.enabled`, `spark.shuffle.useOldFetchProtocol`
 
@@ -731,14 +731,14 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [OutputCommitCoordinator.scala:47](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/OutputCommitCoordinator.scala#L47) — the class doc: instantiated on driver *and* executors, executors holding only a reference to the driver's endpoint (SPARK-4879)
-- [OutputCommitCoordinator.scala:95](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/OutputCommitCoordinator.scala#L95) — `canCommit`, a **blocking** ask on every committing task; with the coordinator already stopped it logs an error and returns `false`
-- [OutputCommitCoordinator.scala:176](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/OutputCommitCoordinator.scala#L176) — `handleAskPermissionToCommit`: the lock is a `TaskIdentifier(stageAttempt, taskAttempt)` per partition, so the same task running in two *stage* attempts is distinguishable
-- [OutputCommitCoordinator.scala:200](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/OutputCommitCoordinator.scala#L200) — no state for the stage → commit **denied**; a request that arrives after `stageEnd` can never win
-- [OutputCommitCoordinator.scala:137](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/OutputCommitCoordinator.scala#L137) — `taskCompleted`: a failed attempt is recorded in `failures` and permanently barred from committing; if it *held* the lock, the lock is cleared so a later attempt can take it
-- [SparkHadoopMapRedUtil.scala:78](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/mapred/SparkHadoopMapRedUtil.scala#L78) — the single caller in core, guarded by `needsTaskCommit`
-- [SparkHadoopMapRedUtil.scala:72](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/mapred/SparkHadoopMapRedUtil.scala#L72) — `spark.hadoop.outputCommitCoordination.enabled`, described in the source as an undocumented escape hatch; `false` commits without asking anyone
-- [CommitDeniedException.scala:25](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/CommitDeniedException.scala#L25) — carries the ids needed to build `TaskCommitDenied`
+- [OutputCommitCoordinator.scala:47](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/OutputCommitCoordinator.scala#L47) — the class doc: instantiated on driver *and* executors, executors holding only a reference to the driver's endpoint (SPARK-4879)
+- [OutputCommitCoordinator.scala:95](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/OutputCommitCoordinator.scala#L95) — `canCommit`, a **blocking** ask on every committing task; with the coordinator already stopped it logs an error and returns `false`
+- [OutputCommitCoordinator.scala:176](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/OutputCommitCoordinator.scala#L176) — `handleAskPermissionToCommit`: the lock is a `TaskIdentifier(stageAttempt, taskAttempt)` per partition, so the same task running in two *stage* attempts is distinguishable
+- [OutputCommitCoordinator.scala:200](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/OutputCommitCoordinator.scala#L200) — no state for the stage → commit **denied**; a request that arrives after `stageEnd` can never win
+- [OutputCommitCoordinator.scala:137](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/OutputCommitCoordinator.scala#L137) — `taskCompleted`: a failed attempt is recorded in `failures` and permanently barred from committing; if it *held* the lock, the lock is cleared so a later attempt can take it
+- [SparkHadoopMapRedUtil.scala:78](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/mapred/SparkHadoopMapRedUtil.scala#L78) — the single caller in core, guarded by `needsTaskCommit`
+- [SparkHadoopMapRedUtil.scala:72](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/mapred/SparkHadoopMapRedUtil.scala#L72) — `spark.hadoop.outputCommitCoordination.enabled`, described in the source as an undocumented escape hatch; `false` commits without asking anyone
+- [CommitDeniedException.scala:25](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/CommitDeniedException.scala#L25) — carries the ids needed to build `TaskCommitDenied`
 
 !!! warning "It protects the commit protocol, not your writes"
 
@@ -762,13 +762,13 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [TaskSchedulerImpl.scala:173](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L173) — `unschedulableTaskSetToExpiryTime`, and the dedicated `task-abort-timer` thread above it
-- [TaskSchedulerImpl.scala:635](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L635) — an idle excluded executor is **killed** to force a replacement
-- [TaskSchedulerImpl.scala:641](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L641) — with dynamic allocation on, the driver asks for more executors instead
-- [TaskSchedulerImpl.scala:655](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L655) — **without** dynamic allocation and with no idle executor to kill, the stage is aborted immediately, no timer
-- [TaskSchedulerImpl.scala:666](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L666) — any launched task **clears the expiry map for every unschedulable TaskSet**, not just the one that progressed
-- [TaskSchedulerImpl.scala:762](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L762) — the timeout, in seconds × 1000
-- [TaskSchedulerImpl.scala:773](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L773) — the timer re-checks expiry on firing and cancels itself if the entry has gone
+- [TaskSchedulerImpl.scala:173](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L173) — `unschedulableTaskSetToExpiryTime`, and the dedicated `task-abort-timer` thread above it
+- [TaskSchedulerImpl.scala:635](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L635) — an idle excluded executor is **killed** to force a replacement
+- [TaskSchedulerImpl.scala:641](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L641) — with dynamic allocation on, the driver asks for more executors instead
+- [TaskSchedulerImpl.scala:655](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L655) — **without** dynamic allocation and with no idle executor to kill, the stage is aborted immediately, no timer
+- [TaskSchedulerImpl.scala:666](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L666) — any launched task **clears the expiry map for every unschedulable TaskSet**, not just the one that progressed
+- [TaskSchedulerImpl.scala:762](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L762) — the timeout, in seconds × 1000
+- [TaskSchedulerImpl.scala:773](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L773) — the timer re-checks expiry on firing and cancels itself if the entry has gone
 
 !!! warning "The abort timer can be starved indefinitely"
 
@@ -792,13 +792,13 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [ExternalClusterManager.scala:25](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/ExternalClusterManager.scala#L25) — the four-method SPI every non-built-in cluster manager implements
-- [SparkContext.scala:3401](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkContext.scala#L3401) — `getClusterManager`; **two** managers claiming one URL is a hard `SparkException`, and zero is "Could not parse Master URL"
-- [SparkContext.scala:3301](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkContext.scala#L3301) — `MAX_LOCAL_TASK_FAILURES = 1`
-- [SparkContext.scala:3336](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkContext.scala#L3336) — `local[N, M]`, the only way to get retries in local mode; `M` is passed as `maxFailures` directly
-- [SparkContext.scala:3354](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkContext.scala#L3354) — `local-cluster[…]` starts a real standalone cluster in-process, and forces `spark.shuffle.readHostLocalDisk` off so remote fetching is what gets exercised
-- [LocalSchedulerBackend.scala:52](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/local/LocalSchedulerBackend.scala#L52) — `LocalEndpoint` holds an `Executor` directly: no serialization boundary, no RPC, no network
-- [LocalSchedulerBackend.scala:174](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/local/LocalSchedulerBackend.scala#L174) — `defaultParallelism` falls back to `totalCores`, which is why `local[1]` silently makes every shuffle single-partition
+- [ExternalClusterManager.scala:25](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/ExternalClusterManager.scala#L25) — the four-method SPI every non-built-in cluster manager implements
+- [SparkContext.scala:3401](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkContext.scala#L3401) — `getClusterManager`; **two** managers claiming one URL is a hard `SparkException`, and zero is "Could not parse Master URL"
+- [SparkContext.scala:3301](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkContext.scala#L3301) — `MAX_LOCAL_TASK_FAILURES = 1`
+- [SparkContext.scala:3336](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkContext.scala#L3336) — `local[N, M]`, the only way to get retries in local mode; `M` is passed as `maxFailures` directly
+- [SparkContext.scala:3354](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkContext.scala#L3354) — `local-cluster[…]` starts a real standalone cluster in-process, and forces `spark.shuffle.readHostLocalDisk` off so remote fetching is what gets exercised
+- [LocalSchedulerBackend.scala:52](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/local/LocalSchedulerBackend.scala#L52) — `LocalEndpoint` holds an `Executor` directly: no serialization boundary, no RPC, no network
+- [LocalSchedulerBackend.scala:174](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/local/LocalSchedulerBackend.scala#L174) — `defaultParallelism` falls back to `totalCores`, which is why `local[1]` silently makes every shuffle single-partition
 
 !!! warning "`spark.task.maxFailures` is ignored in local mode"
 
@@ -822,16 +822,16 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [TaskSetManager.scala:276](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L276) — the flag, read once per TaskSet
-- [TaskSetManager.scala:921](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L921) — the clone-and-swap: the **stripped** copy is retained, the **full** one is passed to `taskEnded`, so listeners are unaffected (SPARK-46383)
-- [TaskSetManager.scala:817](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L817) — the already-finished path clears accumulables in place instead
-- [TaskSetManager.scala:956](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L956) — same treatment on the failure side
+- [TaskSetManager.scala:276](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L276) — the flag, read once per TaskSet
+- [TaskSetManager.scala:921](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L921) — the clone-and-swap: the **stripped** copy is retained, the **full** one is passed to `taskEnded`, so listeners are unaffected (SPARK-46383)
+- [TaskSetManager.scala:817](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L817) — the already-finished path clears accumulables in place instead
+- [TaskSetManager.scala:956](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSetManager.scala#L956) — same treatment on the failure side
 
 !!! info "Anything reading `TaskInfo` *after* the fact sees empty accumulables"
 
     The event that reaches the listener bus is unaffected, so the UI and event logs are complete. But a `SparkListener` that stashes a `TaskInfo` reference and inspects it later, or code reaching into `TaskSetManager.taskInfos`, gets an emptied list once this is on.
 
-- [TaskInfo.scala:78](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskInfo.scala#L78) — `accumulables` is a plain `Seq[AccumulableInfo]` field on every `TaskInfo`, and [`setAccumulables`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskInfo.scala#L83) is what the retention flag clears
+- [TaskInfo.scala:78](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskInfo.scala#L78) — `accumulables` is a plain `Seq[AccumulableInfo]` field on every `TaskInfo`, and [`setAccumulables`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskInfo.scala#L83) is what the retention flag clears
 
 **Configs:** `spark.scheduler.dropTaskInfoAccumulablesOnTaskCompletion.enabled` (internal)
 
@@ -847,11 +847,11 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [StructuredStreamingIdAwareSchedulerLogging.scala:24](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/StructuredStreamingIdAwareSchedulerLogging.scala#L24) — the doc stating exactly why `getLocalProperty` cannot work here
-- [StructuredStreamingIdAwareSchedulerLogging.scala:39](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/StructuredStreamingIdAwareSchedulerLogging.scala#L39) — the trait overrides the existing `logInfo`/`logWarning`/`logError` rather than adding new methods, so mixing it in retrofits every call site in the class
-- [TaskSchedulerImpl.scala:300](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L300) — `streamingTaskSetManager`: a streaming TaskSet gets a *different*, anonymous `TaskSetManager` subclass, with `logName` forced back to `TaskSetManager` so log filters still match
-- [TaskSchedulerImpl.scala:313](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L313) — `isStreamingTaskSet` is a property probe, not a config check: no query-id property, no streaming-aware manager
-- [SchedulableBuilder.scala:223](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/SchedulableBuilder.scala#L223) — the pool builder calls the helper directly, so pool-assignment logs get the same prefix
+- [StructuredStreamingIdAwareSchedulerLogging.scala:24](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/StructuredStreamingIdAwareSchedulerLogging.scala#L24) — the doc stating exactly why `getLocalProperty` cannot work here
+- [StructuredStreamingIdAwareSchedulerLogging.scala:39](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/StructuredStreamingIdAwareSchedulerLogging.scala#L39) — the trait overrides the existing `logInfo`/`logWarning`/`logError` rather than adding new methods, so mixing it in retrofits every call site in the class
+- [TaskSchedulerImpl.scala:300](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L300) — `streamingTaskSetManager`: a streaming TaskSet gets a *different*, anonymous `TaskSetManager` subclass, with `logName` forced back to `TaskSetManager` so log filters still match
+- [TaskSchedulerImpl.scala:313](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskSchedulerImpl.scala#L313) — `isStreamingTaskSet` is a property probe, not a config check: no query-id property, no streaming-aware manager
+- [SchedulableBuilder.scala:223](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/SchedulableBuilder.scala#L223) — the pool builder calls the helper directly, so pool-assignment logs get the same prefix
 
 !!! info "Off by default, and truncating"
 
@@ -871,14 +871,14 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [FileCommitProtocol.scala:51](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/io/FileCommitProtocol.scala#L51) — the abstract contract: `setupJob`/`commitJob`/`abortJob` on the driver, `setupTask`/`commitTask`/`abortTask` on the executor
-- [FileCommitProtocol.scala:210](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/io/FileCommitProtocol.scala#L210) — `instantiate`: reflective, trying the 3-arg constructor and falling back to 2-arg
-- [FileCommitProtocol.scala:229](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/io/FileCommitProtocol.scala#L229) — the fallback `require`: a custom committer without the 3-arg constructor **fails the job** when dynamic partition overwrite is on, rather than silently ignoring it
-- [HadoopMapReduceCommitProtocol.scala:108](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/io/HadoopMapReduceCommitProtocol.scala#L108) — `stagingDir`, derived from the output path and job id
-- [HadoopMapReduceCommitProtocol.scala:127](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/io/HadoopMapReduceCommitProtocol.scala#L127) — dynamic overwrite requires a partitioned write; an unpartitioned one raises
-- [HadoopMapReduceCommitProtocol.scala:183](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/io/HadoopMapReduceCommitProtocol.scala#L183) — `commitJob`: the Hadoop committer first, then Spark's own absolute-path renames
-- [HadoopMapReduceCommitProtocol.scala:201](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/io/HadoopMapReduceCommitProtocol.scala#L201) — a failed `fs.rename` throws mid-loop, **after** earlier renames have already landed
-- [HadoopMapReduceCommitProtocol.scala:207](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/io/HadoopMapReduceCommitProtocol.scala#L207) — dynamic overwrite deletes each destination partition directory *then* renames the staged one in
+- [FileCommitProtocol.scala:51](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/io/FileCommitProtocol.scala#L51) — the abstract contract: `setupJob`/`commitJob`/`abortJob` on the driver, `setupTask`/`commitTask`/`abortTask` on the executor
+- [FileCommitProtocol.scala:210](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/io/FileCommitProtocol.scala#L210) — `instantiate`: reflective, trying the 3-arg constructor and falling back to 2-arg
+- [FileCommitProtocol.scala:229](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/io/FileCommitProtocol.scala#L229) — the fallback `require`: a custom committer without the 3-arg constructor **fails the job** when dynamic partition overwrite is on, rather than silently ignoring it
+- [HadoopMapReduceCommitProtocol.scala:111](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/io/HadoopMapReduceCommitProtocol.scala#L111) — `stagingDir`, derived from the output path and job id
+- [HadoopMapReduceCommitProtocol.scala:127](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/io/HadoopMapReduceCommitProtocol.scala#L127) — dynamic overwrite requires a partitioned write; an unpartitioned one raises
+- [HadoopMapReduceCommitProtocol.scala:189](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/io/HadoopMapReduceCommitProtocol.scala#L189) — `commitJob`: the Hadoop committer first, then Spark's own absolute-path renames
+- [HadoopMapReduceCommitProtocol.scala:222](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/io/HadoopMapReduceCommitProtocol.scala#L222) — a failed `fs.rename` throws mid-loop, **after** earlier renames have already landed
+- [HadoopMapReduceCommitProtocol.scala:215](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/io/HadoopMapReduceCommitProtocol.scala#L215) — dynamic overwrite deletes each destination partition directory *then* renames the staged one in
 
 !!! warning "`commitJob` is not atomic, and the window is proportional to output size"
 
@@ -902,17 +902,17 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [Task.scala:61](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/Task.scala#L61) — the abstract class and its parameter list: `localProperties`, `serializedTaskMetrics`, `jobId`, `appId`, `isBarrier`
-- [Task.scala:87](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/Task.scala#L87) — `run` is `final`: it builds the `TaskContextImpl`, registers with the block manager, sets the `CallerContext`, and calls plugins, then delegates the *only* overridable part to `runTask`
-- [Task.scala:119](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/Task.scala#L119) — `isBarrier` decides `BarrierTaskContext` vs `TaskContextImpl`, per stage rather than per partition (there is a `TODO` for SPARK-24874 admitting this)
-- [Task.scala:178](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/Task.scala#L178) — `def runTask(context: TaskContext): T`, the whole subclass contract
-- [Task.scala:213](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/Task.scala#L213) — `collectAccumulatorUpdates`: internal metric accumulators **always** count failed values, external ones only if `countFailedValues`
-- [ShuffleMapTask.scala:82](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/ShuffleMapTask.scala#L82) — `runTask` deserializes `(RDD, ShuffleDependency)` from the broadcast and returns a `MapStatus`
-- [ResultTask.scala:93](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/ResultTask.scala#L93) — the entire result path is one line: `func(context, rdd.iterator(partition, context))`
-- [ResultTask.scala:88](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/ResultTask.scala#L88) — the deserialization of that broadcast is what `executorDeserializeTime` measures, which is why a fat closure shows up as deserialize time, not run time
-- [TaskDescription.scala:49](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskDescription.scala#L49) — what is actually sent per launch: ids, artifacts, `properties`, cpus, resources, and the serialized task
-- [TaskDescription.scala:92](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskDescription.scala#L92) — `encode`, a manual `DataOutputStream` layout, mirrored by [`decode`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskDescription.scala#L200)
-- [TaskDescription.scala:39](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskDescription.scala#L39) — the comment explaining *why* it is hand-encoded: the executor must add jars to the classpath and set the properties **before** it can deserialize the task itself
+- [Task.scala:61](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/Task.scala#L61) — the abstract class and its parameter list: `localProperties`, `serializedTaskMetrics`, `jobId`, `appId`, `isBarrier`
+- [Task.scala:87](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/Task.scala#L87) — `run` is `final`: it builds the `TaskContextImpl`, registers with the block manager, sets the `CallerContext`, and calls plugins, then delegates the *only* overridable part to `runTask`
+- [Task.scala:119](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/Task.scala#L119) — `isBarrier` decides `BarrierTaskContext` vs `TaskContextImpl`, per stage rather than per partition (there is a `TODO` for SPARK-24874 admitting this)
+- [Task.scala:178](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/Task.scala#L178) — `def runTask(context: TaskContext): T`, the whole subclass contract
+- [Task.scala:213](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/Task.scala#L213) — `collectAccumulatorUpdates`: internal metric accumulators **always** count failed values, external ones only if `countFailedValues`
+- [ShuffleMapTask.scala:82](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/ShuffleMapTask.scala#L82) — `runTask` deserializes `(RDD, ShuffleDependency)` from the broadcast and returns a `MapStatus`
+- [ResultTask.scala:93](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/ResultTask.scala#L93) — the entire result path is one line: `func(context, rdd.iterator(partition, context))`
+- [ResultTask.scala:88](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/ResultTask.scala#L88) — the deserialization of that broadcast is what `executorDeserializeTime` measures, which is why a fat closure shows up as deserialize time, not run time
+- [TaskDescription.scala:49](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskDescription.scala#L49) — what is actually sent per launch: ids, artifacts, `properties`, cpus, resources, and the serialized task
+- [TaskDescription.scala:92](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskDescription.scala#L92) — `encode`, a manual `DataOutputStream` layout, mirrored by [`decode`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskDescription.scala#L200)
+- [TaskDescription.scala:39](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskDescription.scala#L39) — the comment explaining *why* it is hand-encoded: the executor must add jars to the classpath and set the properties **before** it can deserialize the task itself
 
 !!! info "Thread-local properties are per-task cargo"
 
@@ -932,18 +932,18 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [TaskMetrics.scala:47](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/TaskMetrics.scala#L47) — the field list is a wall of `new LongAccumulator`: run time, CPU time, GC time, result size, spill, peak on/off-heap execution memory
-- [TaskMetrics.scala:236](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/TaskMetrics.scala#L236) — `nameToAccums`, the `LinkedHashMap` that gives each internal accumulator its `internal.metrics.*` name; this naming *is* the wire format
-- [TaskMetrics.scala:215](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/TaskMetrics.scala#L215) — `createTempShuffleReadMetrics`: each shuffle dependency gets its own temp object, because a task can read several shuffles at once
-- [TaskMetrics.scala:225](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/TaskMetrics.scala#L225) — `mergeShuffleReadMetrics` folds the temps into the reported one; **until it is called the shuffle-read numbers are zero**, which is why the heartbeat path calls it explicitly
-- [TaskMetrics.scala:292](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/TaskMetrics.scala#L292) — `_externalAccums`: user accumulators and `SQLMetrics` live in a separate buffer guarded by a read/write lock
-- [AccumulableInfo.scala:41](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/AccumulableInfo.scala#L41) — the driver-side, listener-visible view, carrying `internal` and `countFailedValues`
-- [InputMetrics.scala:42](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/InputMetrics.scala#L42) / [OutputMetrics.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/OutputMetrics.scala) — two accumulators each: bytes and records
-- [ShuffleReadMetrics.scala:31](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/ShuffleReadMetrics.scala#L31) — remote vs local blocks, `remoteBytesReadToDisk`, and `fetchWaitTime`, the number that actually tells you a shuffle is the bottleneck
-- [ShuffleWriteMetrics.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/ShuffleWriteMetrics.scala) — bytes, records, write time
-- [Executor.scala:1532](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/Executor.scala#L1532) — the heartbeat loop merges shuffle-read metrics and sets GC time for *every running task*, then ships partial accumulator values
-- [Executor.scala:1535](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/Executor.scala#L1535) — `spark.executor.heartbeat.dropZeroAccumulatorUpdates` filters zero-valued accumulators out of the heartbeat, and `excludeFromHeartbeat` drops more
-- [TaskResult.scala:40](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskResult.scala#L40) — `DirectTaskResult` carries the value, `accumUpdates` and `metricPeaks` together; the accumulator half survives even when the value is spilled to the block manager as an [`IndirectTaskResult`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskResult.scala#L36)
+- [TaskMetrics.scala:47](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/TaskMetrics.scala#L47) — the field list is a wall of `new LongAccumulator`: run time, CPU time, GC time, result size, spill, peak on/off-heap execution memory
+- [TaskMetrics.scala:236](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/TaskMetrics.scala#L236) — `nameToAccums`, the `LinkedHashMap` that gives each internal accumulator its `internal.metrics.*` name; this naming *is* the wire format
+- [TaskMetrics.scala:215](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/TaskMetrics.scala#L215) — `createTempShuffleReadMetrics`: each shuffle dependency gets its own temp object, because a task can read several shuffles at once
+- [TaskMetrics.scala:225](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/TaskMetrics.scala#L225) — `mergeShuffleReadMetrics` folds the temps into the reported one; **until it is called the shuffle-read numbers are zero**, which is why the heartbeat path calls it explicitly
+- [TaskMetrics.scala:292](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/TaskMetrics.scala#L292) — `_externalAccums`: user accumulators and `SQLMetrics` live in a separate buffer guarded by a read/write lock
+- [AccumulableInfo.scala:41](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/AccumulableInfo.scala#L41) — the driver-side, listener-visible view, carrying `internal` and `countFailedValues`
+- [InputMetrics.scala:42](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/InputMetrics.scala#L42) / [OutputMetrics.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/OutputMetrics.scala) — two accumulators each: bytes and records
+- [ShuffleReadMetrics.scala:31](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/ShuffleReadMetrics.scala#L31) — remote vs local blocks, `remoteBytesReadToDisk`, and `fetchWaitTime`, the number that actually tells you a shuffle is the bottleneck
+- [ShuffleWriteMetrics.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/ShuffleWriteMetrics.scala) — bytes, records, write time
+- [Executor.scala:1532](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/Executor.scala#L1532) — the heartbeat loop merges shuffle-read metrics and sets GC time for *every running task*, then ships partial accumulator values
+- [Executor.scala:1535](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/Executor.scala#L1535) — `spark.executor.heartbeat.dropZeroAccumulatorUpdates` filters zero-valued accumulators out of the heartbeat, and `excludeFromHeartbeat` drops more
+- [TaskResult.scala:40](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskResult.scala#L40) — `DirectTaskResult` carries the value, `accumUpdates` and `metricPeaks` together; the accumulator half survives even when the value is spilled to the block manager as an [`IndirectTaskResult`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskResult.scala#L36)
 
 !!! warning "A user accumulator counts speculative and retried attempts unless you opt out"
 
@@ -967,15 +967,15 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [ExecutorMetrics.scala:32](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/ExecutorMetrics.scala#L32) — the whole class is an `Array[Long]` indexed by metric type; there are no named fields
-- [ExecutorMetrics.scala:78](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/ExecutorMetrics.scala#L78) — `compareAndUpdatePeakValues` returns whether anything moved, so an unchanged executor sends no update
-- [ProcfsMetricsGetter.scala:44](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/ProcfsMetricsGetter.scala#L44) — reads `/proc/<pid>/stat` for the executor **and every child process**, which is how PySpark worker memory becomes visible at all
-- [ProcfsMetricsGetter.scala:51](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/ProcfsMetricsGetter.scala#L51) — `isProcfsAvailable`: a non-Linux host, or a missing `/proc`, disables it silently
-- [ProcfsMetricsGetter.scala:79](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/ProcfsMetricsGetter.scala#L79) — one failed read flips `isAvailable` to `false` **permanently** for that executor; the metric does not come back
-- [ProcfsMetricsGetter.scala:108](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/ProcfsMetricsGetter.scala#L108) — RSS is field 23 of `/proc/<pid>/stat` multiplied by the page size, obtained by shelling out to `getconf PAGESIZE`
-- [ExecutorMetricsSource.scala:37](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/ExecutorMetricsSource.scala#L37) — a `@volatile` snapshot array republished to Dropwizard gauges, so sink scrapes and heartbeats read the same numbers
-- [ExecutorSource.scala:30](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/ExecutorSource.scala#L30) — the *other* executor source: thread-pool gauges, `METRIC_CPU_TIME`, and per-filesystem-scheme counters
-- [ExecutorSource.scala:77](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/ExecutorSource.scala#L77) — `spark.executor.metrics.fileSystemSchemes` decides which schemes get `read_bytes`/`write_ops` counters; a scheme not listed is simply absent, not zero
+- [ExecutorMetrics.scala:32](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/ExecutorMetrics.scala#L32) — the whole class is an `Array[Long]` indexed by metric type; there are no named fields
+- [ExecutorMetrics.scala:78](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/ExecutorMetrics.scala#L78) — `compareAndUpdatePeakValues` returns whether anything moved, so an unchanged executor sends no update
+- [ProcfsMetricsGetter.scala:44](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/ProcfsMetricsGetter.scala#L44) — reads `/proc/<pid>/stat` for the executor **and every child process**, which is how PySpark worker memory becomes visible at all
+- [ProcfsMetricsGetter.scala:51](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/ProcfsMetricsGetter.scala#L51) — `isProcfsAvailable`: a non-Linux host, or a missing `/proc`, disables it silently
+- [ProcfsMetricsGetter.scala:79](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/ProcfsMetricsGetter.scala#L79) — one failed read flips `isAvailable` to `false` **permanently** for that executor; the metric does not come back
+- [ProcfsMetricsGetter.scala:108](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/ProcfsMetricsGetter.scala#L108) — RSS is field 23 of `/proc/<pid>/stat` multiplied by the page size, obtained by shelling out to `getconf PAGESIZE`
+- [ExecutorMetricsSource.scala:37](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/ExecutorMetricsSource.scala#L37) — a `@volatile` snapshot array republished to Dropwizard gauges, so sink scrapes and heartbeats read the same numbers
+- [ExecutorSource.scala:30](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/ExecutorSource.scala#L30) — the *other* executor source: thread-pool gauges, `METRIC_CPU_TIME`, and per-filesystem-scheme counters
+- [ExecutorSource.scala:77](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/ExecutorSource.scala#L77) — `spark.executor.metrics.fileSystemSchemes` decides which schemes get `read_bytes`/`write_ops` counters; a scheme not listed is simply absent, not zero
 
 !!! warning "`spark.executor.processTreeMetrics.enabled` is off by default, and silently no-ops off Linux"
 
@@ -995,21 +995,21 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [CoarseGrainedClusterMessage.scala:30](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/cluster/CoarseGrainedClusterMessage.scala#L30) — the complete protocol in one object: `LaunchTask`, `KillTask`, `StatusUpdate`, `RegisterExecutor`, `RemoveExecutor`, `ExecutorDecommissioning`, `Shutdown`, `TaskThreadDump`
-- [CoarseGrainedClusterMessage.scala:45](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/cluster/CoarseGrainedClusterMessage.scala#L45) — `LaunchTask` carries a `SerializableBuffer`: one already-encoded `TaskDescription`, one message per task
-- [CoarseGrainedClusterMessage.scala:99](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/cluster/CoarseGrainedClusterMessage.scala#L99) — `ShufflePushCompletion` rides the same channel, which is how push-based shuffle reports back
-- [CoarseGrainedSchedulerBackend.scala:168](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/cluster/CoarseGrainedSchedulerBackend.scala#L168) — `StatusUpdate` is the only thing that returns cores to the pool, and it immediately re-offers **that one executor**
-- [CoarseGrainedSchedulerBackend.scala:160](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/cluster/CoarseGrainedSchedulerBackend.scala#L160) — the revive thread: `spark.scheduler.revive.interval`, defaulting to **1000 ms** in code, is the safety net for offers that a status update did not trigger
-- [CoarseGrainedSchedulerBackend.scala:115](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/cluster/CoarseGrainedSchedulerBackend.scala#L115) — a bounded cache of decommission requests for executors that have **not registered yet**; `spark.scheduler.maxRetainedUnknownDecommissionExecutors` defaults to `0`, so by default such a request is dropped
-- [CoarseGrainedSchedulerBackend.scala:702](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/cluster/CoarseGrainedSchedulerBackend.scala#L702) — `sufficientResourcesRegistered` is `true` in the base class; only a cluster-manager subclass makes `minRegisteredResourcesRatio` mean anything
-- [ExecutorData.scala:36](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/cluster/ExecutorData.scala#L36) — `freeCores` is mutable and driver-owned; the executor never reports it
-- [ExecutorBackend.scala:27](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/ExecutorBackend.scala#L27) — the executor's whole outbound interface is one method, `statusUpdate`
-- [SchedulerBackend.scala:29](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/SchedulerBackend.scala#L29) — the pluggable side: `defaultParallelism`, `killTask`, [`maxNumConcurrentTasks`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/SchedulerBackend.scala#L99) — the last is what barrier stages check before they will schedule
-- [SchedulerBackendUtils.scala:31](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/cluster/SchedulerBackendUtils.scala#L31) — where `spark.executor.instances` is finally read, and the `require` that rejects an initial executor count outside `[min, max]` when dynamic allocation is on
-- [MiscellaneousProcessDetails.scala:28](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/MiscellaneousProcessDetails.scala#L28) — the shape behind `MiscellaneousProcessAdded`: a non-executor process (the YARN AM, a Connect server) registering itself so the UI can show its logs
-- [SupportsDelegationToken.scala:28](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/SupportsDelegationToken.scala#L28) — the opt-in trait a backend implements to receive `UpdateDelegationTokens`; a backend without it simply never sees renewed Hadoop tokens
-- [ExecutorLogUrlHandler.scala:27](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/ExecutorLogUrlHandler.scala#L27) — `spark.ui.custom.executor.log.url` templating, using `{{ATTRIBUTE}}` placeholders
-- [ExecutorLogUrlHandler.scala:85](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/ExecutorLogUrlHandler.scala#L85) — a pattern naming an attribute the cluster manager did not supply logs **once** and then falls back to the original URLs forever
+- [CoarseGrainedClusterMessage.scala:30](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/cluster/CoarseGrainedClusterMessage.scala#L30) — the complete protocol in one object: `LaunchTask`, `KillTask`, `StatusUpdate`, `RegisterExecutor`, `RemoveExecutor`, `ExecutorDecommissioning`, `Shutdown`, `TaskThreadDump`
+- [CoarseGrainedClusterMessage.scala:45](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/cluster/CoarseGrainedClusterMessage.scala#L45) — `LaunchTask` carries a `SerializableBuffer`: one already-encoded `TaskDescription`, one message per task
+- [CoarseGrainedClusterMessage.scala:99](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/cluster/CoarseGrainedClusterMessage.scala#L99) — `ShufflePushCompletion` rides the same channel, which is how push-based shuffle reports back
+- [CoarseGrainedSchedulerBackend.scala:168](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/cluster/CoarseGrainedSchedulerBackend.scala#L168) — `StatusUpdate` is the only thing that returns cores to the pool, and it immediately re-offers **that one executor**
+- [CoarseGrainedSchedulerBackend.scala:160](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/cluster/CoarseGrainedSchedulerBackend.scala#L160) — the revive thread: `spark.scheduler.revive.interval`, defaulting to **1000 ms** in code, is the safety net for offers that a status update did not trigger
+- [CoarseGrainedSchedulerBackend.scala:115](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/cluster/CoarseGrainedSchedulerBackend.scala#L115) — a bounded cache of decommission requests for executors that have **not registered yet**; `spark.scheduler.maxRetainedUnknownDecommissionExecutors` defaults to `0`, so by default such a request is dropped
+- [CoarseGrainedSchedulerBackend.scala:702](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/cluster/CoarseGrainedSchedulerBackend.scala#L702) — `sufficientResourcesRegistered` is `true` in the base class; only a cluster-manager subclass makes `minRegisteredResourcesRatio` mean anything
+- [ExecutorData.scala:36](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/cluster/ExecutorData.scala#L36) — `freeCores` is mutable and driver-owned; the executor never reports it
+- [ExecutorBackend.scala:27](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/ExecutorBackend.scala#L27) — the executor's whole outbound interface is one method, `statusUpdate`
+- [SchedulerBackend.scala:29](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/SchedulerBackend.scala#L29) — the pluggable side: `defaultParallelism`, `killTask`, [`maxNumConcurrentTasks`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/SchedulerBackend.scala#L99) — the last is what barrier stages check before they will schedule
+- [SchedulerBackendUtils.scala:31](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/cluster/SchedulerBackendUtils.scala#L31) — where `spark.executor.instances` is finally read, and the `require` that rejects an initial executor count outside `[min, max]` when dynamic allocation is on
+- [MiscellaneousProcessDetails.scala:28](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/MiscellaneousProcessDetails.scala#L28) — the shape behind `MiscellaneousProcessAdded`: a non-executor process (the YARN AM, a Connect server) registering itself so the UI can show its logs
+- [SupportsDelegationToken.scala:28](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/SupportsDelegationToken.scala#L28) — the opt-in trait a backend implements to receive `UpdateDelegationTokens`; a backend without it simply never sees renewed Hadoop tokens
+- [ExecutorLogUrlHandler.scala:27](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/ExecutorLogUrlHandler.scala#L27) — `spark.ui.custom.executor.log.url` templating, using `{{ATTRIBUTE}}` placeholders
+- [ExecutorLogUrlHandler.scala:85](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/ExecutorLogUrlHandler.scala#L85) — a pattern naming an attribute the cluster manager did not supply logs **once** and then falls back to the original URLs forever
 
 !!! info "`spark.executor.instances` is not read by the scheduler"
 
@@ -1029,20 +1029,20 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [Executor.scala:350](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/Executor.scala#L350) — `userClassPathFirst`, read once per executor
-- [Executor.scala:392](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/Executor.scala#L392) — `isolatedSessionCache`, a Guava LRU sized by `spark.executor.isolatedSessionCache.size`
-- [Executor.scala:809](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/Executor.scala#L809) — every task resolves its session state from `taskDescription.artifacts.state` before it runs
-- [Executor.scala:827](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/Executor.scala#L827) — the context class loader is swapped **per task**, not per executor
-- [Executor.scala:1381](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/Executor.scala#L1381) — `createClassLoaderWithStub`: Connect installs stub classes for `spark.connect.scalaUdf.stubPrefixes` so a missing client-side class fails at *use* rather than at deserialization
-- [Executor.scala:1407](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/Executor.scala#L1407) — `addReplClassLoaderIfNeeded`, only when a REPL class URI was set
-- [ExecutorClassLoader.scala:50](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/ExecutorClassLoader.scala#L50) — extends `ClassLoader(null)`: **no parent**, delegation is done by hand through `parentLoader`
-- [ExecutorClassLoader.scala:61](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/ExecutorClassLoader.scala#L61) — `fetchFn` switches on the URI scheme: `spark://` fetches class bytes over the RPC env, anything else reads from a filesystem
-- [ExecutorClassLoader.scala:100](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/ExecutorClassLoader.scala#L100) — `findClass`, where `userClassPathFirst` flips local-first and parent-first
-- [Executor.scala:355](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/Executor.scala#L355) — `spark.executor.killOnFatalError.depth`: how far down the `getCause` chain a fatal error is looked for before the executor kills itself
+- [Executor.scala:350](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/Executor.scala#L350) — `userClassPathFirst`, read once per executor
+- [Executor.scala:392](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/Executor.scala#L392) — `isolatedSessionCache`, a Guava LRU sized by `spark.executor.isolatedSessionCache.size`
+- [Executor.scala:809](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/Executor.scala#L809) — every task resolves its session state from `taskDescription.artifacts.state` before it runs
+- [Executor.scala:827](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/Executor.scala#L827) — the context class loader is swapped **per task**, not per executor
+- [Executor.scala:1381](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/Executor.scala#L1381) — `createClassLoaderWithStub`: Connect installs stub classes for `spark.connect.scalaUdf.stubPrefixes` so a missing client-side class fails at *use* rather than at deserialization
+- [Executor.scala:1407](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/Executor.scala#L1407) — `addReplClassLoaderIfNeeded`, only when a REPL class URI was set
+- [ExecutorClassLoader.scala:50](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/ExecutorClassLoader.scala#L50) — extends `ClassLoader(null)`: **no parent**, delegation is done by hand through `parentLoader`
+- [ExecutorClassLoader.scala:61](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/ExecutorClassLoader.scala#L61) — `fetchFn` switches on the URI scheme: `spark://` fetches class bytes over the RPC env, anything else reads from a filesystem
+- [ExecutorClassLoader.scala:100](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/ExecutorClassLoader.scala#L100) — `findClass`, where `userClassPathFirst` flips local-first and parent-first
+- [Executor.scala:355](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/Executor.scala#L355) — `spark.executor.killOnFatalError.depth`: how far down the `getCause` chain a fatal error is looked for before the executor kills itself
 
 !!! warning "`userClassPathFirst` changes resource lookup too, not just classes"
 
-    [`getResourceAsStream`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/ExecutorClassLoader.scala#L77) honours the same flag. A jar shipped to shade a dependency conflict will also start winning `META-INF/services` and `log4j2.properties` lookups, which is why turning it on to fix one `NoSuchMethodError` sometimes silently reconfigures logging.
+    [`getResourceAsStream`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/ExecutorClassLoader.scala#L77) honours the same flag. A jar shipped to shade a dependency conflict will also start winning `META-INF/services` and `log4j2.properties` lookups, which is why turning it on to fix one `NoSuchMethodError` sometimes silently reconfigures logging.
 
 !!! info "This is the executor half of Connect's multi-tenancy"
 
@@ -1062,17 +1062,17 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [SparkHadoopWriter.scala:60](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/io/SparkHadoopWriter.scala#L60) — `write` is a *job runner*: it sets up the committer, calls `runJob`, and commits — the RDD action is inside this method
-- [SparkHadoopWriter.scala:68](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/io/SparkHadoopWriter.scala#L68) — `jobTrackerId` is derived from the current `Date`, which is what makes staging paths unique between runs
-- [SparkHadoopWriter.scala:103](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/io/SparkHadoopWriter.scala#L103) — `commitJob` is timed and logged; [line 109](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/io/SparkHadoopWriter.scala#L109) is the `abortJob` on any failure
-- [SparkHadoopWriter.scala:150](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/io/SparkHadoopWriter.scala#L150) — the per-task `commitTask`, and the [`abortTask`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/io/SparkHadoopWriter.scala#L156) in the failure branch
-- [HadoopWriteConfigUtil.scala:38](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/io/HadoopWriteConfigUtil.scala#L38) — the abstraction: `createJobContext`, `initWriter`, `write`, `closeWriter`, `initOutputFormat`, `assertConf`
-- [HadoopWriteConfigUtil.scala:188](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/io/HadoopWriteConfigUtil.scala#L188) — the old `mapred` implementation, which tags tasks as `TaskType.MAP`
-- [HadoopWriteConfigUtil.scala:325](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/io/HadoopWriteConfigUtil.scala#L325) — the new `mapreduce` implementation, which uses `TaskType.REDUCE` for task attempts
-- [HadoopMapRedCommitProtocol.scala:31](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/io/HadoopMapRedCommitProtocol.scala#L31) — the `mapred` committer subclass, which exists only to pull the committer off the old `JobConf`
-- [SparkHadoopWriterUtils.scala:40](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/io/SparkHadoopWriterUtils.scala#L40) — `RECORDS_BETWEEN_BYTES_WRITTEN_METRIC_UPDATES = 256`, hard-coded
-- [SparkHadoopWriterUtils.scala:121](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/io/SparkHadoopWriterUtils.scala#L121) — bytes-written is therefore only refreshed every 256 records; record counts are exact, byte counts are sampled
-- [SparkHadoopWriterUtils.scala:103](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/io/SparkHadoopWriterUtils.scala#L103) — `isOutputSpecValidationEnabled`, the `spark.hadoop.validateOutputSpecs` escape hatch that lets a write proceed into an existing directory
+- [SparkHadoopWriter.scala:60](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/io/SparkHadoopWriter.scala#L60) — `write` is a *job runner*: it sets up the committer, calls `runJob`, and commits — the RDD action is inside this method
+- [SparkHadoopWriter.scala:68](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/io/SparkHadoopWriter.scala#L68) — `jobTrackerId` is derived from the current `Date`, which is what makes staging paths unique between runs
+- [SparkHadoopWriter.scala:103](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/io/SparkHadoopWriter.scala#L103) — `commitJob` is timed and logged; [line 109](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/io/SparkHadoopWriter.scala#L109) is the `abortJob` on any failure
+- [SparkHadoopWriter.scala:150](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/io/SparkHadoopWriter.scala#L150) — the per-task `commitTask`, and the [`abortTask`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/io/SparkHadoopWriter.scala#L156) in the failure branch
+- [HadoopWriteConfigUtil.scala:38](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/io/HadoopWriteConfigUtil.scala#L38) — the abstraction: `createJobContext`, `initWriter`, `write`, `closeWriter`, `initOutputFormat`, `assertConf`
+- [SparkHadoopWriter.scala:176](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/io/SparkHadoopWriter.scala#L176) — `HadoopMapRedWriteConfigUtil`, the old `mapred` implementation, which tags task attempts `TaskType.MAP` (:201)
+- [SparkHadoopWriter.scala:313](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/io/SparkHadoopWriter.scala#L313) — `HadoopMapReduceWriteConfigUtil`, the new `mapreduce` implementation, which uses `TaskType.REDUCE` for task attempts (:336) and `TaskType.MAP` for the job attempt (:326)
+- [HadoopMapRedCommitProtocol.scala:31](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/io/HadoopMapRedCommitProtocol.scala#L31) — the `mapred` committer subclass, which exists only to pull the committer off the old `JobConf`
+- [SparkHadoopWriterUtils.scala:40](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/io/SparkHadoopWriterUtils.scala#L40) — `RECORDS_BETWEEN_BYTES_WRITTEN_METRIC_UPDATES = 256`, hard-coded
+- [SparkHadoopWriterUtils.scala:121](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/io/SparkHadoopWriterUtils.scala#L121) — bytes-written is therefore only refreshed every 256 records; record counts are exact, byte counts are sampled
+- [SparkHadoopWriterUtils.scala:103](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/io/SparkHadoopWriterUtils.scala#L103) — `isOutputSpecValidationEnabled`, the `spark.hadoop.validateOutputSpecs` escape hatch that lets a write proceed into an existing directory
 
 !!! warning "The RDD write path reaches commit coordination by a different route"
 
@@ -1090,11 +1090,11 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [Schedulable.scala:30](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/Schedulable.scala#L30) — the trait: `weight`, `minShare`, `priority`, `stageId`, `runningTasks`, and a recursive `getSortedTaskSetQueue`
-- [Pool.scala:31](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/Pool.scala#L31) — a pool holds a `ConcurrentLinkedQueue[Schedulable]` and its own `schedulingMode`, so pools can nest with different policies
-- [Pool.scala:105](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/Pool.scala#L105) — `getSortedTaskSetQueue` sorts the queue **on every call**, then filters out non-schedulable TaskSets; this runs once per offer round
-- [Pool.scala:90](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/Pool.scala#L90) — executor loss and decommission are broadcast down the tree to every child
-- [SchedulingMode.scala:25](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/SchedulingMode.scala#L25) — three values, and `NONE` is what a `TaskSetManager` reports since it has no sub-queues
+- [Schedulable.scala:30](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/Schedulable.scala#L30) — the trait: `weight`, `minShare`, `priority`, `stageId`, `runningTasks`, and a recursive `getSortedTaskSetQueue`
+- [Pool.scala:31](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/Pool.scala#L31) — a pool holds a `ConcurrentLinkedQueue[Schedulable]` and its own `schedulingMode`, so pools can nest with different policies
+- [Pool.scala:105](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/Pool.scala#L105) — `getSortedTaskSetQueue` sorts the queue **on every call**, then filters out non-schedulable TaskSets; this runs once per offer round
+- [Pool.scala:90](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/Pool.scala#L90) — executor loss and decommission are broadcast down the tree to every child
+- [SchedulingMode.scala:25](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/SchedulingMode.scala#L25) — three values, and `NONE` is what a `TaskSetManager` reports since it has no sub-queues
 
 !!! info "`minShare` is a claim on *slots*, not a guarantee"
 
@@ -1112,15 +1112,15 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [ExecutorLossReason.scala:26](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/ExecutorLossReason.scala#L26) — the base class is just a message; the meaning is in the subclasses
-- [ExecutorLossReason.scala:31](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/ExecutorLossReason.scala#L31) — `ExecutorExited(exitCode, exitCausedByApp, reason)`: the flag is a **constructor argument**, so the cluster-manager integration decides it, not core
-- [ExecutorLossReason.scala:66](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/ExecutorLossReason.scala#L66) — `ExecutorProcessLost`, the "we do not know why" case, which defaults to *not* app-caused
-- [ExecutorLossReason.scala:82](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/ExecutorLossReason.scala#L82) — `ExecutorDecommission`, carrying the worker's own reason, so a planned removal is distinguishable from a crash
-- [ExecutorExitCode.scala:46](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/ExecutorExitCode.scala#L46) — `HEARTBEAT_FAILURE = 56`: an executor that cannot reach the driver kills *itself*
-- [ExecutorExitCode.scala:50](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/ExecutorExitCode.scala#L50) — `KILLED_BY_TASK_REAPER = 57`, the exit the [task reaper](#kill-path-and-the-taskreaper) forces
-- [ExecutorExitCode.scala:34](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/ExecutorExitCode.scala#L34) — `DISK_STORE_FAILED_TO_CREATE_DIR = 53`, the one people actually hit: a bad `spark.local.dir` kills executors at startup with no task ever having run
-- [ExecutorExitCode.scala:55](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/ExecutorExitCode.scala#L55) — `explainExitCode`, which is what turns those numbers into the driver-log sentence
-- [ExecutorFailuresInTaskSet.scala:25](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/ExecutorFailuresInTaskSet.scala#L25) — per-executor, per-TaskSet failure counts with timestamps, the accounting [executor exclusion](#executor-exclusion) escalates on
+- [ExecutorLossReason.scala:26](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/ExecutorLossReason.scala#L26) — the base class is just a message; the meaning is in the subclasses
+- [ExecutorLossReason.scala:31](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/ExecutorLossReason.scala#L31) — `ExecutorExited(exitCode, exitCausedByApp, reason)`: the flag is a **constructor argument**, so the cluster-manager integration decides it, not core
+- [ExecutorLossReason.scala:66](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/ExecutorLossReason.scala#L66) — `ExecutorProcessLost`, the "we do not know why" case, which defaults to *not* app-caused
+- [ExecutorLossReason.scala:82](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/ExecutorLossReason.scala#L82) — `ExecutorDecommission`, carrying the worker's own reason, so a planned removal is distinguishable from a crash
+- [ExecutorExitCode.scala:46](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/ExecutorExitCode.scala#L46) — `HEARTBEAT_FAILURE = 56`: an executor that cannot reach the driver kills *itself*
+- [ExecutorExitCode.scala:50](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/ExecutorExitCode.scala#L50) — `KILLED_BY_TASK_REAPER = 57`, the exit the [task reaper](#kill-path-and-the-taskreaper) forces
+- [ExecutorExitCode.scala:34](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/ExecutorExitCode.scala#L34) — `DISK_STORE_FAILED_TO_CREATE_DIR = 53`, the one people actually hit: a bad `spark.local.dir` kills executors at startup with no task ever having run
+- [ExecutorExitCode.scala:55](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/ExecutorExitCode.scala#L55) — `explainExitCode`, which is what turns those numbers into the driver-log sentence
+- [ExecutorFailuresInTaskSet.scala:25](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/ExecutorFailuresInTaskSet.scala#L25) — per-executor, per-TaskSet failure counts with timestamps, the accounting [executor exclusion](#executor-exclusion) escalates on
 
 !!! warning "`exitCausedByApp` is set by the cluster manager, so the same failure counts differently on YARN and Kubernetes"
 
@@ -1138,11 +1138,11 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [ExecutorResourcesAmounts.scala:41](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/ExecutorResourcesAmounts.scala#L41) — the internal representation is `Map[resourceName, Map[address, Long]]`, amounts scaled to `ONE_ENTIRE_RESOURCE`
-- [ExecutorResourcesAmounts.scala:81](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/ExecutorResourcesAmounts.scala#L81) — `acquire`, and its [`release`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/ExecutorResourcesAmounts.scala#L105) counterpart, which [throws](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/ExecutorResourcesAmounts.scala#L114) if a release would push an address above one whole unit — a double-release is a hard error, not a leak
-- [ExecutorResourcesAmounts.scala:143](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/ExecutorResourcesAmounts.scala#L143) — `assignAddressesCustomResources`: assignment is all-or-nothing per task, and returns `None` rather than a partial allocation
-- [ExecutorResourcesAmounts.scala:173](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/ExecutorResourcesAmounts.scala#L173) — a whole-number request takes `ONE_ENTIRE_RESOURCE` per address, so integer and fractional requests share one code path
-- [ExecutorResourceInfo.scala:29](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/ExecutorResourceInfo.scala#L29) — the per-executor view the backend keeps, mixing in `ResourceAllocator` from the `resource/` package
+- [ExecutorResourcesAmounts.scala:41](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/ExecutorResourcesAmounts.scala#L41) — the internal representation is `Map[resourceName, Map[address, Long]]`, amounts scaled to `ONE_ENTIRE_RESOURCE`
+- [ExecutorResourcesAmounts.scala:81](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/ExecutorResourcesAmounts.scala#L81) — `acquire`, and its [`release`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/ExecutorResourcesAmounts.scala#L105) counterpart, which [throws](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/ExecutorResourcesAmounts.scala#L114) if a release would push an address above one whole unit — a double-release is a hard error, not a leak
+- [ExecutorResourcesAmounts.scala:143](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/ExecutorResourcesAmounts.scala#L143) — `assignAddressesCustomResources`: assignment is all-or-nothing per task, and returns `None` rather than a partial allocation
+- [ExecutorResourcesAmounts.scala:173](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/ExecutorResourcesAmounts.scala#L173) — a whole-number request takes `ONE_ENTIRE_RESOURCE` per address, so integer and fractional requests share one code path
+- [ExecutorResourceInfo.scala:29](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/ExecutorResourceInfo.scala#L29) — the per-executor view the backend keeps, mixing in `ResourceAllocator` from the `resource/` package
 
 !!! info "Two ledgers, one truth"
 
@@ -1160,15 +1160,15 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [DAGSchedulerEvent.scala:37](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGSchedulerEvent.scala#L37) — `JobSubmitted`, the entry point every action funnels into
-- [DAGSchedulerEvent.scala:89](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGSchedulerEvent.scala#L89) — `CompletionEvent`, the single message carrying task success, `FetchFailed`, accumulator updates and metric peaks
-- [DAGSchedulerEvent.scala:114](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGSchedulerEvent.scala#L114) — `ResubmitFailedStages`, posted on a delay of [`RESUBMIT_TIMEOUT = 200` ms](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L3624) so a burst of fetch failures coalesces into one stage retry
-- [DAGSchedulerEvent.scala:74](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGSchedulerEvent.scala#L74) — `JobTagCancelled`, the 4.x tag-based cancellation channel alongside `JobGroupCancelled`
-- [ActiveJob.scala:45](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/ActiveJob.scala#L45) — an active job is a final stage plus a `finished` boolean array; job completion is `numFinished == numPartitions`, per *partition of the final stage*
-- [ActiveJob.scala:57](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/ActiveJob.scala#L57) — for a `ResultStage` the partition count comes from the job's requested partitions, not the RDD's, which is how `take` submits a job over a subset
-- [JobWaiter.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/JobWaiter.scala) implements [`JobListener`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/JobListener.scala) — `taskSucceeded`/`jobFailed`, the two-method interface that bridges the event loop back to the blocking caller
-- [DAGSchedulerSource.scala:50](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGSchedulerSource.scala#L50) — `messageProcessingTime`, a timer over the event loop itself: the metric that tells you the scheduler, not the cluster, is the bottleneck
-- [DAGSchedulerSource.scala:29](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/DAGSchedulerSource.scala#L29) — gauges for failed/running/waiting stages and active jobs, read straight off the scheduler's mutable collections
+- [DAGSchedulerEvent.scala:37](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGSchedulerEvent.scala#L37) — `JobSubmitted`, the entry point every action funnels into
+- [DAGSchedulerEvent.scala:89](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGSchedulerEvent.scala#L89) — `CompletionEvent`, the single message carrying task success, `FetchFailed`, accumulator updates and metric peaks
+- [DAGSchedulerEvent.scala:114](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGSchedulerEvent.scala#L114) — `ResubmitFailedStages`, posted on a delay of [`RESUBMIT_TIMEOUT = 200` ms](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGScheduler.scala#L3624) so a burst of fetch failures coalesces into one stage retry
+- [DAGSchedulerEvent.scala:74](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGSchedulerEvent.scala#L74) — `JobTagCancelled`, the 4.x tag-based cancellation channel alongside `JobGroupCancelled`
+- [ActiveJob.scala:45](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/ActiveJob.scala#L45) — an active job is a final stage plus a `finished` boolean array; job completion is `numFinished == numPartitions`, per *partition of the final stage*
+- [ActiveJob.scala:57](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/ActiveJob.scala#L57) — for a `ResultStage` the partition count comes from the job's requested partitions, not the RDD's, which is how `take` submits a job over a subset
+- [JobWaiter.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/JobWaiter.scala) implements [`JobListener`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/JobListener.scala) — `taskSucceeded`/`jobFailed`, the two-method interface that bridges the event loop back to the blocking caller
+- [DAGSchedulerSource.scala:50](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGSchedulerSource.scala#L50) — `messageProcessingTime`, a timer over the event loop itself: the metric that tells you the scheduler, not the cluster, is the bottleneck
+- [DAGSchedulerSource.scala:29](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/DAGSchedulerSource.scala#L29) — gauges for failed/running/waiting stages and active jobs, read straight off the scheduler's mutable collections
 
 !!! warning "One thread, and `messageProcessingTime` is the only warning you get"
 
@@ -1186,11 +1186,11 @@ The scheduling core: how an action becomes a job, a job becomes stages, a stage 
 
 **Anchor files:**
 
-- [InputFormatInfo.scala:38](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/InputFormatInfo.scala#L38) — takes a `Configuration` and an `InputFormat` class, and instantiates it reflectively
-- [InputFormatInfo.scala:96](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/InputFormatInfo.scala#L96) — `prefLocsFromMapreduceInputFormat`, with a [`mapred` twin](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/InputFormatInfo.scala#L137) selected by which API the class implements
-- [InputFormatInfo.scala:168](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/InputFormatInfo.scala#L168) — `computePreferredLocations` inverts split→hosts into host→splits, the shape the cluster manager wants
-- [SplitInfo.scala:27](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/SplitInfo.scala#L27) — one host, one path, one length; equality is by value so duplicate splits collapse
-- [TaskLocation.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/TaskLocation.scala) — the runtime counterpart: `ExecutorCacheTaskLocation`, `HostTaskLocation`, `HDFSCacheTaskLocation`, encoded as strings with `executor_` and `hdfs_cache_` prefixes
+- [InputFormatInfo.scala:38](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/InputFormatInfo.scala#L38) — takes a `Configuration` and an `InputFormat` class, and instantiates it reflectively
+- [InputFormatInfo.scala:96](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/InputFormatInfo.scala#L96) — `prefLocsFromMapreduceInputFormat`, with a [`mapred` twin](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/InputFormatInfo.scala#L137) selected by which API the class implements
+- [InputFormatInfo.scala:168](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/InputFormatInfo.scala#L168) — `computePreferredLocations` inverts split→hosts into host→splits, the shape the cluster manager wants
+- [SplitInfo.scala:27](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/SplitInfo.scala#L27) — one host, one path, one length; equality is by value so duplicate splits collapse
+- [TaskLocation.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/TaskLocation.scala) — the runtime counterpart: `ExecutorCacheTaskLocation`, `HostTaskLocation`, `HDFSCacheTaskLocation`, encoded as strings with `executor_` and `hdfs_cache_` prefixes
 
 !!! info "Effectively legacy, and it shows"
 

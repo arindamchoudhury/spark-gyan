@@ -12,6 +12,27 @@ original ticket.
 > which ship no JIRA dump). 9,354 excluded items (bugs, tests, sub-tasks, dependency upgrades)
 > are recorded in the ledger below rather than silently dropped.
 
+!!! warning "The ledgers stop at 4.2.0. Four releases are missing, and this cannot be fixed from this repo."
+    Maintenance releases **are** tracked here — `_all.jsonl` carries rows for 3.5.1–3.5.9,
+    4.0.1/4.0.3/4.0.4 and 4.1.1/4.1.2/4.1.3 — so the absence of **4.2.1**, **4.1.4**, **4.0.5**
+    (all 2026-10-27), **3.5.10** (2026-11-22) and **4.3.0** (2026-10-30) is a gap, not a policy.
+    Checked 2026-12-03, when the rest of the site moved to 4.2.1.
+
+    **Why it stays open.** The pipeline reads `release-notes/spark_all_changelogs.txt` and is
+    built by `release-notes/catalog/build.py` — and that whole `release-notes/` directory is not
+    in this repository; only the four generated ledgers are. Regenerating therefore means
+    rebuilding the pipeline's inputs first, which is its own job. Hand-adding rows is not an
+    option: `_catalog.jsonl`, `_dropped.jsonl`, `_prose.jsonl` and `_all.jsonl` are generated
+    files whose `kept + dropped == total` invariant and verbatim-quote traceability are what make
+    the "nothing lost" claim above mean anything, and an edited row satisfies neither.
+
+    **What the gap costs you right now.** 4.2.1's four learner-visible changes are recorded on the
+    [learning path](../../learning-path-v2.md) instead — `spark.redaction.regex` gaining
+    `credential` and the web UI's new CSRF guard on the kill endpoints (**E15**), the
+    null-aware anti-join broadcast threshold (**A13**), and the union-decision barrier (**A9**) —
+    so none of them is lost, but you will not find them by scanning an area timeline here. 4.3.0
+    is not recorded anywhere on this site at all.
+
 ## How to read a timeline entry
 
 Each area page has a `Timeline` table with one row per tracked item:

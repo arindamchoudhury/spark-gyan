@@ -1,6 +1,6 @@
 ---
 subsystem: sql/core
-spark_version: "4.2.0"
+spark_version: "4.2.1"
 swept_at: 2026-08-07
 group: sql-scripting
 all_groups: [query-execution, joins-exec, adaptive, datasources, agg-window-exchange, python-arrow, streaming-exec, classic-api, sql-scripting]
@@ -126,11 +126,11 @@ result of the last statement as the plan.
 
 **Anchor files:**
 
-- [AstBuilder.scala:173](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/AstBuilder.scala#L173) — the fork: a `singleCompoundStatement` becomes a `CompoundBody`, anything else takes the ordinary path. The `spark.sql.scripting.enabled` check is here, *after* parsing
-- [SqlBaseParser.g4:90](https://github.com/apache/spark/blob/v4.2.0/sql/api/src/main/antlr4/org/apache/spark/sql/catalyst/parser/SqlBaseParser.g4#L90) — `singleCompoundStatement : BEGIN (NOT ATOMIC)? compoundBody? END`. `NOT ATOMIC` parses and is ignored: there are no script-level transactions in 4.2.0
-- [QueryExecution.scala:173](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/QueryExecution.scala#L173) — `lazySqlScriptExecuted`, a `LazyTry` that runs the script; [:191](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/QueryExecution.scala#L191) `lazyAnalyzed` calls it *first* and then analyzes whatever it returned
-- [QueryExecution.scala:914](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/QueryExecution.scala#L914) — `isUnresolvedPlanSqlScript`, matching bare `CompoundBody` and `NameParameterizedQuery(CompoundBody, …)`
-- [SqlScriptingExecution.scala:295](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecution.scala#L295) — `executeSqlScript`, the single public entry point
+- [AstBuilder.scala:173](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/AstBuilder.scala#L173) — the fork: a `singleCompoundStatement` becomes a `CompoundBody`, anything else takes the ordinary path. The `spark.sql.scripting.enabled` check is here, *after* parsing
+- [SqlBaseParser.g4:90](https://github.com/apache/spark/blob/v4.2.1/sql/api/src/main/antlr4/org/apache/spark/sql/catalyst/parser/SqlBaseParser.g4#L90) — `singleCompoundStatement : BEGIN (NOT ATOMIC)? compoundBody? END`. `NOT ATOMIC` parses and is ignored: there are no script-level transactions in 4.2.0
+- [QueryExecution.scala:189](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/QueryExecution.scala#L189) — `lazySqlScriptExecuted`, a `LazyTry` that runs the script; [:207](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/QueryExecution.scala#L207) `lazyAnalyzed` calls it *first* and then analyzes whatever it returned
+- [QueryExecution.scala:945](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/QueryExecution.scala#L945) — `isUnresolvedPlanSqlScript`, matching bare `CompoundBody` and `NameParameterizedQuery(CompoundBody, …)`
+- [SqlScriptingExecution.scala:295](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecution.scala#L295) — `executeSqlScript`, the single public entry point
 
 **Configs:** `spark.sql.scripting.enabled`
 
@@ -158,10 +158,10 @@ state machine, one node per SQL statement or control-flow construct.
 
 **Anchor files:**
 
-- [SqlScriptingInterpreter.scala:50](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingInterpreter.scala#L50) — `buildExecutionPlan`
-- [SqlScriptingInterpreter.scala:170](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingInterpreter.scala#L170) — `transformTreeIntoExecutable`, the whole dispatch table: `IfElseStatement`, `SearchedCaseStatement`, `SimpleCaseStatement`, `WhileStatement`, `RepeatStatement`, `LoopStatement`, `ForStatement`, `LeaveStatement`, `IterateStatement`, `SingleStatement`, and a nested `CompoundBody`
-- [SqlScriptingInterpreter.scala:70](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingInterpreter.scala#L70) — `transformBodyIntoExec`, which additionally builds the block's handler map
-- [SqlScriptingLogicalPlans.scala](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/plans/logical/SqlScriptingLogicalPlans.scala) — the parse-side counterparts, in catalyst: `CompoundBody:75`, `IfElseStatement:100`, `WhileStatement:141`, `RepeatStatement:171`, `LeaveStatement:197`, `IterateStatement:213`, `SearchedCaseStatement:240`, `SimpleCaseStatement:290`, `LoopStatement:318`, `ForStatement:344`, `ErrorCondition:366`, `ExceptionHandler:440`
+- [SqlScriptingInterpreter.scala:50](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingInterpreter.scala#L50) — `buildExecutionPlan`
+- [SqlScriptingInterpreter.scala:170](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingInterpreter.scala#L170) — `transformTreeIntoExecutable`, the whole dispatch table: `IfElseStatement`, `SearchedCaseStatement`, `SimpleCaseStatement`, `WhileStatement`, `RepeatStatement`, `LoopStatement`, `ForStatement`, `LeaveStatement`, `IterateStatement`, `SingleStatement`, and a nested `CompoundBody`
+- [SqlScriptingInterpreter.scala:70](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingInterpreter.scala#L70) — `transformBodyIntoExec`, which additionally builds the block's handler map
+- [SqlScriptingLogicalPlans.scala](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/plans/logical/SqlScriptingLogicalPlans.scala) — the parse-side counterparts, in catalyst: `CompoundBody:75`, `IfElseStatement:100`, `WhileStatement:141`, `RepeatStatement:171`, `LeaveStatement:197`, `IterateStatement:213`, `SearchedCaseStatement:240`, `SimpleCaseStatement:290`, `LoopStatement:318`, `ForStatement:344`, `ErrorCondition:366`, `ExceptionHandler:440`
 
 **Maps to topics:** I12
 
@@ -170,9 +170,9 @@ state machine, one node per SQL statement or control-flow construct.
     `CASE x WHEN 1 THEN … WHEN 2 THEN …` does not compare `x` against each branch directly. The
     interpreter wraps the case expression in `Project(Alias(caseExpr, "caseVariable"), OneRowRelation)`
     and executes it as a real query to get a `Literal`
-    ([SqlScriptingExecutionNode.scala:739](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L739)),
+    ([SqlScriptingExecutionNode.scala:739](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L739)),
     then builds one `EqualTo(literal, branchExpr)` query **per branch**
-    ([:813](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L813)).
+    ([:813](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L813)).
 
     A simple `CASE` with *n* branches therefore costs up to *n* + 1 driver-side Spark jobs. The
     `Origin` on each generated condition is faked to the text `(1 = 5)` so that an error message
@@ -190,11 +190,11 @@ condition statement, then the body's statements, then the condition again.
 
 **Anchor files:**
 
-- [SqlScriptingExecutionNode.scala:40](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L40) — `CompoundStatementExec`, with `LeafStatementExec:56` and `NonLeafStatementExec:61`
-- [SqlScriptingExecutionNode.scala:157](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L157) — `SingleStatementExec`, the only node that runs SQL; [:198](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L198) `buildDataFrame` = `Dataset.ofRows(session, preparedPlan)`, i.e. each statement is analyzed and planned **independently**, at the moment it runs
-- [SqlScriptingExecutionNode.scala:268](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L268) — `CompoundBodyExec`, and [:317](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L317) its `treeIterator` — the recursion, the scope enter/exit calls, and the `stopIteration` flag
-- [SqlScriptingExecutionNode.scala:82](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L82) — `evaluateBooleanCondition`: a condition must be a single row of a single `BooleanType` column; `NULL` is false, two rows is an internal error
-- [SqlScriptingExecutionNode.scala:209](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L209) — `NoOpStatementExec`, emitted by an empty `BEGIN END` and by several edge cases below
+- [SqlScriptingExecutionNode.scala:40](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L40) — `CompoundStatementExec`, with `LeafStatementExec:56` and `NonLeafStatementExec:61`
+- [SqlScriptingExecutionNode.scala:157](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L157) — `SingleStatementExec`, the only node that runs SQL; [:198](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L198) `buildDataFrame` = `Dataset.ofRows(session, preparedPlan)`, i.e. each statement is analyzed and planned **independently**, at the moment it runs
+- [SqlScriptingExecutionNode.scala:268](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L268) — `CompoundBodyExec`, and [:317](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L317) its `treeIterator` — the recursion, the scope enter/exit calls, and the `stopIteration` flag
+- [SqlScriptingExecutionNode.scala:82](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L82) — `evaluateBooleanCondition`: a condition must be a single row of a single `BooleanType` column; `NULL` is false, two rows is an internal error
+- [SqlScriptingExecutionNode.scala:209](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L209) — `NoOpStatementExec`, emitted by an empty `BEGIN END` and by several edge cases below
 
 **Maps to topics:** I12
 
@@ -210,11 +210,11 @@ condition statement, then the body's statements, then the condition again.
 
     It shows up in three places, all the same problem: a construct that must yield *something* so
     that its parent's `next()` does not fail. An empty `BEGIN END`
-    ([SqlScriptingInterpreter.scala:146](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingInterpreter.scala#L146)),
+    ([SqlScriptingInterpreter.scala:146](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingInterpreter.scala#L146)),
     a `FOR` over an empty result set
-    ([:1145](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L1145)),
+    ([:1145](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L1145)),
     and a `WHILE`/`REPEAT` body whose last statement was interrupted by a `CONTINUE` handler
-    ([:564](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L564)).
+    ([:564](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L564)).
     It is also appended to every `FOR` body so the loop variables are not dropped before the last
     real statement has run.
 
@@ -230,17 +230,17 @@ to exhaustion, keeping only the **last** result, and wraps it as a `LocalRelatio
 
 **Anchor files:**
 
-- [SqlScriptingExecution.scala:196](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecution.scala#L196) — `getNextResultInternal`: executes statements until one yields a non-`CommandResult` plan, then returns it
-- [SqlScriptingExecution.scala:227](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecution.scala#L227) — `getNextResult`, the exception-handling wrapper that recurses after installing a handler frame
-- [SqlScriptingExecution.scala:300](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecution.scala#L300) — the driver loop: `result` is overwritten on every iteration, so only the last survives; an empty script yields `LocalRelation.fromExternalRows(Seq.empty, Seq.empty)`
-- [SqlScriptingExecution.scala:70](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecution.scala#L70) — `withContextManager`, which every caller must wrap the iteration in
+- [SqlScriptingExecution.scala:196](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecution.scala#L196) — `getNextResultInternal`: executes statements until one yields a non-`CommandResult` plan, then returns it
+- [SqlScriptingExecution.scala:227](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecution.scala#L227) — `getNextResult`, the exception-handling wrapper that recurses after installing a handler frame
+- [SqlScriptingExecution.scala:300](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecution.scala#L300) — the driver loop: `result` is overwritten on every iteration, so only the last survives; an empty script yields `LocalRelation.fromExternalRows(Seq.empty, Seq.empty)`
+- [SqlScriptingExecution.scala:70](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecution.scala#L70) — `withContextManager`, which every caller must wrap the iteration in
 
 **Maps to topics:** I12
 
 !!! warning "The API contract is caller-enforced, and violating it silently reorders your script"
 
     `getNextResult` *advances and executes* the script to find the next result. The scaladoc at
-    [SqlScriptingExecution.scala:216](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecution.scala#L216)
+    [SqlScriptingExecution.scala:216](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecution.scala#L216)
     states it plainly: the returned DataFrame must be executed *before* the next call, or execution
     order is wrong. Nothing enforces this — `executeSqlScript` calls `df.get.collect()` immediately
     for exactly this reason.
@@ -262,22 +262,22 @@ declared, which is what makes handler bodies obey lexical scoping.
 
 **Anchor files:**
 
-- [SqlScriptingExecutionContext.scala:33](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionContext.scala#L33) — the context, a `ListBuffer` of frames
-- [SqlScriptingExecutionContext.scala:72](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionContext.scala#L72) — `searchAcrossFrames`, the shared lookup used by both variables and cursors, with the `dropWhile(scope => !previousFrameDefinitionLabel.contains(scope.label))` that implements the lexical rule
-- [SqlScriptingExecutionContext.scala:298](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionContext.scala#L298) — `SqlScriptingExecutionFrame`, itself an `Iterator[CompoundStatementExec]`
-- [SqlScriptingExecutionContext.scala:459](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionContext.scala#L459) — `SqlScriptingExecutionScope`, and [:470](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionContext.scala#L470) `cleanup()`, which closes every cursor in the scope on exit
-- [SqlScriptingExecutionNode.scala:293](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L293) — `enterScope` / [:306](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L306) `exitScope`, both deliberately idempotent via a three-value `ScopeStatus`
-- [ParserUtils.scala:314](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/ParserUtils.scala#L314) — `SqlScriptingLabelContext`: label matching (`beginLabel` must equal `endLabel`), duplicate detection, and the ban on qualified labels
-- [SqlScriptingContextManager.scala:57](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/SqlScriptingContextManager.scala#L57) — the context is published to the rest of Spark through a `LexicalThreadLocal`, which is why analyzer rules and V2 commands can find it without a parameter
+- [SqlScriptingExecutionContext.scala:33](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionContext.scala#L33) — the context, a `ListBuffer` of frames
+- [SqlScriptingExecutionContext.scala:72](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionContext.scala#L72) — `searchAcrossFrames`, the shared lookup used by both variables and cursors, with the `dropWhile(scope => !previousFrameDefinitionLabel.contains(scope.label))` that implements the lexical rule
+- [SqlScriptingExecutionContext.scala:298](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionContext.scala#L298) — `SqlScriptingExecutionFrame`, itself an `Iterator[CompoundStatementExec]`
+- [SqlScriptingExecutionContext.scala:459](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionContext.scala#L459) — `SqlScriptingExecutionScope`, and [:470](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionContext.scala#L470) `cleanup()`, which closes every cursor in the scope on exit
+- [SqlScriptingExecutionNode.scala:293](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L293) — `enterScope` / [:306](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L306) `exitScope`, both deliberately idempotent via a three-value `ScopeStatus`
+- [ParserUtils.scala:314](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/ParserUtils.scala#L314) — `SqlScriptingLabelContext`: label matching (`beginLabel` must equal `endLabel`), duplicate detection, and the ban on qualified labels
+- [SqlScriptingContextManager.scala:23](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/SqlScriptingContextManager.scala#L23) — the context is published to the rest of Spark through a `LexicalThreadLocal`, which is why analyzer rules and V2 commands can find it without a parameter
 
 **Maps to topics:** I12
 
 !!! info "Every block has a label, whether you wrote one or not"
 
     An unlabelled `BEGIN … END` gets a random lowercase UUID as its label
-    ([SqlScriptingLabelContext](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/ParserUtils.scala#L314);
+    ([SqlScriptingLabelContext](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/ParserUtils.scala#L314);
     a `FOR` without a variable name does the same at
-    [SqlScriptingExecutionNode.scala:1166](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L1166)).
+    [SqlScriptingExecutionNode.scala:1166](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L1166)).
     Labels are lowercased at parse time and are always case-insensitive, per SQL/PSM. They are not
     cosmetic: the scope stack, `LEAVE`/`ITERATE` matching, qualified variable references
     (`label.var`) and qualified cursor references all key on them.
@@ -285,7 +285,7 @@ declared, which is what makes handler bodies obey lexical scoping.
 !!! warning "Three label names are reserved: `builtin`, `session`, and anything starting `sys`"
 
     `SqlScriptingLabelContext.forbiddenLabelNames`
-    ([ParserUtils.scala:477](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/ParserUtils.scala#L477))
+    ([ParserUtils.scala:477](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/ParserUtils.scala#L477))
     is the regex set `builtin`, `session`, `sys.*` — so `sys`, `system` and `sysadmin` are all
     banned, as a prefix match rather than an exact one. A block label or a `FOR` variable name from
     that set raises `LABEL_OR_FOR_VARIABLE_NAME_FORBIDDEN`.
@@ -297,7 +297,7 @@ declared, which is what makes handler bodies obey lexical scoping.
 
 !!! warning "`exitScope` pops *through* to the named label"
 
-    [SqlScriptingExecutionContext.scala:397](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionContext.scala#L397)
+    [SqlScriptingExecutionContext.scala:397](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionContext.scala#L397)
     removes scopes from the top of the stack until it has removed the one whose label matched. A
     `LEAVE outer_label` from three blocks deep therefore discards three scopes' worth of variables
     and closes three scopes' worth of cursors in one step — the intended behaviour, but it means a
@@ -317,13 +317,13 @@ so that the physical commands know which manager to write back to. Session varia
 
 **Anchor files:**
 
-- [SqlScriptingLocalVariableManager.scala:29](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingLocalVariableManager.scala#L29) — the whole manager: `create`, `set`, `get`, `qualify`, `remove`, `clear`
-- [SqlScriptingLocalVariableManager.scala:72](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingLocalVariableManager.scala#L72) — `findScopeOfVariable`: one name part means "search by name", two mean "`label.name`, search by scope label"
-- [SqlScriptingLocalVariableManager.scala:97](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingLocalVariableManager.scala#L97) — `remove` throws `internalError`: **local variables cannot be dropped**, only scoped out
-- [VariableResolution.scala:131](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/VariableResolution.scala#L131) — `lookupVariable`: local first, session as fallback, with `session.x` and any 3-part name forced to the session manager
-- [CreateVariableExec.scala:44](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/command/v2/CreateVariableExec.scala#L44) — the same fork at execution time: local manager if `FakeLocalCatalog`, otherwise `tempVariableManager`
-- [SqlScriptingContextManagerImpl.scala:26](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingContextManagerImpl.scala#L26) — the three-line class that binds the two together
-- [ResolveCatalogs.scala:80](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/ResolveCatalogs.scala#L80) — `DROP TEMPORARY VARIABLE` inside a script raises `UNSUPPORTED_FEATURE.SQL_SCRIPTING_DROP_TEMPORARY_VARIABLE`
+- [SqlScriptingLocalVariableManager.scala:29](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingLocalVariableManager.scala#L29) — the whole manager: `create`, `set`, `get`, `qualify`, `remove`, `clear`
+- [SqlScriptingLocalVariableManager.scala:72](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingLocalVariableManager.scala#L72) — `findScopeOfVariable`: one name part means "search by name", two mean "`label.name`, search by scope label"
+- [SqlScriptingLocalVariableManager.scala:97](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingLocalVariableManager.scala#L97) — `remove` throws `internalError`: **local variables cannot be dropped**, only scoped out
+- [VariableResolution.scala:131](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/VariableResolution.scala#L131) — `lookupVariable`: local first, session as fallback, with `session.x` and any 3-part name forced to the session manager
+- [CreateVariableExec.scala:44](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/command/v2/CreateVariableExec.scala#L44) — the same fork at execution time: local manager if `FakeLocalCatalog`, otherwise `tempVariableManager`
+- [SqlScriptingContextManagerImpl.scala:26](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingContextManagerImpl.scala#L26) — the three-line class that binds the two together
+- [ResolveCatalogs.scala:80](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/ResolveCatalogs.scala#L80) — `DROP TEMPORARY VARIABLE` inside a script raises `UNSUPPORTED_FEATURE.SQL_SCRIPTING_DROP_TEMPORARY_VARIABLE`
 
 **Configs:** `spark.sql.caseSensitive` (name normalisation)
 
@@ -346,12 +346,12 @@ each enclosing node checking whether its own label matches and setting `hasBeenM
 
 **Anchor files:**
 
-- [SqlScriptingExecutionNode.scala:434](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L434) — `IfElseStatementExec` (`IF`/`ELSEIF`/`ELSE`, one condition query per clause)
-- [SqlScriptingExecutionNode.scala:520](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L520) — `WhileStatementExec`; [:863](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L863) `RepeatStatementExec`, which starts in the `Body` state and exits when the condition is **true** (`UNTIL`, not `WHILE`); [:1005](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L1005) `LoopStatementExec`, which has no condition at all and can only be left by `LEAVE`
-- [SqlScriptingExecutionNode.scala:626](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L626) — `SearchedCaseStatementExec`; [:714](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L714) `SimpleCaseStatementExec`
-- [SqlScriptingExecutionNode.scala:964](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L964) — `LeaveStatementExec` and [:984](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L984) `IterateStatementExec`, both carrying only a label and a `hasBeenMatched` flag
-- [SqlScriptingExecutionNode.scala:388](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L388) — `CompoundBodyExec.handleLeaveStatement`, the propagation step: stop iterating, exit the scope, then check the label
-- [SqlBaseParser.g4:102](https://github.com/apache/spark/blob/v4.2.0/sql/api/src/main/antlr4/org/apache/spark/sql/catalyst/parser/SqlBaseParser.g4#L102) — the `compoundStatement` alternatives, i.e. the definitive list of what may appear in a script body
+- [SqlScriptingExecutionNode.scala:434](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L434) — `IfElseStatementExec` (`IF`/`ELSEIF`/`ELSE`, one condition query per clause)
+- [SqlScriptingExecutionNode.scala:520](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L520) — `WhileStatementExec`; [:863](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L863) `RepeatStatementExec`, which starts in the `Body` state and exits when the condition is **true** (`UNTIL`, not `WHILE`); [:1005](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L1005) `LoopStatementExec`, which has no condition at all and can only be left by `LEAVE`
+- [SqlScriptingExecutionNode.scala:626](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L626) — `SearchedCaseStatementExec`; [:714](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L714) `SimpleCaseStatementExec`
+- [SqlScriptingExecutionNode.scala:964](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L964) — `LeaveStatementExec` and [:984](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L984) `IterateStatementExec`, both carrying only a label and a `hasBeenMatched` flag
+- [SqlScriptingExecutionNode.scala:388](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L388) — `CompoundBodyExec.handleLeaveStatement`, the propagation step: stop iterating, exit the scope, then check the label
+- [SqlBaseParser.g4:102](https://github.com/apache/spark/blob/v4.2.1/sql/api/src/main/antlr4/org/apache/spark/sql/catalyst/parser/SqlBaseParser.g4#L102) — the `compoundStatement` alternatives, i.e. the definitive list of what may appear in a script body
 
 **Maps to topics:** I12
 
@@ -376,11 +376,11 @@ time, and for each row synthesises a fresh scope containing one local variable p
 
 **Anchor files:**
 
-- [SqlScriptingExecutionNode.scala:1068](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L1068) — `ForStatementExec`
-- [SqlScriptingExecutionNode.scala:1088](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L1088) — `cachedQueryResult()`: `toLocalIterator()`, evaluated once, on first use
-- [SqlScriptingExecutionNode.scala:1153](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L1153) — the per-row variable construction, and [:1173](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L1173) the `NoOpStatementExec` appended to the body
-- [SqlScriptingExecutionNode.scala:1234](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L1234) — `createExpressionFromValue`, which turns a Scala value back into a Catalyst expression, recursing through `Map` → `CreateMap`, `Row` → `CreateNamedStruct`, `Seq` → `CreateArray`
-- [SqlScriptingExecutionNode.scala:1220](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L1220) — `handleLeaveStatement`, which must call `exitScope()` explicitly because the normal exit point is skipped
+- [SqlScriptingExecutionNode.scala:1068](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L1068) — `ForStatementExec`
+- [SqlScriptingExecutionNode.scala:1088](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L1088) — `cachedQueryResult()`: `toLocalIterator()`, evaluated once, on first use
+- [SqlScriptingExecutionNode.scala:1153](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L1153) — the per-row variable construction, and [:1173](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L1173) the `NoOpStatementExec` appended to the body
+- [SqlScriptingExecutionNode.scala:1234](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L1234) — `createExpressionFromValue`, which turns a Scala value back into a Catalyst expression, recursing through `Map` → `CreateMap`, `Row` → `CreateNamedStruct`, `Seq` → `CreateArray`
+- [SqlScriptingExecutionNode.scala:1220](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L1220) — `handleLeaveStatement`, which must call `exitScope()` explicitly because the normal exit point is skipped
 
 **Maps to topics:** I12
 
@@ -407,10 +407,10 @@ it with a monotone state machine in the parser: `INIT` → `VARIABLE`/`CONDITION
 
 **Anchor files:**
 
-- [ParserUtils.scala:153](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/ParserUtils.scala#L153) — `CompoundBodyParsingContext` and its `transitionTo`
-- [AstBuilder.scala:338](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/AstBuilder.scala#L338) — `visitCompoundBodyImpl`, which drives the state machine while walking the block
-- [SqlBaseParser.g4:128](https://github.com/apache/spark/blob/v4.2.0/sql/api/src/main/antlr4/org/apache/spark/sql/catalyst/parser/SqlBaseParser.g4#L128) — `declareConditionStatement`; [:143](https://github.com/apache/spark/blob/v4.2.0/sql/api/src/main/antlr4/org/apache/spark/sql/catalyst/parser/SqlBaseParser.g4#L143) `declareHandlerStatement`
-- [SqlScriptingErrors.scala:66](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/errors/SqlScriptingErrors.scala#L66) — the errors this produces: `INVALID_VARIABLE_DECLARATION.{NOT_ALLOWED_IN_SCOPE, ONLY_AT_BEGINNING}`, `INVALID_ERROR_CONDITION_DECLARATION.NOT_AT_START_OF_COMPOUND_STATEMENT`, `INVALID_CURSOR_DECLARATION`, `INVALID_HANDLER_DECLARATION.WRONG_PLACE_OF_DECLARATION`
+- [ParserUtils.scala:153](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/ParserUtils.scala#L153) — `CompoundBodyParsingContext` and its `transitionTo`
+- [AstBuilder.scala:338](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/AstBuilder.scala#L338) — `visitCompoundBodyImpl`, which drives the state machine while walking the block
+- [SqlBaseParser.g4:128](https://github.com/apache/spark/blob/v4.2.1/sql/api/src/main/antlr4/org/apache/spark/sql/catalyst/parser/SqlBaseParser.g4#L128) — `declareConditionStatement`; [:143](https://github.com/apache/spark/blob/v4.2.1/sql/api/src/main/antlr4/org/apache/spark/sql/catalyst/parser/SqlBaseParser.g4#L143) `declareHandlerStatement`
+- [SqlScriptingErrors.scala:66](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/errors/SqlScriptingErrors.scala#L66) — the errors this produces: `INVALID_VARIABLE_DECLARATION.{NOT_ALLOWED_IN_SCOPE, ONLY_AT_BEGINNING}`, `INVALID_ERROR_CONDITION_DECLARATION.NOT_AT_START_OF_COMPOUND_STATEMENT`, `INVALID_CURSOR_DECLARATION`, `INVALID_HANDLER_DECLARATION.WRONG_PLACE_OF_DECLARATION`
 
 **Maps to topics:** I12
 
@@ -437,22 +437,22 @@ statement.
 
 **Anchor files:**
 
-- [SqlScriptingExecution.scala:239](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecution.scala#L239) — `handleException`, including the unhandled-condition rule
-- [SqlScriptingExecution.scala:146](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecution.scala#L146) — `getNextStatement`, where an exhausted handler frame is popped and its aftermath applied
-- [SqlScriptingExecution.scala:79](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecution.scala#L79) — `injectLeaveStatement`: descend to the current leaf and *replace* the next statement with a `LeaveStatementExec`
-- [SqlScriptingExecution.scala:95](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecution.scala#L95) — `interruptConditionalStatements`, the CONTINUE counterpart, with the three different "was the condition being evaluated?" flags it has to consult
-- [SqlScriptingExecutionContext.scala:495](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionContext.scala#L495) — `SqlScriptingExecutionScope.findHandler`, the four-step precedence
-- [SqlScriptingExecutionContext.scala:419](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionContext.scala#L419) — the frame-level search, and the `firstHandlerScopeLabel` bookkeeping that stops a handler catching its own exception
-- [SqlScriptingExecutionNode.scala:226](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L226) — `TriggerToExceptionHandlerMap`; [:1306](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L1306) `ExceptionHandlerExec`
-- [SqlScriptingInterpreter.scala:83](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingInterpreter.scala#L83) — where the map is built, and where duplicate handlers for the same condition or SQLSTATE are rejected
-- [AstBuilder.scala:298](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/AstBuilder.scala#L298) — `visitDeclareHandlerStatementImpl`, including the `CONTINUE` feature gate
+- [SqlScriptingExecution.scala:239](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecution.scala#L239) — `handleException`, including the unhandled-condition rule
+- [SqlScriptingExecution.scala:146](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecution.scala#L146) — `getNextStatement`, where an exhausted handler frame is popped and its aftermath applied
+- [SqlScriptingExecution.scala:79](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecution.scala#L79) — `injectLeaveStatement`: descend to the current leaf and *replace* the next statement with a `LeaveStatementExec`
+- [SqlScriptingExecution.scala:95](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecution.scala#L95) — `interruptConditionalStatements`, the CONTINUE counterpart, with the three different "was the condition being evaluated?" flags it has to consult
+- [SqlScriptingExecutionContext.scala:495](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionContext.scala#L495) — `SqlScriptingExecutionScope.findHandler`, the four-step precedence
+- [SqlScriptingExecutionContext.scala:419](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionContext.scala#L419) — the frame-level search, and the `firstHandlerScopeLabel` bookkeeping that stops a handler catching its own exception
+- [SqlScriptingExecutionNode.scala:226](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L226) — `TriggerToExceptionHandlerMap`; [:1306](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L1306) `ExceptionHandlerExec`
+- [SqlScriptingInterpreter.scala:83](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingInterpreter.scala#L83) — where the map is built, and where duplicate handlers for the same condition or SQLSTATE are rejected
+- [AstBuilder.scala:298](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/AstBuilder.scala#L298) — `visitDeclareHandlerStatementImpl`, including the `CONTINUE` feature gate
 
 **Configs:** `spark.sql.scripting.continueHandlerEnabled` (**false** by default — `CONTINUE HANDLER`
 raises `UNSUPPORTED_FEATURE.CONTINUE_EXCEPTION_HANDLER` unless you turn it on)
 
 **Maps to topics:** *(none)* → proposes **I31**
 
-**Handler selection, in order** ([SqlScriptingExecutionContext.scala:495](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionContext.scala#L495)):
+**Handler selection, in order** ([SqlScriptingExecutionContext.scala:495](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionContext.scala#L495)):
 
 1. a handler for the exact error condition (`DIVIDE_BY_ZERO`);
 2. failing that, and only if the condition has a subclass, a handler for its **main class**
@@ -465,7 +465,7 @@ Scopes are searched innermost-first within the frame, then outward through frame
 
 !!! warning "An unhandled `02` condition does not fail the script — it is swallowed"
 
-    [SqlScriptingExecution.scala:256](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecution.scala#L256):
+    [SqlScriptingExecution.scala:256](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecution.scala#L256):
     when no handler matches, Spark checks the SQLSTATE. Class `02` ("no data") is a *completion*
     condition per the SQL standard, so execution simply continues past the statement that raised it.
     Everything else is resignalled — rethrown — and kills the script.
@@ -486,35 +486,35 @@ Scopes are searched innermost-first within the frame, then outward through frame
 !!! info "What may appear in a handler's trigger list, and when it is validated"
 
     Three rules, all enforced in the parser
-    ([AstBuilder.scala:212](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/AstBuilder.scala#L212)):
+    ([AstBuilder.scala:212](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/AstBuilder.scala#L212)):
 
     - **`SQLEXCEPTION` and `NOT FOUND` cannot be combined with anything else.** Either one in a
       trigger list containing any named condition or SQLSTATE raises
       `INVALID_HANDLER_DECLARATION.INVALID_CONDITION_COMBINATION`.
     - **A user SQLSTATE must be exactly five alphanumerics and may not start `00`, `01` or `XX`**
-      ([:202](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/AstBuilder.scala#L202)) — success, warning, and internal-error classes are reserved. A bare
+      ([:202](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/AstBuilder.scala#L202)) — success, warning, and internal-error classes are reserved. A bare
       `DECLARE c CONDITION` with no `FOR SQLSTATE` defaults to **`45000`**.
     - **Condition names are `^[A-Za-z0-9_]+$` and upper-cased**
-      ([:271](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/AstBuilder.scala#L271)), so a user condition can never contain a dot — which is
+      ([:271](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/AstBuilder.scala#L271)), so a user condition can never contain a dot — which is
       what makes the two-stage name check below unambiguous.
 
     Name validation happens in **two** places. A *dotted* name is checked immediately against the
     built-in error classes, since it cannot be user-declared. An *undotted* name is deferred to
-    compound-body assembly ([:358](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/AstBuilder.scala#L358)), where it is accepted if it is either a
+    compound-body assembly ([:358](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/AstBuilder.scala#L358)), where it is accepted if it is either a
     built-in class or a condition declared in scope; otherwise
     `INVALID_HANDLER_DECLARATION.CONDITION_NOT_FOUND`. A misspelled condition name is therefore a
     parse error, not a handler that silently never fires.
 
 !!! info "Declared conditions are scoped, and the declaration order is load-bearing"
 
-    `SqlScriptingConditionContext` ([ParserUtils.scala:485](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/ParserUtils.scala#L485))
+    `SqlScriptingConditionContext` ([ParserUtils.scala:485](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/ParserUtils.scala#L485))
     is a parse-time map of condition name → SQLSTATE, added to as declarations are seen and
-    **removed** when the block finishes ([AstBuilder.scala:393](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/AstBuilder.scala#L393)),
+    **removed** when the block finishes ([AstBuilder.scala:393](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/AstBuilder.scala#L393)),
     so a condition declared in an inner block is invisible outside it; a redeclaration in the same
     scope raises `DUPLICATE_CONDITION_IN_SCOPE`.
 
     This is why the declaration-ordering state machine matters: the comment at
-    [AstBuilder.scala:353](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/AstBuilder.scala#L353)
+    [AstBuilder.scala:353](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/AstBuilder.scala#L353)
     — "All conditions are already visited when we encounter a handler" — is the invariant that lets
     a handler's condition names be resolved against declarations in a single forward pass. Ordering
     is a correctness requirement, not style.
@@ -528,7 +528,7 @@ Scopes are searched innermost-first within the frame, then outward through frame
     Distinguishing "failed in the condition" from "failed in the body" needs three different flags,
     because each construct tracks it differently: `SimpleCaseStatementExec.hasStartedCaseVariableEvaluation`,
     `ForStatementExec.hasStartedQueryEvaluation`, and for the rest, `SingleStatementExec.isExecuted`
-    ([SqlScriptingExecution.scala:110](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecution.scala#L110)).
+    ([SqlScriptingExecution.scala:110](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecution.scala#L110)).
 
 ## Cursors — DECLARE, OPEN, FETCH, CLOSE and the snapshot taken at OPEN
 
@@ -544,18 +544,18 @@ same way `DECLARE VARIABLE` is.
 
 **Anchor files:**
 
-- [CursorState.scala:28](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/CursorState.scala#L28) — the state machine: `CursorDeclared` → `CursorOpened(iterator, schema)` → `CursorFetching(…)` → `CursorClosed`
-- [SqlBaseParser.g4:357](https://github.com/apache/spark/blob/v4.2.0/sql/api/src/main/antlr4/org/apache/spark/sql/catalyst/parser/SqlBaseParser.g4#L357) — the four statements, including `OPEN … USING (…)` and `FETCH [NEXT] [FROM] c INTO v1, v2`
-- [AstBuilder.scala:7192](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/AstBuilder.scala#L7192) — the cursor feature gate, repeated at each of the four visit methods
-- [CursorReference.scala:33](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/CursorReference.scala#L33) — `CursorDefinition` (name + **unparsed query text**), [:45](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/CursorReference.scala#L43) `UnresolvedCursor`, [:68](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/CursorReference.scala#L68) `CursorReference`
-- [ResolveCursors.scala:46](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/ResolveCursors.scala#L46) — `resolveCursor`: split a qualified `label.cursor`, normalise both halves by `spark.sql.caseSensitive`, then look up through the extension API. Wired in at [Analyzer.scala:582](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/Analyzer.scala#L582)
-- [ResolveFetchCursor.scala:59](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/ResolveFetchCursor.scala#L59) — `resolveAndValidateTargetVariables`, and [:45](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/ResolveFetchCursor.scala#L45) `checkForDuplicateVariables`
-- [ParameterizedQueryExecutor.scala:34](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/command/v2/ParameterizedQueryExecutor.scala#L34) — the binding trait shared with `EXECUTE IMMEDIATE`
-- [v2ResolutionPlans.scala:317](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/v2ResolutionPlans.scala#L317) — `FakeLocalCatalog`, whose `name()` is `"local"` (`FakeSystemCatalog` at [:309](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/v2ResolutionPlans.scala#L309) is `"system"`) — the sentinel that tells every write path which variable manager owns the name
-- [OpenCursorExec.scala:55](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/command/v2/OpenCursorExec.scala#L55) — parse the stored text, bind `USING` parameters, then `executedPlan.executeToIterator()`
-- [FetchCursorExec.scala:49](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/command/v2/FetchCursorExec.scala#L49) — one row per call, ANSI store-assignment casts, and the multi-column-into-one-struct special case at [:222](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/command/v2/FetchCursorExec.scala#L222)
-- [SqlScriptingExecutionContext.scala:223](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionContext.scala#L223) — `updateCursorState`, which must find the *frame* owning the cursor before mutating it
-- [SqlScriptingExecutionContextExtension.scala:120](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/catalog/SqlScriptingExecutionContextExtension.scala#L120) — the two-method interface catalyst uses to look cursors up without depending on sql/core
+- [CursorState.scala:28](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/CursorState.scala#L28) — the state machine: `CursorDeclared` → `CursorOpened(iterator, schema)` → `CursorFetching(…)` → `CursorClosed`
+- [SqlBaseParser.g4:357](https://github.com/apache/spark/blob/v4.2.1/sql/api/src/main/antlr4/org/apache/spark/sql/catalyst/parser/SqlBaseParser.g4#L357) — the four statements, including `OPEN … USING (…)` and `FETCH [NEXT] [FROM] c INTO v1, v2`
+- [AstBuilder.scala:7187](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/parser/AstBuilder.scala#L7187) — the cursor feature gate, repeated at each of the four visit methods
+- [CursorReference.scala:33](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/CursorReference.scala#L33) — `CursorDefinition` (name + **unparsed query text**), [:45](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/CursorReference.scala#L43) `UnresolvedCursor`, [:68](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/expressions/CursorReference.scala#L68) `CursorReference`
+- [ResolveCursors.scala:46](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/ResolveCursors.scala#L46) — `resolveCursor`: split a qualified `label.cursor`, normalise both halves by `spark.sql.caseSensitive`, then look up through the extension API. Wired in at [Analyzer.scala:613](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/Analyzer.scala#L613)
+- [ResolveFetchCursor.scala:59](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/ResolveFetchCursor.scala#L59) — `resolveAndValidateTargetVariables`, and [:45](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/ResolveFetchCursor.scala#L45) `checkForDuplicateVariables`
+- [ParameterizedQueryExecutor.scala:34](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/command/v2/ParameterizedQueryExecutor.scala#L34) — the binding trait shared with `EXECUTE IMMEDIATE`
+- [v2ResolutionPlans.scala:317](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/v2ResolutionPlans.scala#L317) — `FakeLocalCatalog`, whose `name()` is `"local"` (`FakeSystemCatalog` at [:309](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/analysis/v2ResolutionPlans.scala#L309) is `"system"`) — the sentinel that tells every write path which variable manager owns the name
+- [OpenCursorExec.scala:55](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/command/v2/OpenCursorExec.scala#L55) — parse the stored text, bind `USING` parameters, then `executedPlan.executeToIterator()`
+- [FetchCursorExec.scala:49](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/command/v2/FetchCursorExec.scala#L49) — one row per call, ANSI store-assignment casts, and the multi-column-into-one-struct special case at [:222](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/command/v2/FetchCursorExec.scala#L222)
+- [SqlScriptingExecutionContext.scala:223](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionContext.scala#L223) — `updateCursorState`, which must find the *frame* owning the cursor before mutating it
+- [SqlScriptingExecutionContextExtension.scala:27](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/catalog/SqlScriptingExecutionContextExtension.scala#L27) — the two-method interface catalyst uses to look cursors up without depending on sql/core
 
 **Configs:** `spark.sql.scripting.cursorEnabled` (**false**), `spark.sql.caseSensitive`
 
@@ -564,7 +564,7 @@ same way `DECLARE VARIABLE` is.
 !!! warning "The snapshot is taken at OPEN, and OPEN is where the job starts"
 
     `OpenCursorExec` calls `executeToIterator()` — not merely `executedPlan` — and the comment at
-    [OpenCursorExec.scala:36](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/command/v2/OpenCursorExec.scala#L36)
+    [OpenCursorExec.scala:36](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/command/v2/OpenCursorExec.scala#L36)
     says why: this is the only point at which Spark performs file discovery and captures the table
     snapshot. So `OPEN` does real work and fixes what will be read; a table modified between `OPEN`
     and the last `FETCH` does not affect the cursor. All cursors behave as `INSENSITIVE` in 4.2.0
@@ -611,7 +611,7 @@ same way `DECLARE VARIABLE` is.
 
     `OpenCursorExec` mixes in `ParameterizedQueryExecutor`, whose `executeParameterizedQuery`
     binds the `USING` arguments and then calls the public
-    [`SparkSession.sql`](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/command/v2/ParameterizedQueryExecutor.scala#L63)
+    [`SparkSession.sql`](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/command/v2/ParameterizedQueryExecutor.scala#L63)
     on the stored cursor text, taking `queryExecution.analyzed`. The same trait serves
     `EXECUTE IMMEDIATE`, which is what makes parameter binding identical between the two — and it
     means the cursor query is parsed under whatever configs are live at `OPEN`, not at `DECLARE`.
@@ -638,11 +638,11 @@ script rather than bound once at the top.
 
 **Anchor files:**
 
-- [SqlBaseParser.g4:102](https://github.com/apache/spark/blob/v4.2.0/sql/api/src/main/antlr4/org/apache/spark/sql/catalyst/parser/SqlBaseParser.g4#L102) — the `compoundStatement` alternatives
-- [SqlBaseParser.g4:118](https://github.com/apache/spark/blob/v4.2.0/sql/api/src/main/antlr4/org/apache/spark/sql/catalyst/parser/SqlBaseParser.g4#L118) — `setStatementInsideSqlScript`: `SET <assignments>` and `SET (a, b) = (SELECT …)`, both variable assignment
-- [SqlBaseParser.g4:185](https://github.com/apache/spark/blob/v4.2.0/sql/api/src/main/antlr4/org/apache/spark/sql/catalyst/parser/SqlBaseParser.g4#L185) — `singleStatement`, the *only* rule besides `EXPLAIN` that reaches `setResetStatement`
-- [SqlScriptingExecutionNode.scala:174](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L174) — `preparedPlan`: every `SingleStatementExec` wraps its plan in `NameParameterizedQuery(parsedPlan, args)` when `args` is non-empty, so the same parameter map is re-applied per statement
-- [SqlScriptingInterpreter.scala:50](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingInterpreter.scala#L50) — `args` is threaded through every `transformTreeIntoExecutable` case, including loop conditions and `FOR` queries
+- [SqlBaseParser.g4:102](https://github.com/apache/spark/blob/v4.2.1/sql/api/src/main/antlr4/org/apache/spark/sql/catalyst/parser/SqlBaseParser.g4#L102) — the `compoundStatement` alternatives
+- [SqlBaseParser.g4:118](https://github.com/apache/spark/blob/v4.2.1/sql/api/src/main/antlr4/org/apache/spark/sql/catalyst/parser/SqlBaseParser.g4#L118) — `setStatementInsideSqlScript`: `SET <assignments>` and `SET (a, b) = (SELECT …)`, both variable assignment
+- [SqlBaseParser.g4:185](https://github.com/apache/spark/blob/v4.2.1/sql/api/src/main/antlr4/org/apache/spark/sql/catalyst/parser/SqlBaseParser.g4#L185) — `singleStatement`, the *only* rule besides `EXPLAIN` that reaches `setResetStatement`
+- [SqlScriptingExecutionNode.scala:174](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L174) — `preparedPlan`: every `SingleStatementExec` wraps its plan in `NameParameterizedQuery(parsedPlan, args)` when `args` is non-empty, so the same parameter map is re-applied per statement
+- [SqlScriptingInterpreter.scala:50](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingInterpreter.scala#L50) — `args` is threaded through every `transformTreeIntoExecutable` case, including loop conditions and `FOR` queries
 
 **Maps to topics:** I12
 
@@ -664,7 +664,7 @@ script rather than bound once at the top.
     `SingleStatementExec` re-wraps its own plan in a `NameParameterizedQuery`. So `:d` is usable in
     any statement of the script, including a `WHILE` condition or a `FOR` query — not just the first.
     Positional (`?`) parameters are rejected outright for scripts at
-    [SparkSession.scala:547](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/SparkSession.scala#L547)
+    [SparkSession.scala:550](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/SparkSession.scala#L550)
     with `UNSUPPORTED_FEATURE.SQL_SCRIPTING_WITH_POSITIONAL_PARAMETERS`, because there is no
     sensible way to distribute one positional list across many statements.
 
@@ -676,10 +676,10 @@ statement is planned separately.
 
 **Anchor files:**
 
-- [SqlScriptingErrors.scala:33](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/errors/SqlScriptingErrors.scala#L33) — the 25-error catalogue: label rules, variable-declaration placement, condition/handler declaration rules, duplicate handlers, and the three unsupported-feature gates
-- [SqlScriptingException.scala:25](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/exceptions/SqlScriptingException.scala#L25) — the `{LINE:n} ` prefix, built from `Origin.line`
-- [SqlScriptingExecutionNode.scala:187](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L187) — `getText`, which slices the original SQL text out of the `Origin` for error messages
-- [SQLConf.scala:4947](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/internal/SQLConf.scala#L4947) — the three gates, side by side
+- [SqlScriptingErrors.scala:33](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/errors/SqlScriptingErrors.scala#L33) — the 25-error catalogue: label rules, variable-declaration placement, condition/handler declaration rules, duplicate handlers, and the three unsupported-feature gates
+- [SqlScriptingException.scala:50](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/exceptions/SqlScriptingException.scala#L50) — the `{LINE:n} ` prefix, built from `Origin.line`
+- [SqlScriptingExecutionNode.scala:187](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionNode.scala#L187) — `getText`, which slices the original SQL text out of the `Origin` for error messages
+- [SQLConf.scala:4953](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/internal/SQLConf.scala#L4953) — the three gates, side by side
 
 **Maps to topics:** I12
 
@@ -699,13 +699,13 @@ is a deliberate limitation in the 4.2.0 source, not an accident.
 
 **Anchor files:**
 
-- [SqlScriptingExecutionContext.scala:270](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionContext.scala#L270) — a `TODO` for stored procedures, and [:296](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionContext.scala#L296) a scaladoc referencing a `SQL_STORED_PROCEDURE` frame type that the enum at [:283](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionContext.scala#L283) does not define
-- [StringUtils.scala:261](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/util/StringUtils.scala#L261) — `isSqlScript`, which already recognises a `CREATE PROCEDURE … BEGIN … END` body
-- [StringUtils.scala:285](https://github.com/apache/spark/blob/v4.2.0/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/util/StringUtils.scala#L285) — `splitSemiColonWithIndex(line, enableSqlScripting)`, whose scripting branch returns the whole input unsplit
-- [SparkSQLCLIDriver.scala:619](https://github.com/apache/spark/blob/v4.2.0/sql/hive-thriftserver/src/main/scala/org/apache/spark/sql/hive/thriftserver/SparkSQLCLIDriver.scala#L619) — the only caller, passing `enableSqlScripting = false`
-- [SparkSession.scala:547](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/SparkSession.scala#L547) — positional parameters are rejected for scripts; [:600](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/SparkSession.scala#L600) named parameters are passed through as `args` to the interpreter; [:696](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/classic/SparkSession.scala#L696) `EXECUTE IMMEDIATE` of a script is rejected outright
-- [ResolveExecuteImmediate.scala:205](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/catalyst/analysis/ResolveExecuteImmediate.scala#L205) — `EXECUTE IMMEDIATE` *inside* a script runs under a context manager that keeps the script's variable manager, so the executed statement can still see local variables
-- [SparkConnectPlanner.scala:3189](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/planner/SparkConnectPlanner.scala#L3189) — Connect's SQL command calls the classic `session.sql`, so scripting works over Connect unchanged
+- [SqlScriptingExecutionContext.scala:270](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionContext.scala#L270) — a `TODO` for stored procedures, and [:296](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionContext.scala#L296) a scaladoc referencing a `SQL_STORED_PROCEDURE` frame type that the enum at [:283](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/scripting/SqlScriptingExecutionContext.scala#L283) does not define
+- [StringUtils.scala:261](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/util/StringUtils.scala#L261) — `isSqlScript`, which already recognises a `CREATE PROCEDURE … BEGIN … END` body
+- [StringUtils.scala:285](https://github.com/apache/spark/blob/v4.2.1/sql/catalyst/src/main/scala/org/apache/spark/sql/catalyst/util/StringUtils.scala#L285) — `splitSemiColonWithIndex(line, enableSqlScripting)`, whose scripting branch returns the whole input unsplit
+- [SparkSQLCLIDriver.scala:619](https://github.com/apache/spark/blob/v4.2.1/sql/hive-thriftserver/src/main/scala/org/apache/spark/sql/hive/thriftserver/SparkSQLCLIDriver.scala#L619) — the only caller, passing `enableSqlScripting = false`
+- [SparkSession.scala:550](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/SparkSession.scala#L550) — positional parameters are rejected for scripts; [:603](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/SparkSession.scala#L603) named parameters are passed through as `args` to the interpreter; [:699](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/classic/SparkSession.scala#L699) `EXECUTE IMMEDIATE` of a script is rejected outright
+- [ResolveExecuteImmediate.scala:205](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/catalyst/analysis/ResolveExecuteImmediate.scala#L205) — `EXECUTE IMMEDIATE` *inside* a script runs under a context manager that keeps the script's variable manager, so the executed statement can still see local variables
+- [SparkConnectPlanner.scala:3191](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/planner/SparkConnectPlanner.scala#L3191) — Connect's SQL command calls the classic `session.sql`, so scripting works over Connect unchanged
 
 **Maps to topics:** I12, E9
 

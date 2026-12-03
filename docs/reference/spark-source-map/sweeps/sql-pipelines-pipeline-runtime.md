@@ -1,6 +1,6 @@
 ---
 subsystem: sql/pipelines
-spark_version: "4.2.0"
+spark_version: "4.2.1"
 swept_at: 2026-08-07
 group: pipeline-runtime
 all_groups: [graph, autocdc, pipeline-runtime]
@@ -83,9 +83,9 @@ flowchart LR
 
 **Anchor files:**
 
-- [GraphStates.scala:20](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/common/GraphStates.scala#L20) — `FlowStatus`: `QUEUED`, `STARTING`, `RUNNING`, `COMPLETED`, `FAILED`, `SKIPPED`, `STOPPED`, `PLANNING`, `EXCLUDED`, `IDLE`
-- [GraphStates.scala:52](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/common/GraphStates.scala#L52) — `RunState`: `RUNNING`, `COMPLETED`, `FAILED`, `CANCELED`
-- [GraphStates.scala:69](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/common/GraphStates.scala#L69) — `DatasetType`: `MATERIALIZED_VIEW`, `STREAMING_TABLE`
+- [GraphStates.scala:20](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/common/GraphStates.scala#L20) — `FlowStatus`: `QUEUED`, `STARTING`, `RUNNING`, `COMPLETED`, `FAILED`, `SKIPPED`, `STOPPED`, `PLANNING`, `EXCLUDED`, `IDLE`
+- [GraphStates.scala:52](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/common/GraphStates.scala#L52) — `RunState`: `RUNNING`, `COMPLETED`, `FAILED`, `CANCELED`
+- [GraphStates.scala:69](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/common/GraphStates.scala#L69) — `DatasetType`: `MATERIALIZED_VIEW`, `STREAMING_TABLE`
 - The executor's own state type is **different** — `TriggeredGraphExecution.StreamState`, eight values, in the [graph group](sql-pipelines-graph.md)
 
 !!! warning "There are two flow-state enums and they do not agree"
@@ -100,13 +100,13 @@ flowchart LR
 !!! warning "Half of `RunState` is never emitted"
 
     Grepping the whole non-test tree for `RunProgress(...)` producers finds exactly two:
-    [PipelineExecution.scala:79](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/PipelineExecution.scala#L79)
-    (`FAILED`) and [:106](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/PipelineExecution.scala#L106)
+    [PipelineExecution.scala:79](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/PipelineExecution.scala#L79)
+    (`FAILED`) and [:106](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/PipelineExecution.scala#L106)
     (`terminationReason.terminalState`, which every `RunTerminationReason` implements as `COMPLETED`
     or `FAILED`). **`RunState.RUNNING` and `RunState.CANCELED` have no producer at 4.2.0.** Two
     consequences: a client never receives a "run started" event, only a terminal one; and the
     `RunProgress(CANCELED)` branch at
-    [PipelinesHandler.scala:539](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L539)
+    [PipelinesHandler.scala:540](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L540)
     — which the [connect sweep](sql-connect-declarative-pipelines.md) recorded as "throws
     immediately" — is currently unreachable.
 
@@ -123,8 +123,8 @@ rule that decides which pipeline events survive under load.
 
 **Anchor files:**
 
-- [GraphStates.scala:46](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/common/GraphStates.scala#L46) — `isTerminal` = `COMPLETED | FAILED | SKIPPED | STOPPED`
-- [PipelineEventSender.scala:99](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelineEventSender.scala#L99) — **the only caller in the entire source tree**, inside `shouldEnqueueEvent`
+- [GraphStates.scala:46](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/common/GraphStates.scala#L46) — `isTerminal` = `COMPLETED | FAILED | SKIPPED | STOPPED`
+- [PipelineEventSender.scala:99](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelineEventSender.scala#L99) — **the only caller in the entire source tree**, inside `shouldEnqueueEvent`
 
 !!! warning "`EXCLUDED` and `IDLE` are droppable events, despite being terminal to the executor"
 
@@ -153,11 +153,11 @@ payload, and an optional throwable.
 
 **Anchor files:**
 
-- [PipelineEvent.scala:34](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/PipelineEvent.scala#L34) — the case class
-- [PipelineEvent.scala:43](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/PipelineEvent.scala#L43) — `messageWithError`, walking the full `getCause` chain and joining every message
-- [PipelineEvent.scala:65](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/PipelineEvent.scala#L65) — `PipelineEventOrigin`: `datasetName`, `flowName`, `sourceCodeLocation` (a `QueryOrigin`)
-- [PipelineEvent.scala:72](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/PipelineEvent.scala#L72) — `EventDetails` is a sealed trait with exactly two cases: `FlowProgress(status)` and `RunProgress(state)`
-- [PipelineEvent.scala:81](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/PipelineEvent.scala#L81) — `EventLevel`: `INFO`, `WARN`, `ERROR`
+- [PipelineEvent.scala:34](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/PipelineEvent.scala#L34) — the case class
+- [PipelineEvent.scala:43](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/PipelineEvent.scala#L43) — `messageWithError`, walking the full `getCause` chain and joining every message
+- [PipelineEvent.scala:65](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/PipelineEvent.scala#L65) — `PipelineEventOrigin`: `datasetName`, `flowName`, `sourceCodeLocation` (a `QueryOrigin`)
+- [PipelineEvent.scala:72](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/PipelineEvent.scala#L72) — `EventDetails` is a sealed trait with exactly two cases: `FlowProgress(status)` and `RunProgress(state)`
+- [PipelineEvent.scala:81](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/PipelineEvent.scala#L81) — `EventLevel`: `INFO`, `WARN`, `ERROR`
 
 !!! warning "`origin.datasetName` is never populated"
 
@@ -189,9 +189,9 @@ UUID and a timestamp.
 
 **Anchor files:**
 
-- [ConstructPipelineEvent.scala:34](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/ConstructPipelineEvent.scala#L34) — the `apply`
-- [ConstructPipelineEvent.scala:42](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/ConstructPipelineEvent.scala#L42) — `UUID.randomUUID()` per event, and `Timestamp.from(Instant.now())`
-- [ConstructPipelineEvent.scala:47](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/ConstructPipelineEvent.scala#L47) — `eventTimestamp` overrides the clock when supplied (used by tests)
+- [ConstructPipelineEvent.scala:34](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/ConstructPipelineEvent.scala#L34) — the `apply`
+- [ConstructPipelineEvent.scala:42](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/ConstructPipelineEvent.scala#L42) — `UUID.randomUUID()` per event, and `Timestamp.from(Instant.now())`
+- [ConstructPipelineEvent.scala:47](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/ConstructPipelineEvent.scala#L47) — `eventTimestamp` overrides the clock when supplied (used by tests)
 
 !!! info "Event ids are random, not sequential — ordering is the timestamp's job"
 
@@ -212,16 +212,16 @@ it to the callback. Every method is `synchronized`.
 
 **Anchor files:**
 
-- [FlowProgressEventLogger.scala:41](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L41) — the class, constructed once per update in [PipelineUpdateContextImpl](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/PipelineUpdateContextImpl.scala#L48)
-- The eleven recorders: [recordQueued:59](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L59) · [recordPlanningForBatchFlow:77](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L77) · [recordStart:99](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L99) · [recordRunning:116](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L116) · [recordFailed:137](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L137) · [recordSkippedOnUpStreamFailure:167](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L167) · [recordSkipped:190](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L190) · [recordExcluded:210](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L210) · [recordStop:230](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L230) · [recordIdle:254](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L254) · [recordCompletion:279](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L279)
-- [FlowProgressEventLogger.scala:152](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L152) — the only level decision in the class: `recordFailed`'s `logAsWarn` flag picks `WARN` or `ERROR`. Everything else is hardcoded `INFO`, except `recordSkippedOnUpStreamFailure` which is always `WARN`
-- [FlowProgressEventLogger.scala:78](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L78) — `recordPlanningForBatchFlow` silently returns for a streaming flow, so **no `PLANNING` event is ever emitted for a streaming flow**
-- [FlowProgressEventLogger.scala:190](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L190) vs [:167](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L167) — two `SKIPPED` recorders with the *same* status but different levels and different meanings: "already processed, will not be rerun" (INFO) versus "skipped due to upstream failure" (WARN)
+- [FlowProgressEventLogger.scala:41](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L41) — the class, constructed once per update in [PipelineUpdateContextImpl](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/PipelineUpdateContextImpl.scala#L48)
+- The eleven recorders: [recordQueued:59](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L59) · [recordPlanningForBatchFlow:77](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L77) · [recordStart:99](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L99) · [recordRunning:116](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L116) · [recordFailed:137](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L137) · [recordSkippedOnUpStreamFailure:167](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L167) · [recordSkipped:190](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L190) · [recordExcluded:210](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L210) · [recordStop:230](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L230) · [recordIdle:254](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L254) · [recordCompletion:279](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L279)
+- [FlowProgressEventLogger.scala:152](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L152) — the only level decision in the class: `recordFailed`'s `logAsWarn` flag picks `WARN` or `ERROR`. Everything else is hardcoded `INFO`, except `recordSkippedOnUpStreamFailure` which is always `WARN`
+- [FlowProgressEventLogger.scala:78](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L78) — `recordPlanningForBatchFlow` silently returns for a streaming flow, so **no `PLANNING` event is ever emitted for a streaming flow**
+- [FlowProgressEventLogger.scala:190](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L190) vs [:167](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L167) — two `SKIPPED` recorders with the *same* status but different levels and different meanings: "already processed, will not be rerun" (INFO) versus "skipped due to upstream failure" (WARN)
 
 !!! warning "`runningFlows` and `knownIdleFlows` are written on every event and read by nothing"
 
-    Two `ConcurrentHashMap`s are declared at [:50](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L50)
-    and [:53](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L53),
+    Two `ConcurrentHashMap`s are declared at [:50](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L50)
+    and [:53](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L53),
     with careful scaladoc about what each value means, and are maintained by nearly every recorder —
     fourteen `put`/`remove` calls in total. **No method in the class, or anywhere in the tree, ever
     reads them.** They are the residue of the level-selection logic the class scaladoc still
@@ -229,7 +229,7 @@ it to the callback. Every method is `synchronized`.
 
 !!! warning "The class scaladoc describes a system that is not here"
 
-    The comment at [:29](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L29)
+    The comment at [:29](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/FlowProgressEventLogger.scala#L29)
     says the class "uses execution mode, flow name and previous flow statuses to infer the level at
     which an event is to be logged", and several method comments refer to **continuous execution
     mode** and to a **`METRICS` log level**. Neither exists at 4.2.0: `TriggeredGraphExecution` is
@@ -251,15 +251,15 @@ loop handles state, but the events come from here.
 
 **Anchor files:**
 
-- [StreamListener.scala:29](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/StreamListener.scala#L29) — the class, registered in [GraphExecution.start](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/GraphExecution.scala#L143)
-- [StreamListener.scala:39](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/StreamListener.scala#L39) — `onQueryStarted` → `recordRunning`
-- [StreamListener.scala:47](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/StreamListener.scala#L47) — `onQueryTerminated` → `recordCompletion`
-- [StreamListener.scala:56](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/StreamListener.scala#L56) — `getFlowFromStreamName`: the streaming query's **name** is parsed as a table identifier and looked up in the graph. That works because `StreamingTableWrite` sets `.queryName(displayName)`
+- [StreamListener.scala:29](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/StreamListener.scala#L29) — the class, registered in [GraphExecution.start](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/GraphExecution.scala#L143)
+- [StreamListener.scala:39](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/StreamListener.scala#L39) — `onQueryStarted` → `recordRunning`
+- [StreamListener.scala:47](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/StreamListener.scala#L47) — `onQueryTerminated` → `recordCompletion`
+- [StreamListener.scala:56](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/StreamListener.scala#L56) — `getFlowFromStreamName`: the streaming query's **name** is parsed as a table identifier and looked up in the graph. That works because `StreamingTableWrite` sets `.queryName(displayName)`
 
 !!! warning "A streaming query that dies is reported as COMPLETED"
 
     `QueryTerminatedEvent` carries `exception: Option[String]`
-    ([StreamingQueryListener.scala:281](https://github.com/apache/spark/blob/v4.2.0/sql/api/src/main/scala/org/apache/spark/sql/streaming/StreamingQueryListener.scala#L281)),
+    ([StreamingQueryListener.scala:281](https://github.com/apache/spark/blob/v4.2.1/sql/api/src/main/scala/org/apache/spark/sql/streaming/StreamingQueryListener.scala#L281)),
     and `onQueryTerminated` **never looks at it** — every termination, clean or not, calls
     `recordCompletion`, which emits `FlowProgress(COMPLETED)` at INFO.
 
@@ -274,7 +274,7 @@ loop handles state, but the events come from here.
 
     The listener is registered on the pipeline's `SparkSession`, which is the active session, so it
     receives events for *every* streaming query on that session. `onQueryTerminated` explicitly
-    handles this — the comment at [:48](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/StreamListener.scala#L48)
+    handles this — the comment at [:48](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/StreamListener.scala#L48)
     says "if the non-pipelines managed stream is started before flow execution started" and returns
     early when the run id is unknown. `onQueryStarted` has no such check: it calls
     `getFlowFromStreamName` unconditionally, which parses an arbitrary query name as a table
@@ -283,7 +283,7 @@ loop handles state, but the events come from here.
 
 !!! warning "`onQueryProgress` is empty — there are no metrics in the pipeline event stream"
 
-    [StreamListener.scala:45](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/StreamListener.scala#L45)
+    [StreamListener.scala:45](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging/StreamListener.scala#L45)
     is `= {}`. No `numInputRows`, no batch duration, no watermark, no sink progress reaches a
     pipeline client. The `FlowProgressEventLogger` scaladoc's references to "flow progress events
     with metrics" describe something that does not exist here. For streaming throughput you must go
@@ -302,10 +302,10 @@ loop handles state, but the events come from here.
 
 **Anchor files:**
 
-- [GraphStates.scala:69](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/common/GraphStates.scala#L69) — the trait
-- [elements.scala:142](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/elements.scala#L142) — `Table.datasetType`, from the **declared** `isStreamingTable` flag
-- [GraphElementTypeUtils.scala:28](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/GraphElementTypeUtils.scala#L28) — the other derivation, from the **resolved flows**: `flowsToTable.exists(f => f.df.isStreaming || f.once)`
-- [SchemaInferenceUtils.scala:70](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L70) — where the flow-derived version is used, purely to word an error message
+- [GraphStates.scala:69](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/common/GraphStates.scala#L69) — the trait
+- [elements.scala:142](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/elements.scala#L142) — `Table.datasetType`, from the **declared** `isStreamingTable` flag
+- [GraphElementTypeUtils.scala:28](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/GraphElementTypeUtils.scala#L28) — the other derivation, from the **resolved flows**: `flowsToTable.exists(f => f.df.isStreaming || f.once)`
+- [SchemaInferenceUtils.scala:70](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L70) — where the flow-derived version is used, purely to word an error message
 
 !!! info "Two derivations, and only one is authoritative"
 
@@ -333,13 +333,13 @@ the mechanism behind a pipeline picking up a new column without any DDL.
 
 **Anchor files:**
 
-- [SchemaInferenceUtils.scala:43](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L43) — the function, with the three-rule contract in its scaladoc
-- [SchemaInferenceUtils.scala:46](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L46) — no flows → the user schema, or an **empty** `StructType`
-- [SchemaInferenceUtils.scala:50](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L50) — a `require` that all flows share a destination: this is a per-table operation by construction
-- [SchemaInferenceUtils.scala:55](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L55) — the fold, wrapping any failure as `UNABLE_TO_INFER_PIPELINE_TABLE_SCHEMA` and reporting the two schemas that would not merge
-- [SchemaInferenceUtils.scala:90](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L90) — the user schema is merged **first argument**, so its per-field metadata (comments, masks) wins; failure is `USER_SPECIFIED_AND_INFERRED_SCHEMA_NOT_COMPATIBLE`
-- [elements.scala:189](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/elements.scala#L189) — the first consumer: a `VirtualTableInput` loads with this schema during analysis
-- [DataflowGraph.scala:174](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/DataflowGraph.scala#L174) — the second: `inferredSchema`, forced as the last step of graph validation
+- [SchemaInferenceUtils.scala:43](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L43) — the function, with the three-rule contract in its scaladoc
+- [SchemaInferenceUtils.scala:46](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L46) — no flows → the user schema, or an **empty** `StructType`
+- [SchemaInferenceUtils.scala:50](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L50) — a `require` that all flows share a destination: this is a per-table operation by construction
+- [SchemaInferenceUtils.scala:55](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L55) — the fold, wrapping any failure as `UNABLE_TO_INFER_PIPELINE_TABLE_SCHEMA` and reporting the two schemas that would not merge
+- [SchemaInferenceUtils.scala:90](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L90) — the user schema is merged **first argument**, so its per-field metadata (comments, masks) wins; failure is `USER_SPECIFIED_AND_INFERRED_SCHEMA_NOT_COMPATIBLE`
+- [elements.scala:189](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/elements.scala#L189) — the first consumer: a `VirtualTableInput` loads with this schema during analysis
+- [DataflowGraph.scala:174](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/DataflowGraph.scala#L174) — the second: `inferredSchema`, forced as the last step of graph validation
 
 !!! info "Multi-flow tables are exactly why this exists"
 
@@ -371,10 +371,10 @@ the mechanism behind a pipeline picking up a new column without any DDL.
 
 **Anchor files:**
 
-- [SchemaInferenceUtils.scala:117](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L117) — the function
-- [SchemaInferenceUtils.scala:121](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L121) — `getFieldMap`: `field.name -> field`, a **plain case-sensitive map**
-- Four kinds of change: [addColumn:129](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L129) · [deleteColumn:141](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L141) · [updateColumnType:153](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L153) / [updateColumnNullability:158](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L158) · [updateColumnComment:165](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L165)
-- [DatasetManager.scala:330](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/DatasetManager.scala#L330) — the sole call site, on a `targetSchema` that is a *merge* for an incremental streaming table and the *new schema outright* otherwise
+- [SchemaInferenceUtils.scala:117](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L117) — the function
+- [SchemaInferenceUtils.scala:121](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L121) — `getFieldMap`: `field.name -> field`, a **plain case-sensitive map**
+- Four kinds of change: [addColumn:129](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L129) · [deleteColumn:141](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L141) · [updateColumnType:153](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L153) / [updateColumnNullability:158](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L158) · [updateColumnComment:165](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L165)
+- [DatasetManager.scala:330](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/DatasetManager.scala#L330) — the sole call site, on a `targetSchema` that is a *merge* for an incremental streaming table and the *new schema outright* otherwise
 
 !!! warning "Column matching here is case-sensitive, unlike everywhere else in the subsystem"
 
@@ -396,7 +396,7 @@ the mechanism behind a pipeline picking up a new column without any DDL.
 
 !!! info "The scaladoc lists two change kinds; the body produces four"
 
-    The comment at [:106](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L106)
+    The comment at [:106](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L106)
     promises "1. New columns that need to be added, 2. Existing columns that need type updates".
     Deletions, nullability changes and comment changes are all produced too, and the deletion case is
     the consequential one.
@@ -414,8 +414,8 @@ depends on exactly what `StructType.merge` does.
 
 **Anchor files:**
 
-- [SchemaMergingUtils.scala:23](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaMergingUtils.scala#L23) — `StructType.merge(tableSchema, dataSchema).asInstanceOf[StructType]`
-- Callers: [SchemaInferenceUtils.scala:57](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L57), [:90](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L90), [DataflowGraph.scala:180](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/DataflowGraph.scala#L180), [DatasetManager.scala:325](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/DatasetManager.scala#L325)
+- [SchemaMergingUtils.scala:23](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaMergingUtils.scala#L23) — `StructType.merge(tableSchema, dataSchema).asInstanceOf[StructType]`
+- Callers: [SchemaInferenceUtils.scala:57](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L57), [:90](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SchemaInferenceUtils.scala#L90), [DataflowGraph.scala:180](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/DataflowGraph.scala#L180), [DatasetManager.scala:325](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/DatasetManager.scala#L325)
 
 !!! info "The merge semantics are Catalyst's, not pipelines'"
 
@@ -438,10 +438,10 @@ sharpest edge in this group given where it is used.
 
 **Anchor files:**
 
-- [SparkSessionUtils.scala:28](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SparkSessionUtils.scala#L28) — capture previous values via `conf.getOption`, set, and restore (or `unset`) in a `finally`
-- [FlowExecution.scala:222](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/FlowExecution.scala#L222) — the streaming call site, wrapping `startStream()`
-- [FlowExecution.scala:269](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/FlowExecution.scala#L269) — the batch call site, wrapping a block that **returns a `Future`**
-- [FlowExecution.scala:87](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/FlowExecution.scala#L87) — `protected def spark: SparkSession = updateContext.spark`
+- [SparkSessionUtils.scala:28](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/SparkSessionUtils.scala#L28) — capture previous values via `conf.getOption`, set, and restore (or `unset`) in a `finally`
+- [FlowExecution.scala:222](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/FlowExecution.scala#L222) — the streaming call site, wrapping `startStream()`
+- [FlowExecution.scala:269](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/FlowExecution.scala#L269) — the batch call site, wrapping a block that **returns a `Future`**
+- [FlowExecution.scala:87](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/FlowExecution.scala#L87) — `protected def spark: SparkSession = updateContext.spark`
 
 !!! warning "Execution-time confs are not isolated per flow, and the scaladoc says they are"
 
@@ -460,7 +460,7 @@ sharpest edge in this group given where it is used.
 
 !!! warning "For a batch flow the confs are restored before the write runs"
 
-    [BatchTableWrite.executeInternal](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/FlowExecution.scala#L268)
+    [BatchTableWrite.executeInternal](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/FlowExecution.scala#L268)
     calls `withSqlConf(...) { ...; Future { ...saveAsTable... } }`. The block returns as soon as the
     `Future` is *submitted*, so the `finally` restores the confs immediately — while the actual
     planning and write happen later, on a pool thread, with the session conf already reverted. Only
@@ -480,11 +480,11 @@ sharpest edge in this group given where it is used.
 
 **Anchor files:**
 
-- [BackoffStrategy.scala:23](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/BackoffStrategy.scala#L23) — the trait, one method: `waitDuration(numFailures)`
-- [BackoffStrategy.scala:34](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/BackoffStrategy.scala#L34) — the implementation, with the formula stated in its scaladoc
-- [BackoffStrategy.scala:54](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/BackoffStrategy.scala#L54) — `waitDuration`, short-circuiting to `0` when `stepSize <= 0` and to `maxTime` when `stepSize >= maxTime`
-- [BackoffStrategy.scala:62](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/BackoffStrategy.scala#L62) — the overflow guard: a `log2` comparison decides whether `2^(n-1) * stepSize` would exceed `maxTime` *before* computing it
-- [TriggeredGraphExecution.scala:71](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/TriggeredGraphExecution.scala#L71) — the only construction site, from `watchdogMaxRetryTimeInSeconds` and `watchdogMinRetryTimeInSeconds`
+- [BackoffStrategy.scala:23](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/BackoffStrategy.scala#L23) — the trait, one method: `waitDuration(numFailures)`
+- [BackoffStrategy.scala:34](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/BackoffStrategy.scala#L34) — the implementation, with the formula stated in its scaladoc
+- [BackoffStrategy.scala:54](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/BackoffStrategy.scala#L54) — `waitDuration`, short-circuiting to `0` when `stepSize <= 0` and to `maxTime` when `stepSize >= maxTime`
+- [BackoffStrategy.scala:64](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/BackoffStrategy.scala#L64) — the overflow guard: a `log2` comparison decides whether `2^(n-1) * stepSize` would exceed `maxTime` *before* computing it
+- [TriggeredGraphExecution.scala:71](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/TriggeredGraphExecution.scala#L71) — the only construction site, from `watchdogMaxRetryTimeInSeconds` and `watchdogMinRetryTimeInSeconds`
 
 !!! info "With the defaults, the retry budget expires long before the curve does"
 
@@ -508,10 +508,10 @@ DSv2 connector APIs need. Small, but it is the single place the subsystem crosse
 
 **Anchor files:**
 
-- [PipelinesCatalogUtils.scala:34](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/PipelinesCatalogUtils.scala#L34) — `resolveTableCatalog`
-- [PipelinesCatalogUtils.scala:41](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/PipelinesCatalogUtils.scala#L41) — a catalog plugin that is not a `TableCatalog` is `missingCatalogTablesAbilityError`
-- [PipelinesCatalogUtils.scala:45](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/PipelinesCatalogUtils.scala#L45) — a missing namespace is a `SparkException.internalError`, not a user error, because identifiers are qualified long before this point
-- Callers are all AutoCDC auxiliary-table work in the graph group: [FlowExecution.scala:406](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/FlowExecution.scala#L406), [:480](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/FlowExecution.scala#L480), [:507](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/FlowExecution.scala#L507)
+- [PipelinesCatalogUtils.scala:34](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/PipelinesCatalogUtils.scala#L34) — `resolveTableCatalog`
+- [PipelinesCatalogUtils.scala:41](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/PipelinesCatalogUtils.scala#L41) — a catalog plugin that is not a `TableCatalog` is `missingCatalogTablesAbilityError`
+- [PipelinesCatalogUtils.scala:45](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util/PipelinesCatalogUtils.scala#L45) — a missing namespace is a `SparkException.internalError`, not a user error, because identifiers are qualified long before this point
+- Callers are all AutoCDC auxiliary-table work in the graph group: [FlowExecution.scala:406](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/FlowExecution.scala#L406), [:480](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/FlowExecution.scala#L480), [:507](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/FlowExecution.scala#L507)
 
 !!! info "Only two namespace levels are ever produced"
 
@@ -532,9 +532,9 @@ DSv2 connector APIs need. Small, but it is the single place the subsystem crosse
 
 **Anchor files:**
 
-- [Language.scala:22](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/Language.scala#L22) — the two cases
-- [SqlGraphRegistrationContext.scala:678](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/SqlGraphRegistrationContext.scala#L678) — set to `Sql()` for every statement parsed from a `.sql` file
-- [PipelinesHandler.scala:512](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L512) — set to `Python()` for every flow defined over Connect
+- [Language.scala:22](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/Language.scala#L22) — the two cases
+- [SqlGraphRegistrationContext.scala:684](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph/SqlGraphRegistrationContext.scala#L684) — set to `Sql()` for every statement parsed from a `.sql` file
+- [PipelinesHandler.scala:513](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L513) — set to `Python()` for every flow defined over Connect
 
 !!! info "The Connect path is hardcoded to Python"
 

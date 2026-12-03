@@ -1,6 +1,6 @@
 ---
 subsystem: core
-spark_version: "4.2.0"
+spark_version: "4.2.1"
 swept_at: 2026-07-25
 group: submit-standalone
 all_groups: [rdd-layer, execution-engine, shuffle-memory, storage-serializer,
@@ -103,11 +103,11 @@ How an application gets from a `spark-submit` command line to running processes,
 
 **Anchor files:**
 
-- [SparkSubmit.scala:254](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L254) — the prefix dispatch
-- [SparkSubmit.scala:259](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L259) — `case m if m.startsWith("spark")` — matches bare `spark`, not only `spark://`
-- [SparkSubmit.scala:266](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L266) — no `--master` silently means `LOCAL`
-- [SparkSubmit.scala:1106](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L1106) — the cluster-manager bit constants
-- [Utils.scala:2915](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/util/Utils.scala#L2915) — `checkAndGetK8sMasterUrl` rewrites `k8s://host:port` to `k8s://https://host:port`
+- [SparkSubmit.scala:254](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L254) — the prefix dispatch
+- [SparkSubmit.scala:259](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L259) — `case m if m.startsWith("spark")` — matches bare `spark`, not only `spark://`
+- [SparkSubmit.scala:266](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L266) — no `--master` silently means `LOCAL`
+- [SparkSubmit.scala:1106](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L1106) — the cluster-manager bit constants
+- [Utils.scala:2915](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/util/Utils.scala#L2915) — `checkAndGetK8sMasterUrl` rewrites `k8s://host:port` to `k8s://https://host:port`
 
 **Configs:** `spark.master`, `spark.remote`
 
@@ -121,10 +121,10 @@ How an application gets from a `spark-submit` command line to running processes,
 
 **Anchor files:**
 
-- [SparkSubmit.scala:298](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L298) — the fail-fast match
-- [SparkSubmit.scala:299](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L299) — standalone + cluster + Python rejected; `:302` R; `:305` `(LOCAL, CLUSTER)`; `:307` shells
-- [SparkSubmit.scala:313](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L313) — Connect server in cluster mode allowed **only** under YARN
-- [SparkSubmit.scala:1068](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L1068) — `error(msg) = throw new SparkException(msg)`
+- [SparkSubmit.scala:298](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L298) — the fail-fast match
+- [SparkSubmit.scala:299](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L299) — standalone + cluster + Python rejected; `:302` R; `:305` `(LOCAL, CLUSTER)`; `:307` shells
+- [SparkSubmit.scala:313](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L313) — Connect server in cluster mode allowed **only** under YARN
+- [SparkSubmit.scala:1068](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L1068) — `error(msg) = throw new SparkException(msg)`
 
 **Maps to topics:** E2, B1
 
@@ -138,11 +138,11 @@ How an application gets from a `spark-submit` command line to running processes,
 
 **Anchor files:**
 
-- [SparkSubmitArguments.scala:94](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmitArguments.scala#L94) — the four-call constructor pipeline
-- [SparkSubmitArguments.scala:118](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmitArguments.scala#L118) — the `if (!contains(k))` guard that makes earlier sources win
-- [SparkSubmitArguments.scala:168](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmitArguments.scala#L168) — `spark-defaults.conf` gated on `propertiesFile == null || loadSparkDefaults`
-- [SparkSubmitArguments.scala:176](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmitArguments.scala#L176) — non-`spark.` keys dropped with a warning
-- [SparkSubmit.scala:867](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L867) — the final `setIfMissing` for `args.sparkProperties`
+- [SparkSubmitArguments.scala:94](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmitArguments.scala#L94) — the four-call constructor pipeline
+- [SparkSubmitArguments.scala:118](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmitArguments.scala#L118) — the `if (!contains(k))` guard that makes earlier sources win
+- [SparkSubmitArguments.scala:168](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmitArguments.scala#L168) — `spark-defaults.conf` gated on `propertiesFile == null || loadSparkDefaults`
+- [SparkSubmitArguments.scala:176](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmitArguments.scala#L176) — non-`spark.` keys dropped with a warning
+- [SparkSubmit.scala:867](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L867) — the final `setIfMissing` for `args.sparkProperties`
 
 !!! warning "`--conf` cannot override what the option table already set"
 
@@ -162,10 +162,10 @@ How an application gets from a `spark-submit` command line to running processes,
 
 **Anchor files:**
 
-- [SparkSubmit.scala:243](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L243) — the signature and documented 4-tuple
-- [SparkSubmit.scala:644](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L644) — the `OptionAssigner` table
-- [SparkSubmit.scala:750](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L750) — the bitmask application loop
-- [SparkSubmit.scala:384](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L384) — Kerberos block, explicitly skipped for standalone
+- [SparkSubmit.scala:243](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L243) — the signature and documented 4-tuple
+- [SparkSubmit.scala:644](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L644) — the `OptionAssigner` table
+- [SparkSubmit.scala:750](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L750) — the bitmask application loop
+- [SparkSubmit.scala:384](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L384) — Kerberos block, explicitly skipped for standalone
 
 **Maps to topics:** E2, B1
 
@@ -177,9 +177,9 @@ How an application gets from a `spark-submit` command line to running processes,
 
 **Anchor files:**
 
-- [SparkSubmit.scala:537](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L537) — reading `Main-Class` from the JAR manifest when `--class` is omitted
-- [SparkSubmit.scala:562](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L562) — Python client mode substitutes `PythonRunner`; `:621` R substitutes `RRunner`
-- [SparkSubmit.scala:818](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L818) — YARN cluster wrapper; `:838` Kubernetes
+- [SparkSubmit.scala:537](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L537) — reading `Main-Class` from the JAR manifest when `--class` is omitted
+- [SparkSubmit.scala:562](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L562) — Python client mode substitutes `PythonRunner`; `:621` R substitutes `RRunner`
+- [SparkSubmit.scala:818](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L818) — YARN cluster wrapper; `:838` Kubernetes
 
 **Maps to topics:** B1, E2
 
@@ -193,11 +193,11 @@ How an application gets from a `spark-submit` command line to running processes,
 
 **Anchor files:**
 
-- [SparkSubmit.scala:338](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L338) — resolution **skipped** for standalone cluster mode; the configs are forwarded so the driver resolves instead
-- [MavenUtils.scala:251](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/util/MavenUtils.scala#L251) — auto-exclusion of `scala-library` and every `org.apache.spark:spark-*`
-- [MavenUtils.scala:344](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/util/MavenUtils.scala#L344) — the default Ivy dir is `~/.ivy2.5.2`, **not** `~/.ivy2`
-- [MavenUtils.scala:355](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/util/MavenUtils.scala#L355) — `--repositories` becomes the default resolver
-- [MavenUtils.scala:539](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/util/MavenUtils.scala#L539) — `throw new RuntimeException(rr.getAllProblemMessages.toString)`
+- [SparkSubmit.scala:338](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L338) — resolution **skipped** for standalone cluster mode; the configs are forwarded so the driver resolves instead
+- [MavenUtils.scala:251](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/util/MavenUtils.scala#L251) — auto-exclusion of `scala-library` and every `org.apache.spark:spark-*`
+- [MavenUtils.scala:344](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/util/MavenUtils.scala#L344) — the default Ivy dir is `~/.ivy2.5.2`, **not** `~/.ivy2`
+- [MavenUtils.scala:355](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/util/MavenUtils.scala#L355) — `--repositories` becomes the default resolver
+- [MavenUtils.scala:539](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/util/MavenUtils.scala#L539) — `throw new RuntimeException(rr.getAllProblemMessages.toString)`
 
 !!! warning "Three ways a dependency silently isn't there"
 
@@ -215,9 +215,9 @@ How an application gets from a `spark-submit` command line to running processes,
 
 **Anchor files:**
 
-- [SparkSubmit.scala:409](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L409) — client-mode download block
-- [SparkSubmit.scala:707](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L707) — **there is no `spark.jars` assigner for YARN** — it uses `spark.yarn.dist.jars` exclusively
-- [DependencyUtils.scala:238](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/util/DependencyUtils.scala#L238) — `mergeFileLists` returns **null** on an empty merge
+- [SparkSubmit.scala:409](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L409) — client-mode download block
+- [SparkSubmit.scala:707](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L707) — **there is no `spark.jars` assigner for YARN** — it uses `spark.yarn.dist.jars` exclusively
+- [DependencyUtils.scala:238](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/util/DependencyUtils.scala#L238) — `mergeFileLists` returns **null** on an empty merge
 
 **Maps to topics:** E2
 
@@ -229,11 +229,11 @@ How an application gets from a `spark-submit` command line to running processes,
 
 **Anchor files:**
 
-- [SparkSubmit.scala:939](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L939) — `getSubmitClassLoader` and the child-first branch
-- [SparkSubmit.scala:1014](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L1014) — the `SparkApplication` test
-- [SparkApplication.scala:48](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkApplication.scala#L48) — `sys.props(k) = v`, the system-property leak
-- [SparkSubmit.scala:1020](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L1020) — `findCause` unwrapping reflection wrappers so users see their own exception
-- [SparkSubmit.scala:994](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L994) — targeted `ClassNotFoundException` hints for thriftserver and Connect
+- [SparkSubmit.scala:939](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L939) — `getSubmitClassLoader` and the child-first branch
+- [SparkSubmit.scala:1014](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L1014) — the `SparkApplication` test
+- [SparkApplication.scala:48](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkApplication.scala#L48) — `sys.props(k) = v`, the system-property leak
+- [SparkSubmit.scala:1020](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L1020) — `findCause` unwrapping reflection wrappers so users see their own exception
+- [SparkSubmit.scala:994](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L994) — targeted `ClassNotFoundException` hints for thriftserver and Connect
 
 !!! info "That system-property leak is why `SparkApplication` exists"
 
@@ -249,11 +249,11 @@ How an application gets from a `spark-submit` command line to running processes,
 
 **Anchor files:**
 
-- [SparkSubmit.scala:218](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L218) — the fallback catch and recursion
-- [SparkSubmitArguments.scala:103](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmitArguments.scala#L103) — client-side `useRest` defaults to **`"false"`**
-- [package.scala:2048](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/package.scala#L2048) — server-side `MASTER_REST_SERVER_ENABLED` defaults to **`true`**
-- [RestSubmissionClient.scala:372](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/rest/RestSubmissionClient.scala#L372) — only connection failures become `SubmitRestConnectionException`
-- [RestSubmissionClient.scala:428](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/rest/RestSubmissionClient.scala#L428) — the base URL is hardcoded `http://`; there is no HTTPS submission path
+- [SparkSubmit.scala:218](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L218) — the fallback catch and recursion
+- [SparkSubmitArguments.scala:103](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmitArguments.scala#L103) — client-side `useRest` defaults to **`"false"`**
+- [package.scala:2049](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/package.scala#L2049) — server-side `MASTER_REST_SERVER_ENABLED` defaults to **`true`**
+- [RestSubmissionClient.scala:372](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/rest/RestSubmissionClient.scala#L372) — only connection failures become `SubmitRestConnectionException`
+- [RestSubmissionClient.scala:428](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/rest/RestSubmissionClient.scala#L428) — the base URL is hardcoded `http://`; there is no HTTPS submission path
 
 !!! warning "One config key, two different defaults"
 
@@ -273,11 +273,11 @@ How an application gets from a `spark-submit` command line to running processes,
 
 **Anchor files:**
 
-- [Client.scala:189](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/Client.scala#L189) — `if (!waitAppCompletion) { … System.exit(0) }`
-- [Client.scala:76](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/Client.scala#L76) — reads `sys.props` **before** the SparkConf
-- [SparkSubmit.scala:1030](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L1030) — `var exitCode: Int = 1`, the pessimistic default
-- [SparkSubmit.scala:1039](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L1039) — only a `SparkUserAppException` sets a specific code
-- [SparkExitCode.scala:49](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/util/SparkExitCode.scala#L49) — `CLASS_NOT_FOUND = 101`
+- [Client.scala:189](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/Client.scala#L189) — `if (!waitAppCompletion) { … System.exit(0) }`
+- [Client.scala:76](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/Client.scala#L76) — reads `sys.props` **before** the SparkConf
+- [SparkSubmit.scala:1030](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L1030) — `var exitCode: Int = 1`, the pessimistic default
+- [SparkSubmit.scala:1039](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/SparkSubmit.scala#L1039) — only a `SparkUserAppException` sets a specific code
+- [SparkExitCode.scala:49](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/util/SparkExitCode.scala#L49) — `CLASS_NOT_FOUND = 101`
 
 !!! warning "In cluster mode, exit code 0 means 'accepted', not 'succeeded'"
 
@@ -293,10 +293,10 @@ How an application gets from a `spark-submit` command line to running processes,
 
 **Anchor files:**
 
-- [Worker.scala:323](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/worker/Worker.scala#L323) — `tryRegisterAllMasters`, one task per master
-- [Worker.scala:346](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/worker/Worker.scala#L346) — `reregisterWithMaster` and the SPARK-4592 rationale; `System.exit(1)` when retries are exhausted
-- [Master.scala:1000](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L1000) — `registerWorker` purging DEAD and UNKNOWN workers at the same address
-- [WorkerInfo.scala:99](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/WorkerInfo.scala#L99) — a deserialized `WorkerInfo` arrives with **zero resource accounting**, rebuilt only by the worker's state response
+- [Worker.scala:323](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/worker/Worker.scala#L323) — `tryRegisterAllMasters`, one task per master
+- [Worker.scala:346](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/worker/Worker.scala#L346) — `reregisterWithMaster` and the SPARK-4592 rationale; `System.exit(1)` when retries are exhausted
+- [Master.scala:1000](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L1000) — `registerWorker` purging DEAD and UNKNOWN workers at the same address
+- [WorkerInfo.scala:99](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/WorkerInfo.scala#L99) — a deserialized `WorkerInfo` arrives with **zero resource accounting**, rebuilt only by the worker's state response
 
 **Maps to topics:** E2, B1
 
@@ -310,16 +310,16 @@ Once registered, the client is the driver's event feed from the Master. `Executo
 
 **Anchor files:**
 
-- [StandaloneSchedulerBackend.scala:135](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/scheduler/cluster/StandaloneSchedulerBackend.scala#L135) — the only construction site: `new StandaloneAppClient(rpcEnv, masters, appDesc, this, conf)`
-- [StandaloneAppClient.scala:57](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/client/StandaloneAppClient.scala#L57) — `REGISTRATION_TIMEOUT_SECONDS = 20`, `REGISTRATION_RETRIES = 3`, both hardcoded
-- [StandaloneAppClient.scala:101](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/client/StandaloneAppClient.scala#L101) — `tryRegisterAllMasters`, one pool task per master, each short-circuiting on `registered.get`
-- [StandaloneAppClient.scala:128](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/client/StandaloneAppClient.scala#L128) — `registerWithMaster(nthRetry)`: the schedule/cancel/retry loop and the give-up branch
-- [StandaloneAppClient.scala:162](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/client/StandaloneAppClient.scala#L162) — `RegisteredApplication`, carrying an in-source `FIXME` about duplicate registrations
-- [StandaloneAppClient.scala:184](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/client/StandaloneAppClient.scala#L184) — `ExecutorUpdated` splitting into `executorRemoved` vs `executorDecommissioned`
-- [StandaloneAppClient.scala:264](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/client/StandaloneAppClient.scala#L264) — `markDisconnected` / `markDead`, the two terminal states the listener sees
-- [StandaloneAppClient.scala:313](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/client/StandaloneAppClient.scala#L313) — `requestTotalExecutors` / `killExecutors`, the dynamic-allocation path out to the Master
-- [StandaloneAppClientListener.scala:30](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/client/StandaloneAppClientListener.scala#L30) — the seven-callback contract the scheduler backend implements
-- [Master.scala:283](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L283) — the master side: a STANDBY master **ignores the message without replying**, an active one registers, persists, replies, and calls `schedule()`
+- [StandaloneSchedulerBackend.scala:135](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/scheduler/cluster/StandaloneSchedulerBackend.scala#L135) — the only construction site: `new StandaloneAppClient(rpcEnv, masters, appDesc, this, conf)`
+- [StandaloneAppClient.scala:57](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/client/StandaloneAppClient.scala#L57) — `REGISTRATION_TIMEOUT_SECONDS = 20`, `REGISTRATION_RETRIES = 3`, both hardcoded
+- [StandaloneAppClient.scala:101](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/client/StandaloneAppClient.scala#L101) — `tryRegisterAllMasters`, one pool task per master, each short-circuiting on `registered.get`
+- [StandaloneAppClient.scala:128](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/client/StandaloneAppClient.scala#L128) — `registerWithMaster(nthRetry)`: the schedule/cancel/retry loop and the give-up branch
+- [StandaloneAppClient.scala:162](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/client/StandaloneAppClient.scala#L162) — `RegisteredApplication`, carrying an in-source `FIXME` about duplicate registrations
+- [StandaloneAppClient.scala:184](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/client/StandaloneAppClient.scala#L184) — `ExecutorUpdated` splitting into `executorRemoved` vs `executorDecommissioned`
+- [StandaloneAppClient.scala:264](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/client/StandaloneAppClient.scala#L264) — `markDisconnected` / `markDead`, the two terminal states the listener sees
+- [StandaloneAppClient.scala:313](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/client/StandaloneAppClient.scala#L313) — `requestTotalExecutors` / `killExecutors`, the dynamic-allocation path out to the Master
+- [StandaloneAppClientListener.scala:30](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/client/StandaloneAppClientListener.scala#L30) — the seven-callback contract the scheduler backend implements
+- [Master.scala:283](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L283) — the master side: a STANDBY master **ignores the message without replying**, an active one registers, persists, replies, and calls `schedule()`
 
 !!! warning "Both ends of this handshake carry an in-source admission that duplicates are unhandled"
 
@@ -339,12 +339,12 @@ Once registered, the client is the driver's event feed from the Master. `Executo
 
 **Anchor files:**
 
-- [Master.scala:936](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L936) — `schedule()` is a **no-op unless state is ALIVE**
-- [Master.scala:794](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L794) — the allocation loop; `if (spreadOutApps) keepScheduling = false` is the entire effect
-- [Master.scala:747](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L747) — `coresPerExecutor` unset → `minCoresPerExecutor = 1`, `oneExecutorPerWorker = true`
-- [Master.scala:765](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L765) — memory and resource checks run **only on the first core** when one-executor-per-worker
-- [Master.scala:836](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L836) — a remainder smaller than `coresPerExecutor` is never allocated
-- [Master.scala:965](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L965) — the "requires more resource than any Worker" warning fires **only when the cluster is idle**
+- [Master.scala:936](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L936) — `schedule()` is a **no-op unless state is ALIVE**
+- [Master.scala:794](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L794) — the allocation loop; `if (spreadOutApps) keepScheduling = false` is the entire effect
+- [Master.scala:747](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L747) — `coresPerExecutor` unset → `minCoresPerExecutor = 1`, `oneExecutorPerWorker = true`
+- [Master.scala:765](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L765) — memory and resource checks run **only on the first core** when one-executor-per-worker
+- [Master.scala:836](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L836) — a remainder smaller than `coresPerExecutor` is never allocated
+- [Master.scala:965](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L965) — the "requires more resource than any Worker" warning fires **only when the cluster is idle**
 
 !!! warning "`spark.deploy.defaultCores` defaults to unlimited"
 
@@ -362,11 +362,11 @@ Once registered, the client is the driver's event feed from the Master. `Executo
 
 **Anchor files:**
 
-- [ExecutorRunner.scala:183](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/worker/ExecutorRunner.scala#L183) — process start plus two `FileAppender`s
-- [ExecutorRunner.scala:97](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/worker/ExecutorRunner.scala#L97) — a 10 s terminate timeout, then "This process will likely be orphaned"
-- [DriverRunner.scala:224](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/worker/DriverRunner.scala#L224) — `runCommandWithRetry`: **no retry cap** under `spark.driver.supervise`
-- [CommandUtils.scala:113](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/worker/CommandUtils.scala#L113) — driver streams use a plain appending `FileOutputStream` with **no rolling**
-- [Master.scala:1113](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L1113) — SPARK-19900: a relaunched driver gets a **new ID** so a stale KILLED status cannot delete it
+- [ExecutorRunner.scala:183](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/worker/ExecutorRunner.scala#L183) — process start plus two `FileAppender`s
+- [ExecutorRunner.scala:97](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/worker/ExecutorRunner.scala#L97) — a 10 s terminate timeout, then "This process will likely be orphaned"
+- [DriverRunner.scala:224](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/worker/DriverRunner.scala#L224) — `runCommandWithRetry`: **no retry cap** under `spark.driver.supervise`
+- [CommandUtils.scala:113](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/worker/CommandUtils.scala#L113) — driver streams use a plain appending `FileOutputStream` with **no rolling**
+- [Master.scala:1113](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L1113) — SPARK-19900: a relaunched driver gets a **new ID** so a stale KILLED status cannot delete it
 
 !!! warning "A long-lived supervised driver fills the disk silently"
 
@@ -386,9 +386,9 @@ Once registered, the client is the driver's event feed from the Master. `Executo
 
 **Anchor files:**
 
-- [Worker.scala:96](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/worker/Worker.scala#L96) — the interval, read from the **worker's** conf
-- [Master.scala:62](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L62) — the timeout, read from the **master's** conf
-- [Master.scala:1301](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L1301) — `timeOutDeadWorkers` and the reaper delay
+- [Worker.scala:96](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/worker/Worker.scala#L96) — the interval, read from the **worker's** conf
+- [Master.scala:62](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L62) — the timeout, read from the **master's** conf
+- [Master.scala:1301](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L1301) — `timeOutDeadWorkers` and the reaper delay
 
 !!! warning "Setting the timeout on one side only is undetectable"
 
@@ -404,9 +404,9 @@ Once registered, the client is the driver's event feed from the Master. `Executo
 
 **Anchor files:**
 
-- [Master.scala:563](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L563) — the four-part removal condition
-- [Master.scala:543](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L543) — `resetRetryCount()` on LAUNCHING → RUNNING
-- [Worker.scala:811](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/worker/Worker.scala#L811) — SPARK-34245: state sync uses `ask` not `send`, and the worker `System.exit(1)`s after 5 consecutive failures
+- [Master.scala:563](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L563) — the four-part removal condition
+- [Master.scala:543](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L543) — `resetRetryCount()` on LAUNCHING → RUNNING
+- [Worker.scala:811](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/worker/Worker.scala#L811) — SPARK-34245: state sync uses `ask` not `send`, and the worker `System.exit(1)`s after 5 consecutive failures
 
 !!! info "A flapping network reaps apps through the crash counter"
 
@@ -422,9 +422,9 @@ Once registered, the client is the driver's event feed from the Master. `Executo
 
 **Anchor files:**
 
-- [Worker.scala:74](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/worker/Worker.scala#L74) — the `SIGPWR` handler, registered **only** when `spark.decommission.enabled`
-- [Worker.scala:899](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/worker/Worker.scala#L899) — `decommissionSelf` logs and does nothing when the feature is disabled
-- [Master.scala:1055](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L1055) — executors reported with `Some(worker.host)` so the driver unregisters that host's map output
+- [Worker.scala:74](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/worker/Worker.scala#L74) — the `SIGPWR` handler, registered **only** when `spark.decommission.enabled`
+- [Worker.scala:899](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/worker/Worker.scala#L899) — `decommissionSelf` logs and does nothing when the feature is disabled
+- [Master.scala:1055](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L1055) — executors reported with `Some(worker.host)` so the driver unregisters that host's map output
 
 !!! warning "The feature is off by default, so `SIGPWR` just kills the process"
 
@@ -444,12 +444,12 @@ Once registered, the client is the driver's event feed from the Master. `Executo
 
 **Anchor files:**
 
-- [Master.scala:177](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L177) — the mode dispatch, and the `case _` catch-all that yields **no HA and no error**
-- [LeaderElectionAgent.scala:40](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/LeaderElectionAgent.scala#L40) — `MonarchyLeaderAgent` calls `electedLeader()` in its **constructor body**
-- [Master.scala:252](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L252) — `RevokedLeadership` → `System.exit(0)`
-- [Master.scala:67](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L67) — `recoveryTimeout` **defaults to `spark.worker.timeout`**
-- [Master.scala:640](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L640) — `completeRecovery` removes every worker still UNKNOWN
-- [ZooKeeperPersistenceEngine.scala:69](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/ZooKeeperPersistenceEngine.scala#L69) — a record that fails to deserialize is **deleted** with a warning
+- [Master.scala:177](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L177) — the mode dispatch, and the `case _` catch-all that yields **no HA and no error**
+- [LeaderElectionAgent.scala:40](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/LeaderElectionAgent.scala#L40) — `MonarchyLeaderAgent` calls `electedLeader()` in its **constructor body**
+- [Master.scala:252](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L252) — `RevokedLeadership` → `System.exit(0)`
+- [Master.scala:67](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L67) — `recoveryTimeout` **defaults to `spark.worker.timeout`**
+- [Master.scala:640](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L640) — `completeRecovery` removes every worker still UNKNOWN
+- [ZooKeeperPersistenceEngine.scala:69](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/ZooKeeperPersistenceEngine.scala#L69) — a record that fails to deserialize is **deleted** with a warning
 
 !!! warning "FILESYSTEM mode is not HA"
 
@@ -475,10 +475,10 @@ Once registered, the client is the driver's event feed from the Master. `Executo
 
 **Anchor files:**
 
-- [Worker.scala:509](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/worker/Worker.scala#L509) — the cleanup task is scheduled **only inside `handleRegisterResponse`**
-- [Worker.scala:541](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/worker/Worker.scala#L541) — the TTL test is on **file mtime**, not app completion time
-- [MasterSource.scala:23](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/MasterSource.scala#L23) — exactly four gauges: `workers`, `aliveWorkers`, `apps`, `waitingApps`
-- [Master.scala:511](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L511) — the readiness probe reports ready while RECOVERING, when `schedule()` is a no-op
+- [Worker.scala:509](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/worker/Worker.scala#L509) — the cleanup task is scheduled **only inside `handleRegisterResponse`**
+- [Worker.scala:541](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/worker/Worker.scala#L541) — the TTL test is on **file mtime**, not app completion time
+- [MasterSource.scala:29](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/MasterSource.scala#L29) — exactly four gauges: `workers`, `aliveWorkers`, `apps`, `waitingApps`
+- [Master.scala:511](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L511) — the readiness probe reports ready while RECOVERING, when `schedule()` is a no-op
 
 !!! warning "The states that matter most have no metric"
 
@@ -494,13 +494,13 @@ Once registered, the client is the driver's event feed from the Master. `Executo
 
 **Anchor files:**
 
-- [RestSubmissionServer.scala:72](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/rest/RestSubmissionServer.scala#L72) — `contextToServlet`, the whole URL surface in one map
-- [StandaloneRestServer.scala:56](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/rest/StandaloneRestServer.scala#L56) — the standalone implementations; each servlet translates JSON into a Master RPC and back
-- [StandaloneRestServer.scala:155](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/rest/StandaloneRestServer.scala#L155) — `StandaloneReadyzRequestServlet`: a readiness endpoint, which is what a Kubernetes-style probe or a load balancer in front of the masters would poll
-- [RestSubmissionServer.scala:96](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/rest/RestSubmissionServer.scala#L96) — a `QueuedThreadPool` sized by `spark.master.rest.maxThreads`
-- [RestSubmissionServer.scala:98](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/rest/RestSubmissionServer.scala#L98) — `spark.master.rest.virtualThread.enabled`, honoured **only on Java 21+**; on an older JVM the config is silently ignored
-- [RestSubmissionServer.scala:144](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/rest/RestSubmissionServer.scala#L144) — `addFilters` from `spark.master.rest.filters`: the **only** authentication hook on this endpoint
-- [RestSubmissionServer.scala:160](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/rest/RestSubmissionServer.scala#L160) — `PROTOCOL_VERSION` shared with the client; a mismatch is a protocol error, not a connection error, so it does **not** trigger the client's legacy fallback
+- [RestSubmissionServer.scala:72](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/rest/RestSubmissionServer.scala#L72) — `contextToServlet`, the whole URL surface in one map
+- [StandaloneRestServer.scala:56](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/rest/StandaloneRestServer.scala#L56) — the standalone implementations; each servlet translates JSON into a Master RPC and back
+- [StandaloneRestServer.scala:155](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/rest/StandaloneRestServer.scala#L155) — `StandaloneReadyzRequestServlet`: a readiness endpoint, which is what a Kubernetes-style probe or a load balancer in front of the masters would poll
+- [RestSubmissionServer.scala:96](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/rest/RestSubmissionServer.scala#L96) — a `QueuedThreadPool` sized by `spark.master.rest.maxThreads`
+- [RestSubmissionServer.scala:98](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/rest/RestSubmissionServer.scala#L98) — `spark.master.rest.virtualThread.enabled`, honoured **only on Java 21+**; on an older JVM the config is silently ignored
+- [RestSubmissionServer.scala:144](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/rest/RestSubmissionServer.scala#L144) — `addFilters` from `spark.master.rest.filters`: the **only** authentication hook on this endpoint
+- [RestSubmissionServer.scala:160](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/rest/RestSubmissionServer.scala#L160) — `PROTOCOL_VERSION` shared with the client; a mismatch is a protocol error, not a connection error, so it does **not** trigger the client's legacy fallback
 
 !!! warning "An unauthenticated submission endpoint, enabled by default"
 
@@ -518,12 +518,12 @@ Once registered, the client is the driver's event feed from the Master. `Executo
 
 **Anchor files:**
 
-- [Master.scala:1290](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L1290) — `newApplicationId`: pattern, timestamp, `nextAppNumber`, then the modulo wrap
-- [Master.scala:1319](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L1319) — `newDriverId`, the same shape with **no** modulo
-- [Master.scala:1134](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L1134) — `useAppNameAsAppId`: the app id becomes the lower-cased name with whitespace stripped
-- [Deploy.scala:147](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/Deploy.scala#L147) — `spark.deploy.appIdPattern`, default `app-%s-%04d`, validated only for **whitespace**
-- [Deploy.scala:128](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/Deploy.scala#L128) — `spark.deploy.appNumberModulo`, minimum 1000, with the doc explaining that the timestamp prefix is expected to have advanced by then
-- [Worker.scala:68](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/worker/Worker.scala#L68) — `spark.worker.idPattern`, the same idea for worker ids
+- [Master.scala:1290](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L1290) — `newApplicationId`: pattern, timestamp, `nextAppNumber`, then the modulo wrap
+- [Master.scala:1319](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L1319) — `newDriverId`, the same shape with **no** modulo
+- [Master.scala:1134](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/Master.scala#L1134) — `useAppNameAsAppId`: the app id becomes the lower-cased name with whitespace stripped
+- [Deploy.scala:147](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/Deploy.scala#L147) — `spark.deploy.appIdPattern`, default `app-%s-%04d`, validated only for **whitespace**
+- [Deploy.scala:128](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/Deploy.scala#L128) — `spark.deploy.appNumberModulo`, minimum 1000, with the doc explaining that the timestamp prefix is expected to have advanced by then
+- [Worker.scala:68](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/worker/Worker.scala#L68) — `spark.worker.idPattern`, the same idea for worker ids
 
 !!! warning "Uniqueness is your problem, and the config docs say so"
 
@@ -543,12 +543,12 @@ Once registered, the client is the driver's event feed from the Master. `Executo
 
 **Anchor files:**
 
-- [DriverWrapper.scala:42](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/worker/DriverWrapper.scala#L42) — the argument shape: the user's class is an *argument*, exactly as the main-class-selection concept describes
-- [DriverWrapper.scala:48](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/worker/DriverWrapper.scala#L48) — the `workerWatcher` endpoint, set up before anything user-supplied runs
-- [DriverWrapper.scala:54](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/worker/DriverWrapper.scala#L54) — `spark.driver.userClassPathFirst` applies here too, with the user jar as the child-first URL
-- [DriverWrapper.scala:76](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/worker/DriverWrapper.scala#L76) — `setupDependencies`: this is where `--packages` is resolved for standalone cluster mode, which is why the submit-side resolution is skipped for it
-- [WorkerWatcher.scala:52](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/worker/WorkerWatcher.scala#L52) — `isWorker`: only the expected address counts
-- [WorkerWatcher.scala:76](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/worker/WorkerWatcher.scala#L76) — `onDisconnected` → `exitNonZero()` → `System.exit(-1)`
+- [DriverWrapper.scala:42](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/worker/DriverWrapper.scala#L42) — the argument shape: the user's class is an *argument*, exactly as the main-class-selection concept describes
+- [DriverWrapper.scala:48](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/worker/DriverWrapper.scala#L48) — the `workerWatcher` endpoint, set up before anything user-supplied runs
+- [DriverWrapper.scala:54](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/worker/DriverWrapper.scala#L54) — `spark.driver.userClassPathFirst` applies here too, with the user jar as the child-first URL
+- [DriverWrapper.scala:76](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/worker/DriverWrapper.scala#L76) — `setupDependencies`: this is where `--packages` is resolved for standalone cluster mode, which is why the submit-side resolution is skipped for it
+- [WorkerWatcher.scala:52](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/worker/WorkerWatcher.scala#L52) — `isWorker`: only the expected address counts
+- [WorkerWatcher.scala:76](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/worker/WorkerWatcher.scala#L76) — `onDisconnected` → `exitNonZero()` → `System.exit(-1)`
 
 !!! info "A driver dies when its Worker does, even if the Master is fine"
 
@@ -564,11 +564,11 @@ Once registered, the client is the driver's event feed from the Master. `Executo
 
 **Anchor files:**
 
-- [MasterWebUI.scala:54](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/ui/MasterWebUI.scala#L54) — `initialize()`, attaching the pages
-- [MasterWebUI.scala:72](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/ui/MasterWebUI.scala#L72) — the decommission endpoint, attached **only** when `spark.decommission.enabled`
-- [MasterWebUI.scala:124](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/ui/MasterWebUI.scala#L124) — `spark.master.ui.decommission.allow.mode`: who may call it
-- [LogPage.scala:38](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/worker/ui/LogPage.scala#L38) — `renderLog`: the Worker serves executor and driver logs over HTTP, byte-ranged
-- [MasterPage.scala](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/master/ui/MasterPage.scala) — the cluster view, and the JSON endpoint that the [observability](#work-directory-cleanup-and-observability) concept notes is the only way to alert on recovery state
+- [MasterWebUI.scala:54](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/ui/MasterWebUI.scala#L54) — `initialize()`, attaching the pages
+- [MasterWebUI.scala:79](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/ui/MasterWebUI.scala#L79) — the decommission endpoint, attached **only** when `spark.decommission.enabled`
+- [MasterWebUI.scala:131](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/ui/MasterWebUI.scala#L131) — `spark.master.ui.decommission.allow.mode`: who may call it
+- [LogPage.scala:38](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/worker/ui/LogPage.scala#L38) — `renderLog`: the Worker serves executor and driver logs over HTTP, byte-ranged
+- [MasterPage.scala](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/master/ui/MasterPage.scala) — the cluster view, and the JSON endpoint that the [observability](#work-directory-cleanup-and-observability) concept notes is the only way to alert on recovery state
 
 !!! info "Two UIs, two retention settings, neither related to the application UI"
 
@@ -586,11 +586,11 @@ Once registered, the client is the driver's event feed from the Master. `Executo
 
 **Anchor files:**
 
-- [DriverTimeoutPlugin.scala:46](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/DriverTimeoutPlugin.scala#L46) — reads `spark.driver.timeout` and arms a timer
-- [DriverTimeoutPlugin.scala:56](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/DriverTimeoutPlugin.scala#L56) — on expiry, `System.exit(SparkExitCode.DRIVER_TIMEOUT)` — a hard exit with a distinct code, not a graceful stop
-- [RedirectConsolePlugin.scala:39](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/RedirectConsolePlugin.scala#L39) — `System.setOut(new LoggingPrintStream(stdoutLogger.info))`; stderr goes to `error`
-- [RedirectConsolePlugin.scala:50](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/deploy/RedirectConsolePlugin.scala#L50) — separate driver and executor plugins, each honouring its own `…redirectConsoleOutputs` list
-- [package.scala:1215](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/internal/config/package.scala#L1215) — the `spark.driver.timeout` doc stating outright that `spark.plugins` must name the class
+- [DriverTimeoutPlugin.scala:46](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/DriverTimeoutPlugin.scala#L46) — reads `spark.driver.timeout` and arms a timer
+- [DriverTimeoutPlugin.scala:56](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/DriverTimeoutPlugin.scala#L56) — on expiry, `System.exit(SparkExitCode.DRIVER_TIMEOUT)` — a hard exit with a distinct code, not a graceful stop
+- [RedirectConsolePlugin.scala:39](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/RedirectConsolePlugin.scala#L39) — `System.setOut(new LoggingPrintStream(stdoutLogger.info))`; stderr goes to `error`
+- [RedirectConsolePlugin.scala:50](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/deploy/RedirectConsolePlugin.scala#L50) — separate driver and executor plugins, each honouring its own `…redirectConsoleOutputs` list
+- [package.scala:1215](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/internal/config/package.scala#L1215) — the `spark.driver.timeout` doc stating outright that `spark.plugins` must name the class
 
 !!! info "Neither is on unless you name it in `spark.plugins`"
 

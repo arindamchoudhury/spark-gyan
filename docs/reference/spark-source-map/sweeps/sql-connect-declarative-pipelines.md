@@ -1,6 +1,6 @@
 ---
 subsystem: sql/connect
-spark_version: "4.2.0"
+spark_version: "4.2.1"
 swept_at: 2026-07-27
 group: declarative-pipelines
 all_groups: [client-server, declarative-pipelines]
@@ -71,13 +71,13 @@ sequence of commands that build up server-side graph state, followed by one that
 
 **Anchor files:**
 
-- [pipelines.proto:34](https://github.com/apache/spark/blob/v4.2.0/sql/connect/common/src/main/protobuf/spark/connect/pipelines.proto#L34) — the `oneof`: `CreateDataflowGraph`, `DefineOutput`, `DefineFlow`, `DropDataflowGraph`, `StartRun`, `DefineSqlGraphElements`, `GetQueryFunctionExecutionSignalStream`, `DefineFlowQueryFunctionResult`, `ExecuteOutputFlows`, plus an `Any extension = 999`
-- [pipelines.proto:317](https://github.com/apache/spark/blob/v4.2.0/sql/connect/common/src/main/protobuf/spark/connect/pipelines.proto#L317) — `OutputType`: `MATERIALIZED_VIEW`, `TABLE`, `TEMPORARY_VIEW`, `SINK` — with a deliberate unset default "Should not be used"
-- [pipelines.proto:296](https://github.com/apache/spark/blob/v4.2.0/sql/connect/common/src/main/protobuf/spark/connect/pipelines.proto#L296) — `PipelineCommandResult`: most commands return nothing; only graph creation, output definition and flow definition return anything
-- [pipelines.proto:331](https://github.com/apache/spark/blob/v4.2.0/sql/connect/common/src/main/protobuf/spark/connect/pipelines.proto#L331) `PipelineEventResult` / [:335](https://github.com/apache/spark/blob/v4.2.0/sql/connect/common/src/main/protobuf/spark/connect/pipelines.proto#L335) `PipelineEvent` — progress flows back on the same response stream as query results
-- [pipelines.proto:343](https://github.com/apache/spark/blob/v4.2.0/sql/connect/common/src/main/protobuf/spark/connect/pipelines.proto#L343) — `SourceCodeLocation`: file name, line number and the top-level pipeline file, carried with every definition
-- [pipelines.proto:360](https://github.com/apache/spark/blob/v4.2.0/sql/connect/common/src/main/protobuf/spark/connect/pipelines.proto#L360) — `PipelineQueryFunctionExecutionSignal`, whose `flow_names` field is **deprecated since 4.2** in favour of structured `flow_identifiers`
-- [pipelines.proto:371](https://github.com/apache/spark/blob/v4.2.0/sql/connect/common/src/main/protobuf/spark/connect/pipelines.proto#L371) — `PipelineAnalysisContext`, ridden along in the request's `UserContext` extensions
+- [pipelines.proto:34](https://github.com/apache/spark/blob/v4.2.1/sql/connect/common/src/main/protobuf/spark/connect/pipelines.proto#L34) — the `oneof`: `CreateDataflowGraph`, `DefineOutput`, `DefineFlow`, `DropDataflowGraph`, `StartRun`, `DefineSqlGraphElements`, `GetQueryFunctionExecutionSignalStream`, `DefineFlowQueryFunctionResult`, `ExecuteOutputFlows`, plus an `Any extension = 999`
+- [pipelines.proto:317](https://github.com/apache/spark/blob/v4.2.1/sql/connect/common/src/main/protobuf/spark/connect/pipelines.proto#L317) — `OutputType`: `MATERIALIZED_VIEW`, `TABLE`, `TEMPORARY_VIEW`, `SINK` — with a deliberate unset default "Should not be used"
+- [pipelines.proto:296](https://github.com/apache/spark/blob/v4.2.1/sql/connect/common/src/main/protobuf/spark/connect/pipelines.proto#L296) — `PipelineCommandResult`: most commands return nothing; only graph creation, output definition and flow definition return anything
+- [pipelines.proto:331](https://github.com/apache/spark/blob/v4.2.1/sql/connect/common/src/main/protobuf/spark/connect/pipelines.proto#L331) `PipelineEventResult` / [:335](https://github.com/apache/spark/blob/v4.2.1/sql/connect/common/src/main/protobuf/spark/connect/pipelines.proto#L335) `PipelineEvent` — progress flows back on the same response stream as query results
+- [pipelines.proto:343](https://github.com/apache/spark/blob/v4.2.1/sql/connect/common/src/main/protobuf/spark/connect/pipelines.proto#L343) — `SourceCodeLocation`: file name, line number and the top-level pipeline file, carried with every definition
+- [pipelines.proto:360](https://github.com/apache/spark/blob/v4.2.1/sql/connect/common/src/main/protobuf/spark/connect/pipelines.proto#L360) — `PipelineQueryFunctionExecutionSignal`, whose `flow_names` field is **deprecated since 4.2** in favour of structured `flow_identifiers`
+- [pipelines.proto:371](https://github.com/apache/spark/blob/v4.2.1/sql/connect/common/src/main/protobuf/spark/connect/pipelines.proto#L371) — `PipelineAnalysisContext`, ridden along in the request's `UserContext` extensions
 
 !!! warning "Three of the nine commands are declared but not implemented at 4.2.0"
 
@@ -103,9 +103,9 @@ functions *down* so that the pipelines module never has to depend on Spark Conne
 
 **Anchor files:**
 
-- [PipelinesHandler.scala:65](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L65) — `handlePipelinesCommand`, taking `transformRelationFunc` and `transformExpressionFunc` as **parameters**: the inversion that keeps the dependency one-way
-- [SparkConnectPlanner.scala:2954](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/planner/SparkConnectPlanner.scala#L2954) — the single call site, inside the ordinary command dispatch the [client-server sweep](sql-connect-client-server.md) covers
-- [PipelinesHandler.scala:74](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L74) — the dispatch itself, and at [:73](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L73) the note that most commands return an empty result
+- [PipelinesHandler.scala:65](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L65) — `handlePipelinesCommand`, taking `transformRelationFunc` and `transformExpressionFunc` as **parameters**: the inversion that keeps the dependency one-way
+- [SparkConnectPlanner.scala:2956](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/planner/SparkConnectPlanner.scala#L2956) — the single call site, inside the ordinary command dispatch the [client-server sweep](sql-connect-client-server.md) covers
+- [PipelinesHandler.scala:74](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L74) — the dispatch itself, and at [:73](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L73) the note that most commands return an empty result
 
 !!! info "The pipelines module does not know Connect exists"
 
@@ -128,10 +128,10 @@ creates a graph, gets a UUID back, and every subsequent command names that id.
 
 **Anchor files:**
 
-- [DataflowGraphRegistry.scala:32](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/DataflowGraphRegistry.scala#L32) — the map
-- [DataflowGraphRegistry.scala:39](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/DataflowGraphRegistry.scala#L39) — `createDataflowGraph`, minting a `UUID` and capturing the default catalog, database and SQL conf **at creation time**
-- [DataflowGraphRegistry.scala:55](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/DataflowGraphRegistry.scala#L55) — `getDataflowGraphOrThrow`, whose failure is the typed `DATAFLOW_GRAPH_NOT_FOUND`
-- [PipelinesHandler.scala:190](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L190) — the catalog/database defaults fall back to the session's *current* catalog and database, logged when they do
+- [DataflowGraphRegistry.scala:32](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/DataflowGraphRegistry.scala#L32) — the map
+- [DataflowGraphRegistry.scala:39](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/DataflowGraphRegistry.scala#L39) — `createDataflowGraph`, minting a `UUID` and capturing the default catalog, database and SQL conf **at creation time**
+- [DataflowGraphRegistry.scala:55](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/DataflowGraphRegistry.scala#L55) — `getDataflowGraphOrThrow`, whose failure is the typed `DATAFLOW_GRAPH_NOT_FOUND`
+- [PipelinesHandler.scala:191](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L191) — the catalog/database defaults fall back to the session's *current* catalog and database, logged when they do
 
 !!! warning "A graph lives and dies with the Connect session"
 
@@ -162,11 +162,11 @@ from.
 
 **Anchor files:**
 
-- [PipelinesHandler.scala:235](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L235) — `defineOutput`, branching on `OutputType` at [:243](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L243) (table / materialized view), [:285](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L285) (temporary view), [:304](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L304) (sink)
-- [PipelinesHandler.scala:283](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L283) — `isStreamingTable = output.getOutputType == TABLE`: **a `TABLE` is the streaming form and a `MATERIALIZED_VIEW` is the batch form** — the two share a code path and differ by this one flag
-- [PipelinesHandler.scala:258](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L258) — the schema may arrive as a proto `DataType` **or** a DDL string, parsed by `StructType.fromDDL` (see the [types & parser sweep](sql-catalyst-types-parser.md))
-- [PipelinesHandler.scala:244](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L244) — `GraphIdentifierManager.parseAndQualifyTableIdentifier`, qualifying against the graph's defaults; the resolved identifier is returned to the client so both sides agree on the full name
-- [PipelinesHandler.scala:273](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L273) — the `QueryOrigin` built from `SourceCodeLocation`, tagged with `QueryOriginType.Table` or `.View`
+- [PipelinesHandler.scala:236](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L236) — `defineOutput`, branching on `OutputType` at [:244](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L244) (table / materialized view), [:286](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L286) (temporary view), [:305](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L305) (sink)
+- [PipelinesHandler.scala:284](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L284) — `isStreamingTable = output.getOutputType == TABLE`: **a `TABLE` is the streaming form and a `MATERIALIZED_VIEW` is the batch form** — the two share a code path and differ by this one flag
+- [PipelinesHandler.scala:259](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L259) — the schema may arrive as a proto `DataType` **or** a DDL string, parsed by `StructType.fromDDL` (see the [types & parser sweep](sql-catalyst-types-parser.md))
+- [PipelinesHandler.scala:245](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L245) — `GraphIdentifierManager.parseAndQualifyTableIdentifier`, qualifying against the graph's defaults; the resolved identifier is returned to the client so both sides agree on the full name
+- [PipelinesHandler.scala:274](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L274) — the `QueryOrigin` built from `SourceCodeLocation`, tagged with `QueryOriginType.Table` or `.View`
 
 !!! info "The names in the proto are not the names in the catalog"
 
@@ -190,9 +190,9 @@ an ordinary DataFrame plan that happens to have been declared rather than execut
 
 **Anchor files:**
 
-- [PipelinesHandler.scala:327](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L327) — `defineFlow`, and at [:396](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L396) the branch between a plain relation flow and an AutoCDC flow
-- [PipelinesHandler.scala:221](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L221) — `defineSqlGraphElements`: the **SQL** path, where a whole `.sql` file is parsed and every dataset and flow in it registered at once via `SqlGraphRegistrationContext`
-- [PipelinesHandler.scala:313](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L313) — `QueryOrigin` again, this time for flows
+- [PipelinesHandler.scala:328](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L328) — `defineFlow`, and at [:397](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L397) the branch between a plain relation flow and an AutoCDC flow
+- [PipelinesHandler.scala:222](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L222) — `defineSqlGraphElements`: the **SQL** path, where a whole `.sql` file is parsed and every dataset and flow in it registered at once via `SqlGraphRegistrationContext`
+- [PipelinesHandler.scala:314](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L314) — `QueryOrigin` again, this time for flows
 
 !!! info "Source-code location is threaded through the whole definition path"
 
@@ -218,16 +218,16 @@ applies inserts, updates and deletes into the target — SCD Type 1 or Type 2 �
 
 **Anchor files:**
 
-- [PipelinesHandler.scala:421](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L421) — `buildAutoCdcFlow`
-- [PipelinesHandler.scala:436](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L436) — the two required fields, each with its own typed error: `AUTOCDC_MISSING_SOURCE`, `AUTOCDC_MISSING_SEQUENCE_BY`
-- [PipelinesHandler.scala:444](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L444) — the source arrives as a **table name string**, modelled server-side as a streaming `UnresolvedRelation` so ordinary flow analysis resolves it against the rest of the graph
-- [PipelinesHandler.scala:451](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L451) — key columns must be plain column references: anything else is `AUTOCDC_NON_COLUMN_IDENTIFIER`
-- [PipelinesHandler.scala:462](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L462) — include-list and exclude-list are mutually exclusive: `AUTOCDC_BOTH_COLUMN_LIST_AND_EXCEPT_COLUMN_LIST`
+- [PipelinesHandler.scala:422](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L422) — `buildAutoCdcFlow`
+- [PipelinesHandler.scala:437](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L437) — the two required fields, each with its own typed error: `AUTOCDC_MISSING_SOURCE`, `AUTOCDC_MISSING_SEQUENCE_BY`
+- [PipelinesHandler.scala:445](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L445) — the source arrives as a **table name string**, modelled server-side as a streaming `UnresolvedRelation` so ordinary flow analysis resolves it against the rest of the graph
+- [PipelinesHandler.scala:452](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L452) — key columns must be plain column references: anything else is `AUTOCDC_NON_COLUMN_IDENTIFIER`
+- [PipelinesHandler.scala:463](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L463) — include-list and exclude-list are mutually exclusive: `AUTOCDC_BOTH_COLUMN_LIST_AND_EXCEPT_COLUMN_LIST`
 - The engine side is `sql/pipelines/autocdc/` — its own group, **unswept**
 
 !!! warning "Three AutoCDC options are accepted by the API and ignored by the engine"
 
-    Two in-source TODOs at [PipelinesHandler.scala:432](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L432)
+    Two in-source TODOs at [PipelinesHandler.scala:433](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L433)
     say so explicitly:
 
     - `apply_as_truncates` — declared on `AutoCdcFlowDetails`, "not yet honored by the engine"
@@ -258,13 +258,13 @@ tables to refresh, which to fully refresh, and hands a `PipelineUpdateContextImp
 
 **Anchor files:**
 
-- [PipelinesHandler.scala:514](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L514) — `startRun`
-- [PipelinesHandler.scala:620](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L620) — `createTableFilters`, with three rejected combinations: `refresh` + `fullRefreshAll`, `fullRefresh` + `fullRefreshAll`, and any table named in **both** refresh lists
-- [PipelinesHandler.scala:646](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L646) — the default when nothing is selected: `AllTables` refresh, `NoTables` full refresh
-- [PipelinesHandler.scala:545](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L545) — **storage is mandatory**, validated server-side: `"Storage must be specified to start a run."`
-- [PipelinesHandler.scala:558](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L558) — `dryRunPipeline()` versus `runPipeline()`: a dry run resolves and validates the whole graph without executing it
-- [PipelinesHandler.scala:535](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L535) — the failure-event dance: a `RunProgress(FAILED)` event is **captured and not forwarded**, then rethrown after the run, so the client sees the error once rather than twice; `RunProgress(CANCELED)` throws immediately
-- [PipelinesHandler.scala:557](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L557) — `sessionHolder.cachePipelineExecution`, so a running pipeline is addressable for later commands
+- [PipelinesHandler.scala:515](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L515) — `startRun`
+- [PipelinesHandler.scala:621](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L621) — `createTableFilters`, with three rejected combinations: `refresh` + `fullRefreshAll`, `fullRefresh` + `fullRefreshAll`, and any table named in **both** refresh lists
+- [PipelinesHandler.scala:647](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L647) — the default when nothing is selected: `AllTables` refresh, `NoTables` full refresh
+- [PipelinesHandler.scala:546](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L546) — **storage is mandatory**, validated server-side: `"Storage must be specified to start a run."`
+- [PipelinesHandler.scala:559](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L559) — `dryRunPipeline()` versus `runPipeline()`: a dry run resolves and validates the whole graph without executing it
+- [PipelinesHandler.scala:536](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L536) — the failure-event dance: a `RunProgress(FAILED)` event is **captured and not forwarded**, then rethrown after the run, so the client sees the error once rather than twice; `RunProgress(CANCELED)` throws immediately
+- [PipelinesHandler.scala:558](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L558) — `sessionHolder.cachePipelineExecution`, so a running pipeline is addressable for later commands
 
 !!! info "A dry run is the cheapest way to validate a pipeline"
 
@@ -288,12 +288,12 @@ block the pipeline. The interesting part is the backpressure policy.
 
 **Anchor files:**
 
-- [PipelineEventSender.scala:42](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelineEventSender.scala#L42) — the class, `AutoCloseable` so `Using.resource` guarantees a flush
-- [PipelineEventSender.scala:49](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelineEventSender.scala#L49) — `queueCapacity` from `spark.sql.pipelines.event.queue.capacity` (1000) — the **one config in the whole `spark.sql.pipelines.*` family read by this group**
-- [PipelineEventSender.scala:54](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelineEventSender.scala#L54) — a single daemon thread named for the session
-- [PipelineEventSender.scala:94](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelineEventSender.scala#L94) — `shouldEnqueueEvent`, the policy: `RunProgress` **always**, terminal `FlowProgress` **always**, everything else **only if the queue has room**
-- [PipelineEventSender.scala:118](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelineEventSender.scala#L118) — `shutdown` waits with `Long.MaxValue` timeout, "disregard the timeout since we want all events to be processed"
-- [PipelineEventSender.scala:90](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelineEventSender.scala#L90) — sending after shutdown is an explicit `IllegalStateException` rather than a silent no-op
+- [PipelineEventSender.scala:42](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelineEventSender.scala#L42) — the class, `AutoCloseable` so `Using.resource` guarantees a flush
+- [PipelineEventSender.scala:49](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelineEventSender.scala#L49) — `queueCapacity` from `spark.sql.pipelines.event.queue.capacity` (1000) — the **one config in the whole `spark.sql.pipelines.*` family read by this group**
+- [PipelineEventSender.scala:54](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelineEventSender.scala#L54) — a single daemon thread named for the session
+- [PipelineEventSender.scala:94](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelineEventSender.scala#L94) — `shouldEnqueueEvent`, the policy: `RunProgress` **always**, terminal `FlowProgress` **always**, everything else **only if the queue has room**
+- [PipelineEventSender.scala:118](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelineEventSender.scala#L118) — `shutdown` waits with `Long.MaxValue` timeout, "disregard the timeout since we want all events to be processed"
+- [PipelineEventSender.scala:90](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelineEventSender.scala#L90) — sending after shutdown is an explicit `IllegalStateException` rather than a silent no-op
 
 !!! warning "Intermediate progress events are dropped under backpressure, silently"
 
@@ -323,10 +323,10 @@ on the server, so nothing stops a user from putting `CREATE TABLE` or `INSERT` i
 
 **Anchor files:**
 
-- [PipelinesHandler.scala:152](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L152) — the check, with the intent stated in the scaladoc: "Pipeline definitions should be declarative and side-effect free"
-- [PipelinesHandler.scala:153](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L153) — the **allowlist**: `DescribeRelation`, `DescribeTablePartition`, `ShowTables`, `ShowTableProperties`, `ShowNamespacesCommand`, `ShowColumns`, `ShowFunctions`, `ShowViews`, `ShowCatalogsCommand`, `ShowCreateTable` — ten read-only commands, and nothing else
-- [PipelinesHandler.scala:170](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L170) — everything that is a `Command` is blocked, **plus** seven plans that are not `Command` subclasses but have side effects: `CreateTableAsSelect`, `CreateTable`, `CreateView`, `InsertIntoStatement`, `RenameTable`, `CreateNamespace`, `DropView`
-- [PipelinesHandler.scala:180](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L180) — the error: `UNSUPPORTED_PIPELINE_SPARK_SQL_COMMAND`
+- [PipelinesHandler.scala:152](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L152) — the check, with the intent stated in the scaladoc: "Pipeline definitions should be declarative and side-effect free"
+- [PipelinesHandler.scala:153](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L153) — the **allowlist**: `DescribeRelation`, `DescribeTablePartition`, `ShowTables`, `ShowTableProperties`, `ShowNamespacesCommand`, `ShowColumns`, `ShowFunctions`, `ShowViews`, `ShowCatalogsCommand`, `ShowCreateTable` — ten read-only commands, and nothing else
+- [PipelinesHandler.scala:170](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L170) — everything that is a `Command` is blocked, **plus** seven plans that are not `Command` subclasses but have side effects: `CreateTableAsSelect`, `CreateTable`, `CreateView`, `InsertIntoStatement`, `RenameTable`, `CreateNamespace`, `DropView`
+- [PipelinesHandler.scala:181](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/pipelines/PipelinesHandler.scala#L181) — the error: `UNSUPPORTED_PIPELINE_SPARK_SQL_COMMAND`
 
 !!! warning "The scaladoc calls it 'best-effort', and it is an allowlist plus a denylist"
 
@@ -352,9 +352,9 @@ request's `UserContext` extensions rather than in the plan.
 
 **Anchor files:**
 
-- [PipelineAnalysisContextUtils.scala:33](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/utils/PipelineAnalysisContextUtils.scala#L33) — the object, unpacking typed extensions out of the `UserContext`'s `Any` list
-- [PipelineAnalysisContextUtils.scala:52](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/utils/PipelineAnalysisContextUtils.scala#L52) `hasPipelineAnalysisContext` and [:57](https://github.com/apache/spark/blob/v4.2.0/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/utils/PipelineAnalysisContextUtils.scala#L57) `isInsidePipelineFlowFunction` — the two predicates
-- [pipelines.proto:371](https://github.com/apache/spark/blob/v4.2.0/sql/connect/common/src/main/protobuf/spark/connect/pipelines.proto#L371) — the message: dataflow graph id, the top-level pipeline file, and an optional flow name
+- [PipelineAnalysisContextUtils.scala:33](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/utils/PipelineAnalysisContextUtils.scala#L33) — the object, unpacking typed extensions out of the `UserContext`'s `Any` list
+- [PipelineAnalysisContextUtils.scala:52](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/utils/PipelineAnalysisContextUtils.scala#L52) `hasPipelineAnalysisContext` and [:57](https://github.com/apache/spark/blob/v4.2.1/sql/connect/server/src/main/scala/org/apache/spark/sql/connect/utils/PipelineAnalysisContextUtils.scala#L57) `isInsidePipelineFlowFunction` — the two predicates
+- [pipelines.proto:371](https://github.com/apache/spark/blob/v4.2.1/sql/connect/common/src/main/protobuf/spark/connect/pipelines.proto#L371) — the message: dataflow graph id, the top-level pipeline file, and an optional flow name
 
 !!! info "`UserContext.extensions` is a general side-channel"
 
@@ -380,9 +380,9 @@ fails, how a streaming table is incrementally maintained, how CDC is actually ap
 
 **Where to look next:**
 
-- [sql/pipelines/graph/](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph) — `GraphRegistrationContext`, `DataflowGraph`, `FlowAnalysis`, `GraphIdentifierManager`, `PipelineUpdateContextImpl`, `TriggeredGraphExecution`, `GraphExecution`. This is the `sql/pipelines — graph` group
-- [sql/pipelines/autocdc/](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/autocdc) — the SCD1/SCD2 application logic. The `sql/pipelines — autocdc` group
-- [sql/pipelines/common/](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/common), [logging/](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging), [util/](https://github.com/apache/spark/blob/v4.2.0/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util) — `FlowStatus`, `PipelineEvent`, `RunProgress`, `FlowProgress`. The `sql/pipelines — pipeline-runtime` group
+- [sql/pipelines/graph/](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/graph) — `GraphRegistrationContext`, `DataflowGraph`, `FlowAnalysis`, `GraphIdentifierManager`, `PipelineUpdateContextImpl`, `TriggeredGraphExecution`, `GraphExecution`. This is the `sql/pipelines — graph` group
+- [sql/pipelines/autocdc/](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/autocdc) — the SCD1/SCD2 application logic. The `sql/pipelines — autocdc` group
+- [sql/pipelines/common/](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/common), [logging/](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/logging), [util/](https://github.com/apache/spark/blob/v4.2.1/sql/pipelines/src/main/scala/org/apache/spark/sql/pipelines/util) — `FlowStatus`, `PipelineEvent`, `RunProgress`, `FlowProgress`. The `sql/pipelines — pipeline-runtime` group
 - `python/pyspark/pipelines/` — the `@dp.table` / `@dp.materialized_view` decorators, the YAML spec format and the `spark-pipelines` CLI. **Outside every source root the map indexes**, like the PySpark Connect client
 
 !!! info "Retry and concurrency behaviour is in `TriggeredGraphExecution`, not here"

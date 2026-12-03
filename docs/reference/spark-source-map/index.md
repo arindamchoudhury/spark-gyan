@@ -135,6 +135,9 @@ One row per learning-path topic. A topic is traced when its page exists under `t
 | A58 | Shuffle Bytes: Two Checksums, the Codec, and the Transport | — | — | ⬜ |
 | A59 | `transformWithState`: State Variables, Timers, and TTL | — | — | ⬜ |
 | A60 | Seeing Into a Running Query: the State Data Source and Named Sources | — | — | ⬜ |
+| A61 | Iceberg Table Maintenance: Rewrite, Expire, and the Orphan-File Footgun | — | — | ⬜ |
+| A62 | Apache Paimon: LSM Tables, Merge Engines, and Streaming Upserts | — | — | ⬜ |
+| A63 | Apache Amoro: Self-Optimizing as a Service | — | — | ⬜ |
 | E1 | Spark Internals: Memory, Execution, and Serialisation | — | — | ⬜ |
 | E2 | Unroll Memory: Materialising a Cached Partition Without an OOM | — | — | ⬜ |
 | E3 | Block Locking and Cache Visibility | — | — | ⬜ |
@@ -1234,42 +1237,42 @@ Which subsystems have been swept for source-concept discovery. Order by discover
 
 | Subsystem | Configs | Status | Spark version | When |
 |---|---|---|---|---|
-| sql/catalyst — analysis | 750 | ✅ complete | 4.2.0 | 2026-08-08 |
-| sql/catalyst — optimizer | — | ✅ complete | 4.2.0 | 2026-07-25 |
-| sql/catalyst — planner | — | ✅ complete | 4.2.0 | 2026-07-25 |
-| sql/catalyst — expressions | — | ✅ complete | 4.2.0 | 2026-07-26 |
-| sql/catalyst — types-parser | — | ✅ complete | 4.2.0 | 2026-07-26 |
-| sql/catalyst — framework | — | ✅ complete | 4.2.0 | 2026-07-26 |
-| core — rdd-layer | 546 | ✅ complete | 4.2.0 | 2026-07-25 |
-| core — execution-engine | — | ✅ complete | 4.2.0 | 2026-08-09 |
-| core — shuffle-memory | — | ✅ complete | 4.2.0 | 2026-07-25 |
-| core — storage-serializer | — | ✅ complete | 4.2.0 | 2026-08-09 |
-| core — submit-standalone | — | ✅ complete | 4.2.0 | 2026-07-25 |
-| core — monitoring | — | ✅ complete | 4.2.0 | 2026-07-25 |
-| core — config-security | — | ✅ complete | 4.2.0 | 2026-07-25 |
-| core — rpc-resources | — | ✅ complete | 4.2.0 | 2026-07-25 |
-| core — api-bridge | — | ✅ complete | 4.2.0 | 2026-08-09 |
-| resource-managers/kubernetes — driver-executor | 89 | ✅ complete | 4.2.0 | 2026-08-07 |
-| resource-managers/kubernetes — auth-networking | — | ✅ complete | 4.2.0 | 2026-08-07 |
-| resource-managers/yarn — am-executor | 61 | ✅ complete | 4.2.0 | 2026-08-08 |
-| sql/connect — client-server | 44 | ✅ complete | 4.2.0 | 2026-07-27 |
-| sql/connect — declarative-pipelines | — | ✅ complete | 4.2.0 | 2026-07-27 |
-| streaming — dstream | 28 | ✅ complete | 4.2.0 | 2026-08-08 |
-| sql/hive — hive-metastore | 17 | ✅ complete | 4.2.0 | 2026-07-28 |
-| connector/kafka-0-10 — consumer | 8 | ✅ complete | 4.2.0 | 2026-08-08 |
-| connector/kafka-0-10-sql — source-sink | 8 | ✅ complete | 4.2.0 | 2026-08-08 |
-| connector/profiler — async-profiler | 7 | ✅ complete | 4.2.0 | 2026-07-27 |
-| connector/kafka-0-10-token-provider — auth | — | ✅ complete | 4.2.0 | 2026-08-08 |
-| sql/core — query-execution | — | ✅ complete | 4.2.0 | 2026-08-08 |
-| sql/core — joins-exec | — | ✅ complete | 4.2.0 | 2026-08-01 |
-| sql/core — adaptive | — | ✅ complete | 4.2.0 | 2026-08-02 |
-| sql/core — datasources | — | ✅ complete | 4.2.0 | 2026-08-09 |
-| sql/core — agg-window-exchange | — | ✅ complete | 4.2.0 | 2026-08-06 |
-| sql/core — python-arrow | — | ✅ complete | 4.2.0 | 2026-08-06 |
-| sql/core — streaming-exec | — | ✅ complete | 4.2.0 | 2026-08-09 |
-| sql/core — classic-api | — | ✅ complete | 4.2.0 | 2026-08-06 |
-| sql/core — sql-scripting | — | ✅ complete | 4.2.0 | 2026-08-07 |
-| sql/pipelines — graph | — | ✅ complete | 4.2.0 | 2026-08-07 |
-| sql/pipelines — autocdc | — | ✅ complete | 4.2.0 | 2026-08-07 |
-| sql/pipelines — pipeline-runtime | — | ✅ complete | 4.2.0 | 2026-08-07 |
+| sql/catalyst — analysis | 751 | ✅ complete | 4.2.1 | 2026-08-08 |
+| sql/catalyst — optimizer | — | ✅ complete | 4.2.1 | 2026-07-25 |
+| sql/catalyst — planner | — | ✅ complete | 4.2.1 | 2026-07-25 |
+| sql/catalyst — expressions | — | ✅ complete | 4.2.1 | 2026-07-26 |
+| sql/catalyst — types-parser | — | ✅ complete | 4.2.1 | 2026-07-26 |
+| sql/catalyst — framework | — | ✅ complete | 4.2.1 | 2026-07-26 |
+| core — rdd-layer | 548 | ✅ complete | 4.2.1 | 2026-07-25 |
+| core — execution-engine | — | ✅ complete | 4.2.1 | 2026-08-09 |
+| core — shuffle-memory | — | ✅ complete | 4.2.1 | 2026-07-25 |
+| core — storage-serializer | — | ✅ complete | 4.2.1 | 2026-08-09 |
+| core — submit-standalone | — | ✅ complete | 4.2.1 | 2026-07-25 |
+| core — monitoring | — | ✅ complete | 4.2.1 | 2026-07-25 |
+| core — config-security | — | ✅ complete | 4.2.1 | 2026-07-25 |
+| core — rpc-resources | — | ✅ complete | 4.2.1 | 2026-07-25 |
+| core — api-bridge | — | ✅ complete | 4.2.1 | 2026-08-09 |
+| resource-managers/kubernetes — driver-executor | 89 | ✅ complete | 4.2.1 | 2026-08-07 |
+| resource-managers/kubernetes — auth-networking | — | ✅ complete | 4.2.1 | 2026-08-07 |
+| resource-managers/yarn — am-executor | 61 | ✅ complete | 4.2.1 | 2026-08-08 |
+| sql/connect — client-server | 44 | ✅ complete | 4.2.1 | 2026-07-27 |
+| sql/connect — declarative-pipelines | — | ✅ complete | 4.2.1 | 2026-07-27 |
+| streaming — dstream | 29 | ✅ complete | 4.2.1 | 2026-08-08 |
+| sql/hive — hive-metastore | 17 | ✅ complete | 4.2.1 | 2026-07-28 |
+| connector/kafka-0-10 — consumer | 8 | ✅ complete | 4.2.1 | 2026-08-08 |
+| connector/kafka-0-10-sql — source-sink | 8 | ✅ complete | 4.2.1 | 2026-08-08 |
+| connector/profiler — async-profiler | 7 | ✅ complete | 4.2.1 | 2026-07-27 |
+| connector/kafka-0-10-token-provider — auth | — | ✅ complete | 4.2.1 | 2026-08-08 |
+| sql/core — query-execution | — | ✅ complete | 4.2.1 | 2026-08-08 |
+| sql/core — joins-exec | — | ✅ complete | 4.2.1 | 2026-08-01 |
+| sql/core — adaptive | — | ✅ complete | 4.2.1 | 2026-08-02 |
+| sql/core — datasources | — | ✅ complete | 4.2.1 | 2026-08-09 |
+| sql/core — agg-window-exchange | — | ✅ complete | 4.2.1 | 2026-08-06 |
+| sql/core — python-arrow | — | ✅ complete | 4.2.1 | 2026-08-06 |
+| sql/core — streaming-exec | — | ✅ complete | 4.2.1 | 2026-08-09 |
+| sql/core — classic-api | — | ✅ complete | 4.2.1 | 2026-08-06 |
+| sql/core — sql-scripting | — | ✅ complete | 4.2.1 | 2026-08-07 |
+| sql/pipelines — graph | — | ✅ complete | 4.2.1 | 2026-08-07 |
+| sql/pipelines — autocdc | — | ✅ complete | 4.2.1 | 2026-08-07 |
+| sql/pipelines — pipeline-runtime | — | ✅ complete | 4.2.1 | 2026-08-07 |
 

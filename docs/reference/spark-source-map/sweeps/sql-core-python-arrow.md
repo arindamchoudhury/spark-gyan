@@ -1,6 +1,6 @@
 ---
 subsystem: sql/core
-spark_version: "4.2.0"
+spark_version: "4.2.1"
 swept_at: 2026-08-06
 group: python-arrow
 all_groups: [query-execution, joins-exec, adaptive, datasources, agg-window-exchange, python-arrow, streaming-exec, classic-api, sql-scripting]
@@ -129,9 +129,9 @@ Two guards are worth knowing because they produce internal errors rather than pl
 
 **Anchor files:**
 
-- [ExtractPythonUDFs.scala:162](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ExtractPythonUDFs.scala#L162) — the rule
-- [ExtractPythonUDFs.scala:297](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ExtractPythonUDFs.scala#L297) — `extract`, the rewrite, the two internal errors, and the recursive call
-- [ExtractPythonUDFs.scala:384](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ExtractPythonUDFs.scala#L384) — `ExtractPythonUDTFs`, the same idea for `Generate`
+- [ExtractPythonUDFs.scala:162](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ExtractPythonUDFs.scala#L162) — the rule
+- [ExtractPythonUDFs.scala:297](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ExtractPythonUDFs.scala#L297) — `extract`, the rewrite, the two internal errors, and the recursive call
+- [ExtractPythonUDFs.scala:384](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ExtractPythonUDFs.scala#L384) — `ExtractPythonUDTFs`, the same idea for `Generate`
 
 **Maps to topics:** I3, A1
 
@@ -159,8 +159,8 @@ shows it directly.
 
 **Anchor files:**
 
-- [ExtractPythonUDFs.scala:196](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ExtractPythonUDFs.scala#L196) — `shouldExtractUDFExpressionTree`, with the `foo(bar(baz()))` worked example in the scaladoc
-- [ExtractPythonUDFs.scala:232](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ExtractPythonUDFs.scala#L232) — `collectEvaluableUDFsFromExpressions`, `firstVisitedScalarUDFEvalType` and the iterator-UDF exclusion
+- [ExtractPythonUDFs.scala:196](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ExtractPythonUDFs.scala#L196) — `shouldExtractUDFExpressionTree`, with the `foo(bar(baz()))` worked example in the scaladoc
+- [ExtractPythonUDFs.scala:232](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ExtractPythonUDFs.scala#L232) — `collectEvaluableUDFsFromExpressions`, `firstVisitedScalarUDFEvalType` and the iterator-UDF exclusion
 
 **Maps to topics:** I3, A5
 
@@ -187,7 +187,7 @@ have fused into one node.
 
 **Anchor files:**
 
-- [ExtractPythonUDFs.scala:333](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ExtractPythonUDFs.scala#L333) — the eval-type dispatch and the warning
+- [ExtractPythonUDFs.scala:333](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ExtractPythonUDFs.scala#L333) — the eval-type dispatch and the warning
 - `catalyst/expressions/PythonUDF.scala:55` — `correctEvalType` and its recursive `containsUDT`
   (in `sql/catalyst`, the `expressions` group's scope)
 
@@ -215,8 +215,8 @@ node, above or below, never inside.
 
 **Anchor files:**
 
-- [ExtractPythonUDFs.scala:39](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ExtractPythonUDFs.scala#L39) — `ExtractPythonUDFFromAggregate`
-- [ExtractPythonUDFs.scala:92](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ExtractPythonUDFs.scala#L92) — `ExtractGroupingPythonUDFFromAggregate`, and the ordering requirement in its scaladoc
+- [ExtractPythonUDFs.scala:39](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ExtractPythonUDFs.scala#L39) — `ExtractPythonUDFFromAggregate`
+- [ExtractPythonUDFs.scala:92](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ExtractPythonUDFs.scala#L92) — `ExtractGroupingPythonUDFFromAggregate`, and the ordering requirement in its scaladoc
 
 **Maps to topics:** I3, B6
 
@@ -248,12 +248,12 @@ per input row → `evaluate(...)` (subclass) → `JoinedRow(queue.remove(), outp
 
 **Anchor files:**
 
-- [EvalPythonExec.scala:62](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/EvalPythonExec.scala#L62) — the trait and its `output`
-- [EvalPythonEvaluatorFactory.scala:62](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/EvalPythonEvaluatorFactory.scala#L62) — `eval`: the queue, the argument dedup, the join
-- [EvalPythonEvaluatorFactory.scala:50](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/EvalPythonEvaluatorFactory.scala#L50) — `collectFunctions`, which flattens a nested UDF chain into `ChainedPythonFunctions`
-- [HybridQueue.scala:47](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/HybridQueue.scala#L47) — the generic spillable queue and its `spill`
-- [RowQueue.scala:52](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/RowQueue.scala#L52) — `InMemoryRowQueue`'s page format, including the `-1` end-of-page marker; `DiskRowQueue` at :96, `HybridRowQueue` at :156
-- [EvalPythonUDTFExec.scala:37](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/EvalPythonUDTFExec.scala#L37) — the same queue-and-join structure for UDTFs
+- [EvalPythonExec.scala:62](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/EvalPythonExec.scala#L62) — the trait and its `output`
+- [EvalPythonEvaluatorFactory.scala:62](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/EvalPythonEvaluatorFactory.scala#L62) — `eval`: the queue, the argument dedup, the join
+- [EvalPythonEvaluatorFactory.scala:50](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/EvalPythonEvaluatorFactory.scala#L50) — `collectFunctions`, which flattens a nested UDF chain into `ChainedPythonFunctions`
+- [HybridQueue.scala:47](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/HybridQueue.scala#L47) — the generic spillable queue and its `spill`
+- [RowQueue.scala:52](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/RowQueue.scala#L52) — `InMemoryRowQueue`'s page format, including the `-1` end-of-page marker; `DiskRowQueue` at :96, `HybridRowQueue` at :156
+- [EvalPythonUDTFExec.scala:37](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/EvalPythonUDTFExec.scala#L37) — the same queue-and-join structure for UDTFs
 
 **Maps to topics:** I3, E1, I6
 
@@ -270,9 +270,9 @@ row** here, not per batch.
 
 **Anchor files:**
 
-- [BatchEvalPythonExec.scala:37](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/BatchEvalPythonExec.scala#L37) — the operator
-- [BatchEvalPythonExec.scala:77](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/BatchEvalPythonExec.scala#L77) — `evaluate`: pickler registration, the runner, the unpickle loop, the single-UDF fast path
-- [PythonUDFRunner.scala:33](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/PythonUDFRunner.scala#L33) — `BasePythonUDFRunner`; `writeUDFs` at :176
+- [BatchEvalPythonExec.scala:37](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/BatchEvalPythonExec.scala#L37) — the operator
+- [BatchEvalPythonExec.scala:77](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/BatchEvalPythonExec.scala#L77) — `evaluate`: pickler registration, the runner, the unpickle loop, the single-UDF fast path
+- [PythonUDFRunner.scala:33](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/PythonUDFRunner.scala#L33) — `BasePythonUDFRunner`; `writeUDFs` at :176
 
 **Configs:** `spark.sql.execution.python.udf.maxRecordsPerBatch`,
 `spark.sql.execution.python.udf.buffer.size`, `spark.sql.execution.pyspark.binaryAsBytes`
@@ -295,11 +295,11 @@ copied**. Row conversion is skipped entirely on the way in.
 
 **Anchor files:**
 
-- [ArrowEvalPythonExec.scala:41](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ArrowEvalPythonExec.scala#L41) — `BatchIterator`
-- [ArrowEvalPythonExec.scala:98](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ArrowEvalPythonExec.scala#L98) — `supportsColumnar` and the two-factory branch
-- [ColumnarArrowEvalPythonEvaluatorFactory.scala:66](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ColumnarArrowEvalPythonEvaluatorFactory.scala#L66) — the columnar evaluator, with the three combining strategies in its scaladoc
-- [ColumnarArrowPythonInput.scala:44](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ColumnarArrowPythonInput.scala#L44) — the zero-copy write path and its `isArrowBacked` guard
-- [ColumnarArrowPythonRunner.scala:34](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ColumnarArrowPythonRunner.scala#L34) — the runner that mixes them together
+- [ArrowEvalPythonExec.scala:41](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ArrowEvalPythonExec.scala#L41) — `BatchIterator`
+- [ArrowEvalPythonExec.scala:98](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ArrowEvalPythonExec.scala#L98) — `supportsColumnar` and the two-factory branch
+- [ColumnarArrowEvalPythonEvaluatorFactory.scala:66](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ColumnarArrowEvalPythonEvaluatorFactory.scala#L66) — the columnar evaluator, with the three combining strategies in its scaladoc
+- [ColumnarArrowPythonInput.scala:44](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ColumnarArrowPythonInput.scala#L44) — the zero-copy write path and its `isArrowBacked` guard
+- [ColumnarArrowPythonRunner.scala:34](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ColumnarArrowPythonRunner.scala#L34) — the runner that mixes them together
 
 **Configs:** `spark.sql.execution.arrow.maxRecordsPerBatch` (`10000`),
 `spark.sql.execution.arrow.pythonUDF.columnarInput.enabled`
@@ -327,10 +327,10 @@ Note the record limit is normalised at construction — a non-positive `maxRecor
 
 **Anchor files:**
 
-- [PythonArrowInput.scala:44](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/PythonArrowInput.scala#L44) — the trait, allocator, root and codec
-- [PythonArrowInput.scala:114](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/PythonArrowInput.scala#L114) — `BasicPythonArrowInput`
-- [PythonArrowInput.scala:161](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/PythonArrowInput.scala#L161) — `BatchedPythonArrowInput`; `writeSizedBatch` and the ARROW-4890 note at :194
-- [CoGroupedArrowPythonRunner.scala:39](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/CoGroupedArrowPythonRunner.scala#L39) — a hand-written writer for two schemas, with `ArrowUtils.failDuplicatedFieldNames` on each
+- [PythonArrowInput.scala:44](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/PythonArrowInput.scala#L44) — the trait, allocator, root and codec
+- [PythonArrowInput.scala:114](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/PythonArrowInput.scala#L114) — `BasicPythonArrowInput`
+- [PythonArrowInput.scala:161](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/PythonArrowInput.scala#L161) — `BatchedPythonArrowInput`; `writeSizedBatch` and the ARROW-4890 note at :194
+- [CoGroupedArrowPythonRunner.scala:39](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/CoGroupedArrowPythonRunner.scala#L39) — a hand-written writer for two schemas, with `ArrowUtils.failDuplicatedFieldNames` on each
 
 **Configs:** `spark.sql.execution.arrow.maxRecordsPerBatch`,
 `spark.sql.execution.arrow.maxBytesPerBatch`, `spark.sql.execution.arrow.useLargeVarTypes`
@@ -353,8 +353,8 @@ input batch size, and by default the JVM re-emits whatever batch shape Python pr
 
 **Anchor files:**
 
-- [PythonArrowOutput.scala:39](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/PythonArrowOutput.scala#L39) — the trait
-- [PythonArrowOutput.scala:102](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/PythonArrowOutput.scala#L102) — `read`, the `SpecialLengths` dispatch and the processor choice
+- [PythonArrowOutput.scala:39](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/PythonArrowOutput.scala#L39) — the trait
+- [PythonArrowOutput.scala:102](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/PythonArrowOutput.scala#L102) — `read`, the `SpecialLengths` dispatch and the processor choice
 
 **Configs:** `spark.sql.execution.arrow.maxRecordsPerOutputBatch`,
 `spark.sql.execution.arrow.maxBytesPerOutputBatch`
@@ -380,8 +380,8 @@ Anything not on that list is a JVM-side setting no matter how Python-sounding it
 
 **Anchor files:**
 
-- [ArrowPythonRunner.scala:154](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ArrowPythonRunner.scala#L154) — `getPythonRunnerConfMap`, the whole list
-- [ArrowPythonRunner.scala:33](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ArrowPythonRunner.scala#L33) — `BaseArrowPythonRunner` and the worker-behaviour overrides it reads from `SQLConf`
+- [ArrowPythonRunner.scala:154](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ArrowPythonRunner.scala#L154) — `getPythonRunnerConfMap`, the whole list
+- [ArrowPythonRunner.scala:33](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ArrowPythonRunner.scala#L33) — `BaseArrowPythonRunner` and the worker-behaviour overrides it reads from `SQLConf`
 
 **Maps to topics:** I3, A5
 
@@ -405,7 +405,7 @@ UDF. All of it is in the SQL tab per node, and it costs nothing to look at.
 
 **Anchor files:**
 
-- [PythonSQLMetrics.scala:37](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/PythonSQLMetrics.scala#L37) — the three metric maps
+- [PythonSQLMetrics.scala:37](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/PythonSQLMetrics.scala#L37) — the three metric maps
 
 **Maps to topics:** I3, E3, I7
 
@@ -432,8 +432,8 @@ govern how this operator treats it.
 
 **Anchor files:**
 
-- [ArrowPythonRunner.scala:56](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ArrowPythonRunner.scala#L56) — the whole block of overrides, one per flag
-- [PythonPlannerRunner.scala:145](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/PythonPlannerRunner.scala#L145) — the release-vs-destroy decision, and the "Python worker exited unexpectedly (crashed)" message
+- [ArrowPythonRunner.scala:56](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ArrowPythonRunner.scala#L56) — the whole block of overrides, one per flag
+- [PythonPlannerRunner.scala:145](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/PythonPlannerRunner.scala#L145) — the release-vs-destroy decision, and the "Python worker exited unexpectedly (crashed)" message
 
 **Maps to topics:** I3, E1, E3
 
@@ -461,9 +461,9 @@ on, and the check deliberately allows a nullable declared field to come back non
 
 **Anchor files:**
 
-- [MapInBatchExec.scala:36](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/MapInBatchExec.scala#L36) — the trait; the barrier branch and `withResources` at :75
-- [MapInBatchEvaluatorFactory.scala:50](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/MapInBatchEvaluatorFactory.scala#L50) — the struct wrap, the schema validation, the struct unwrap
-- [MapInPandasExec.scala:29](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/MapInPandasExec.scala#L29) / [MapInArrowExec.scala:29](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/MapInArrowExec.scala#L29) — the two eval types over the same trait
+- [MapInBatchExec.scala:36](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/MapInBatchExec.scala#L36) — the trait; the barrier branch and `withResources` at :75
+- [MapInBatchEvaluatorFactory.scala:50](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/MapInBatchEvaluatorFactory.scala#L50) — the struct wrap, the schema validation, the struct unwrap
+- [MapInPandasExec.scala:29](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/MapInPandasExec.scala#L29) / [MapInArrowExec.scala:29](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/MapInArrowExec.scala#L29) — the two eval types over the same trait
 
 **Configs:** `spark.sql.execution.arrow.pyspark.validateSchema.enabled`
 
@@ -489,10 +489,10 @@ and why one very large group is the failure mode of this API.
 
 **Anchor files:**
 
-- [FlatMapGroupsInBatchExec.scala:35](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/FlatMapGroupsInBatchExec.scala#L35) — the trait; distribution and ordering at :62
-- [PandasGroupUtils.scala:90](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/PandasGroupUtils.scala#L90) — `resolveArgOffsets`, the dedup
-- [PandasGroupUtils.scala:60](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/PandasGroupUtils.scala#L60) — `groupAndProject`
-- [FlatMapGroupsInPandasExec.scala:41](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/FlatMapGroupsInPandasExec.scala#L41) / [FlatMapGroupsInArrowExec.scala:40](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/FlatMapGroupsInArrowExec.scala#L40) — the two eval types
+- [FlatMapGroupsInBatchExec.scala:35](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/FlatMapGroupsInBatchExec.scala#L35) — the trait; distribution and ordering at :62
+- [PandasGroupUtils.scala:90](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/PandasGroupUtils.scala#L90) — `resolveArgOffsets`, the dedup
+- [PandasGroupUtils.scala:60](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/PandasGroupUtils.scala#L60) — `groupAndProject`
+- [FlatMapGroupsInPandasExec.scala:41](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/FlatMapGroupsInPandasExec.scala#L41) / [FlatMapGroupsInArrowExec.scala:40](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/FlatMapGroupsInArrowExec.scala#L40) — the two eval types
 
 **Configs:** `spark.sql.legacy.execution.pandas.groupedMap.assignColumnsByName`,
 `spark.sql.execution.pandas.structHandlingMode`
@@ -509,9 +509,9 @@ Duplicate field names in either schema are rejected up front.
 
 **Anchor files:**
 
-- [FlatMapCoGroupsInBatchExec.scala:34](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/FlatMapCoGroupsInBatchExec.scala#L34) — the binary operator
-- [CoGroupedArrowPythonRunner.scala:118](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/CoGroupedArrowPythonRunner.scala#L118) — `writeNextInputToStream`, the two writers
-- [FlatMapCoGroupsInPandasExec.scala:44](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/FlatMapCoGroupsInPandasExec.scala#L44) / [FlatMapCoGroupsInArrowExec.scala:44](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/FlatMapCoGroupsInArrowExec.scala#L44)
+- [FlatMapCoGroupsInBatchExec.scala:34](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/FlatMapCoGroupsInBatchExec.scala#L34) — the binary operator
+- [CoGroupedArrowPythonRunner.scala:118](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/CoGroupedArrowPythonRunner.scala#L118) — `writeNextInputToStream`, the two writers
+- [FlatMapCoGroupsInPandasExec.scala:44](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/FlatMapCoGroupsInPandasExec.scala#L44) / [FlatMapCoGroupsInArrowExec.scala:44](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/FlatMapCoGroupsInArrowExec.scala#L44)
 
 **Maps to topics:** A5, B7
 
@@ -530,9 +530,9 @@ wire the segment-tree metrics (they default to `None`).
 
 **Anchor files:**
 
-- [ArrowWindowPythonExec.scala:80](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ArrowWindowPythonExec.scala#L80) — the operator; supported eval types at :127
-- [ArrowWindowPythonEvaluatorFactory.scala:90](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ArrowWindowPythonEvaluatorFactory.scala#L90) — `computeWindowBoundHelpers`, the index arithmetic
-- [ArrowWindowPythonEvaluatorFactory.scala:196](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ArrowWindowPythonEvaluatorFactory.scala#L196) — where the bound columns are prepended, with the comment explaining why unbounded frames are skipped
+- [ArrowWindowPythonExec.scala:80](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ArrowWindowPythonExec.scala#L80) — the operator; supported eval types at :127
+- [ArrowWindowPythonEvaluatorFactory.scala:90](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ArrowWindowPythonEvaluatorFactory.scala#L90) — `computeWindowBoundHelpers`, the index arithmetic
+- [ArrowWindowPythonEvaluatorFactory.scala:196](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ArrowWindowPythonEvaluatorFactory.scala#L196) — where the bound columns are prepended, with the comment explaining why unbounded frames are skipped
 
 **Maps to topics:** A5, I2
 
@@ -546,7 +546,7 @@ mirroring the JVM aggregate path.
 
 **Anchor files:**
 
-- [ArrowAggregatePythonExec.scala:53](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ArrowAggregatePythonExec.scala#L53) — the operator; the session-window handling at :69 and the distribution at :82
+- [ArrowAggregatePythonExec.scala:53](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ArrowAggregatePythonExec.scala#L53) — the operator; the session-window handling at :69 and the distribution at :82
 
 **Maps to topics:** A5, B6
 
@@ -563,7 +563,7 @@ index materializes and caches the input, so the "free" index is a materializatio
 
 **Anchor files:**
 
-- [AttachDistributedSequenceExec.scala:38](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/AttachDistributedSequenceExec.scala#L38) — the operator; `cacheRDD` at :54
+- [AttachDistributedSequenceExec.scala:38](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/AttachDistributedSequenceExec.scala#L38) — the operator; `cacheRDD` at :54
 
 **Maps to topics:** I3, I5
 
@@ -592,10 +592,10 @@ The reader tracks `batchesLoaded`, `totalRowsProcessed`, `allocatedMemory` and
 
 **Anchor files:**
 
-- [ArrowConverters.scala:80](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/arrow/ArrowConverters.scala#L80) — the object; the batch-cut conditions at :171
-- [ArrowConverters.scala:447](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/arrow/ArrowConverters.scala#L447) — `fromBatchIterator`
-- [ArrowConverters.scala:543](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/arrow/ArrowConverters.scala#L543) — `toDataFrame` and the RDD-vs-`LocalRelation` threshold
-- [ArrowFileReadWrite.scala:88](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/arrow/ArrowFileReadWrite.scala#L88) — `save` / `load`, a DataFrame as a single Arrow file
+- [ArrowConverters.scala:80](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/arrow/ArrowConverters.scala#L80) — the object; the batch-cut conditions at :171
+- [ArrowConverters.scala:447](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/arrow/ArrowConverters.scala#L447) — `fromBatchIterator`
+- [ArrowConverters.scala:543](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/arrow/ArrowConverters.scala#L543) — `toDataFrame` and the RDD-vs-`LocalRelation` threshold
+- [ArrowFileReadWrite.scala:88](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/arrow/ArrowFileReadWrite.scala#L88) — `save` / `load`, a DataFrame as a single Arrow file
 
 **Configs:** `spark.sql.execution.arrow.pyspark.enabled`,
 `spark.sql.execution.arrow.pyspark.fallback.enabled`,
@@ -619,7 +619,7 @@ side; the reader looks the codec up from the IPC message.
 
 **Anchor files:**
 
-- [ArrowCompressionUtils.scala:25](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/arrow/ArrowCompressionUtils.scala#L25) — the object, the trap, and the three supported names
+- [ArrowCompressionUtils.scala:25](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/arrow/ArrowCompressionUtils.scala#L25) — the object, the trap, and the three supported names
 
 **Configs:** `spark.sql.execution.arrow.compression.codec`,
 `spark.sql.execution.arrow.compression.zstd.level`
@@ -637,7 +637,7 @@ and not on the Arrow one.
 
 **Anchor files:**
 
-- [EvaluatePython.scala:37](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/EvaluatePython.scala#L37) — the object; `toJava` at :63, `makeFromJava` at :119, the picklers at :279
+- [EvaluatePython.scala:37](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/EvaluatePython.scala#L37) — the object; `toJava` at :63, `makeFromJava` at :119, the picklers at :279
 
 **Configs:** `spark.sql.execution.pyspark.binaryAsBytes`,
 `spark.sql.execution.pandas.convertToArrowArraySafely`,
@@ -660,10 +660,10 @@ produces "Python worker exited unexpectedly (crashed)" at *analysis* time, not t
 
 **Anchor files:**
 
-- [UserDefinedPythonFunction.scala:41](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/UserDefinedPythonFunction.scala#L41) — the UDF case class and `builder`
-- [UserDefinedPythonFunction.scala:98](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/UserDefinedPythonFunction.scala#L98) — `UserDefinedPythonTableFunction`, and the fixed-vs-polymorphic branch at :140
-- [UserDefinedPythonFunction.scala:213](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/UserDefinedPythonFunction.scala#L213) — the analyze runner and how it parses back a schema, partitioning and ordering
-- [PythonPlannerRunner.scala:42](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/PythonPlannerRunner.scala#L42) — `runInPython`, worker creation, broadcast write, error handling
+- [UserDefinedPythonFunction.scala:41](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/UserDefinedPythonFunction.scala#L41) — the UDF case class and `builder`
+- [UserDefinedPythonFunction.scala:98](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/UserDefinedPythonFunction.scala#L98) — `UserDefinedPythonTableFunction`, and the fixed-vs-polymorphic branch at :140
+- [UserDefinedPythonFunction.scala:213](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/UserDefinedPythonFunction.scala#L213) — the analyze runner and how it parses back a schema, partitioning and ordering
+- [PythonPlannerRunner.scala:42](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/PythonPlannerRunner.scala#L42) — `runInPython`, worker creation, broadcast write, error handling
 
 **Configs:** `spark.sql.planner.pythonExecution.memory`, `spark.python.use.daemon`
 
@@ -690,12 +690,12 @@ consumes a whole relation rather than a row.
 
 **Anchor files:**
 
-- [ExtractPythonUDFs.scala:390](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ExtractPythonUDFs.scala#L390) — the three-way eval-type dispatch
-- [EvalPythonUDTFExec.scala:37](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/EvalPythonUDTFExec.scala#L37) — the shared trait and its queue
-- [BatchEvalPythonUDTFExec.scala:46](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/BatchEvalPythonUDTFExec.scala#L46) — the pickle operator; `PythonUDTFRunner` at :104
-- [ArrowEvalPythonUDTFExec.scala:43](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ArrowEvalPythonUDTFExec.scala#L43) — the Arrow operator and its `BatchIterator`
-- [ArrowPythonUDTFRunner.scala:36](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ArrowPythonUDTFRunner.scala#L36) — the runner
-- [UserDefinedPythonFunction.scala:256](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/UserDefinedPythonFunction.scala#L256) — `receiveFromPython`: how the analyze reply becomes a `PythonUDTFAnalyzeResult`
+- [ExtractPythonUDFs.scala:390](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ExtractPythonUDFs.scala#L390) — the three-way eval-type dispatch
+- [EvalPythonUDTFExec.scala:37](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/EvalPythonUDTFExec.scala#L37) — the shared trait and its queue
+- [BatchEvalPythonUDTFExec.scala:46](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/BatchEvalPythonUDTFExec.scala#L46) — the pickle operator; `PythonUDTFRunner` at :104
+- [ArrowEvalPythonUDTFExec.scala:43](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ArrowEvalPythonUDTFExec.scala#L43) — the Arrow operator and its `BatchIterator`
+- [ArrowPythonUDTFRunner.scala:36](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/ArrowPythonUDTFRunner.scala#L36) — the runner
+- [UserDefinedPythonFunction.scala:256](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/UserDefinedPythonFunction.scala#L256) — `receiveFromPython`: how the analyze reply becomes a `PythonUDTFAnalyzeResult`
 
 **Configs:** `spark.sql.execution.pythonUDTF.arrow.enabled`,
 `spark.sql.legacy.execution.pythonUDTF.pandas.conversion.enabled`
@@ -721,8 +721,8 @@ rate-limited one. Records can be prefetched, with a status code telling the JVM 
 
 **Anchor files:**
 
-- [streaming/PythonStreamingSourceRunner.scala:44](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/PythonStreamingSourceRunner.scala#L44) — the function-id table
-- [streaming/PythonStreamingSourceRunner.scala:73](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/PythonStreamingSourceRunner.scala#L73) — the runner; `init` at :96, `checkSupportedFeatures` at :143, `latestOffset` at :205
+- [streaming/PythonStreamingSourceRunner.scala:44](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/PythonStreamingSourceRunner.scala#L44) — the function-id table
+- [streaming/PythonStreamingSourceRunner.scala:73](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/PythonStreamingSourceRunner.scala#L73) — the runner; `init` at :96, `checkSupportedFeatures` at :143, `latestOffset` at :205
 
 **Configs:** `spark.sql.pyspark.dataSource.profiler`, `spark.sql.python.filterPushdown.enabled`
 
@@ -753,12 +753,12 @@ configuration applies underneath.
 
 **Anchor files:**
 
-- [streaming/TransformWithStateInPySparkStateServer.scala:54](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/TransformWithStateInPySparkStateServer.scala#L54) — the server; the scaladoc describing the per-task thread and dedicated socket at :45
-- [streaming/TransformWithStateInPySparkStateServer.scala:215](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/TransformWithStateInPySparkStateServer.scala#L215) — `handleRequest`, the full method dispatch
-- [streaming/TransformWithStateInPySparkExec.scala:69](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/TransformWithStateInPySparkExec.scala#L69) — the operator; `driverProcessorHandle` and the schema declaration at :130
-- [streaming/TransformWithStateInPySparkPythonRunner.scala:49](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/TransformWithStateInPySparkPythonRunner.scala#L49) — the runner; the initial-state and pre-init variants at :122 and :291
-- [streaming/TransformWithStateInPySparkDeserializer.scala:38](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/TransformWithStateInPySparkDeserializer.scala#L38) — the row deserializer
-- [streaming/benchmark/BenchmarkTransformWithStateInPySparkStateServer.scala](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/benchmark/BenchmarkTransformWithStateInPySparkStateServer.scala) — Spark's own benchmark for the server, which is itself evidence the round-trip cost is the concern
+- [streaming/TransformWithStateInPySparkStateServer.scala:55](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/TransformWithStateInPySparkStateServer.scala#L55) — the server; the scaladoc describing the per-task thread and dedicated socket at :45
+- [streaming/TransformWithStateInPySparkStateServer.scala:223](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/TransformWithStateInPySparkStateServer.scala#L223) — `handleRequest`, the full method dispatch
+- [streaming/TransformWithStateInPySparkExec.scala:69](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/TransformWithStateInPySparkExec.scala#L69) — the operator; `driverProcessorHandle` and the schema declaration at :130
+- [streaming/TransformWithStateInPySparkPythonRunner.scala:49](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/TransformWithStateInPySparkPythonRunner.scala#L49) — the runner; the initial-state and pre-init variants at :122 and :291
+- [streaming/TransformWithStateInPySparkDeserializer.scala:38](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/TransformWithStateInPySparkDeserializer.scala#L38) — the row deserializer
+- [streaming/benchmark/BenchmarkTransformWithStateInPySparkStateServer.scala](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/benchmark/BenchmarkTransformWithStateInPySparkStateServer.scala) — Spark's own benchmark for the server, which is itself evidence the round-trip cost is the concern
 
 **Configs:** `spark.sql.execution.arrow.transformWithStateInPySpark.maxStateRecordsPerBatch`,
 `spark.python.unix.domain.socket.enabled`
@@ -779,10 +779,10 @@ socket: the in-stream encoding works only when state is read and written *at gro
 
 **Anchor files:**
 
-- [streaming/ApplyInPandasWithStateWriter.scala:50](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/ApplyInPandasWithStateWriter.scala#L50) — the writer and the two Arrow writers
-- [streaming/BaseStreamingArrowWriter.scala:31](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/BaseStreamingArrowWriter.scala#L31) — the shared group/batch bookkeeping
-- [streaming/ApplyInPandasWithStatePythonRunner.scala:56](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/ApplyInPandasWithStatePythonRunner.scala#L56) — the runner
-- [streaming/FlatMapGroupsInPandasWithStateExec.scala:58](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/FlatMapGroupsInPandasWithStateExec.scala#L58) — the operator
+- [streaming/ApplyInPandasWithStateWriter.scala:50](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/ApplyInPandasWithStateWriter.scala#L50) — the writer and the two Arrow writers
+- [streaming/BaseStreamingArrowWriter.scala:31](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/BaseStreamingArrowWriter.scala#L31) — the shared group/batch bookkeeping
+- [streaming/ApplyInPandasWithStatePythonRunner.scala:56](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/ApplyInPandasWithStatePythonRunner.scala#L56) — the runner
+- [streaming/FlatMapGroupsInPandasWithStateExec.scala:58](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/FlatMapGroupsInPandasWithStateExec.scala#L58) — the operator
 
 **Maps to topics:** A8, A5
 
@@ -796,8 +796,8 @@ the writer thread can finish.
 
 **Anchor files:**
 
-- [streaming/PythonForeachWriter.scala:78](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/PythonForeachWriter.scala#L78) — the writer and the sequence described in its scaladoc
-- [streaming/PythonForeachWriter.scala:42](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/PythonForeachWriter.scala#L42) — `WriterThread`, and the comment about the indirect data-shipping trick
+- [streaming/PythonForeachWriter.scala:78](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/PythonForeachWriter.scala#L78) — the writer and the sequence described in its scaladoc
+- [streaming/PythonForeachWriter.scala:42](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/streaming/PythonForeachWriter.scala#L42) — `WriterThread`, and the comment about the indirect data-shipping trick
 
 **Maps to topics:** A8, A7
 
@@ -810,7 +810,7 @@ UDF can now be retrieved as data instead of being lost in an executor's stdout.
 
 **Anchor files:**
 
-- [PythonWorkerLogsExec.scala:29](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/python/PythonWorkerLogsExec.scala#L29) — the operator; `getBlockIds` at :55
+- [PythonWorkerLogsExec.scala:29](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/python/PythonWorkerLogsExec.scala#L29) — the operator; `getBlockIds` at :55
 
 **Configs:** `spark.sql.pyspark.worker.logging.enabled`,
 `spark.executor.python.worker.log.details`

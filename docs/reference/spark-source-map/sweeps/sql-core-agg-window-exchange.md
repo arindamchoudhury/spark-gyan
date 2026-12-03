@@ -1,6 +1,6 @@
 ---
 subsystem: sql/core
-spark_version: "4.2.0"
+spark_version: "4.2.1"
 swept_at: 2026-08-06
 group: agg-window-exchange
 all_groups: [query-execution, joins-exec, adaptive, datasources, agg-window-exchange, python-arrow, streaming-exec, classic-api, sql-scripting]
@@ -140,9 +140,9 @@ it during a merge would double-filter.
 
 **Anchor files:**
 
-- [AggUtils.scala:69](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggUtils.scala#L69) — `createAggregate`, the ladder
-- [AggUtils.scala:35](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggUtils.scala#L35) — `mayRemoveAggFilters`
-- [AggUtils.scala:591](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggUtils.scala#L591) — `forceApplySortAggregate`, testing-only
+- [AggUtils.scala:69](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggUtils.scala#L69) — `createAggregate`, the ladder
+- [AggUtils.scala:35](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggUtils.scala#L35) — `mayRemoveAggFilters`
+- [AggUtils.scala:591](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggUtils.scala#L591) — `forceApplySortAggregate`, testing-only
 
 **Configs:** `spark.sql.execution.useObjectHashAggregateExec` (default `true`, 2.2.0)
 
@@ -162,9 +162,9 @@ operator how many leading columns to skip before it finds those buffers.
 
 **Anchor files:**
 
-- [AggUtils.scala:126](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggUtils.scala#L126) — `planAggregateWithoutDistinct`
-- [AggUtils.scala:143](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggUtils.scala#L143) — the partial aggregate, `requiredChildDistributionExpressions = None`
-- [AggUtils.scala:163](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggUtils.scala#L163) — the final aggregate, which is what demands the shuffle
+- [AggUtils.scala:126](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggUtils.scala#L126) — `planAggregateWithoutDistinct`
+- [AggUtils.scala:143](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggUtils.scala#L143) — the partial aggregate, `requiredChildDistributionExpressions = None`
+- [AggUtils.scala:163](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggUtils.scala#L163) — the final aggregate, which is what demands the shuffle
 
 **Maps to topics:** B6, I5
 
@@ -187,8 +187,8 @@ already-unique input.
 
 **Anchor files:**
 
-- [AggUtils.scala:175](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggUtils.scala#L175) — `planAggregateWithOneDistinct`
-- [AggUtils.scala:242](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggUtils.scala#L242) — stage 3, where the distinct function is rewritten and `isDistinct` is preserved only for display
+- [AggUtils.scala:175](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggUtils.scala#L175) — `planAggregateWithOneDistinct`
+- [AggUtils.scala:242](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggUtils.scala#L242) — stage 3, where the distinct function is rewritten and `isDistinct` is preserved only for display
 
 !!! warning "This path handles exactly one distinct expression"
 
@@ -223,11 +223,11 @@ forces the fallback after N rows and also caps the fast-map capacity to `log2(N)
 
 **Anchor files:**
 
-- [HashAggregateExec.scala:51](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/HashAggregateExec.scala#L51) — the operator; scaladoc at :49 states the fallback outright
-- [HashAggregateExec.scala:80](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/HashAggregateExec.scala#L80) — `testFallbackStartsAt`
-- [TungstenAggregationIterator.scala:184](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/TungstenAggregationIterator.scala#L184) — `processInputs`, the spill loop
-- [TungstenAggregationIterator.scala:251](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/TungstenAggregationIterator.scala#L251) — `switchToSortBasedAggregation`
-- [HashAggregateExec.scala:665](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/HashAggregateExec.scala#L665) — the generated `findOrInsertRegularHashMap`, including the `AGGREGATE_OUT_OF_MEMORY` throw
+- [HashAggregateExec.scala:51](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/HashAggregateExec.scala#L51) — the operator; scaladoc at :49 states the fallback outright
+- [HashAggregateExec.scala:80](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/HashAggregateExec.scala#L80) — `testFallbackStartsAt`
+- [TungstenAggregationIterator.scala:184](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/TungstenAggregationIterator.scala#L184) — `processInputs`, the spill loop
+- [TungstenAggregationIterator.scala:251](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/TungstenAggregationIterator.scala#L251) — `switchToSortBasedAggregation`
+- [HashAggregateExec.scala:665](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/HashAggregateExec.scala#L665) — the generated `findOrInsertRegularHashMap`, including the `AGGREGATE_OUT_OF_MEMORY` throw
 
 **Maps to topics:** B6, I6
 
@@ -261,11 +261,11 @@ When the flag is on but the query is ineligible, the operator logs at INFO and m
 
 **Anchor files:**
 
-- [HashAggregateExec.scala:386](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/HashAggregateExec.scala#L386) — `checkIfFastHashMapSupported`, all three gates
-- [HashAggregateExec.scala:411](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/HashAggregateExec.scala#L411) — `enableTwoLevelHashMap`, and the INFO-log-and-continue path
-- [HashMapGenerator.scala:34](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/HashMapGenerator.scala#L34) — the shared generator skeleton
-- [RowBasedHashMapGenerator.scala:149](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/RowBasedHashMapGenerator.scala#L149) — the two-step linear probe
-- [VectorizedHashMapGenerator.scala:45](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/VectorizedHashMapGenerator.scala#L45) — the columnar variant
+- [HashAggregateExec.scala:386](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/HashAggregateExec.scala#L386) — `checkIfFastHashMapSupported`, all three gates
+- [HashAggregateExec.scala:411](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/HashAggregateExec.scala#L411) — `enableTwoLevelHashMap`, and the INFO-log-and-continue path
+- [HashMapGenerator.scala:34](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/HashMapGenerator.scala#L34) — the shared generator skeleton
+- [RowBasedHashMapGenerator.scala:149](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/RowBasedHashMapGenerator.scala#L149) — the two-step linear probe
+- [VectorizedHashMapGenerator.scala:45](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/VectorizedHashMapGenerator.scala#L45) — the columnar variant
 
 **Configs:** `spark.sql.codegen.aggregate.map.twolevel.enabled` (`true`, 2.3.0),
 `spark.sql.codegen.aggregate.map.twolevel.partialOnly` (`true`, 3.2.1),
@@ -289,8 +289,8 @@ cannot express.
 
 **Anchor files:**
 
-- [AggregateCodegenSupport.scala:299](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggregateCodegenSupport.scala#L299) — `splitAggregateExpressions`
-- [AggregateCodegenSupport.scala:83](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggregateCodegenSupport.scala#L83) — `supportCodegen`
+- [AggregateCodegenSupport.scala:299](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggregateCodegenSupport.scala#L299) — `splitAggregateExpressions`
+- [AggregateCodegenSupport.scala:83](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggregateCodegenSupport.scala#L83) — `supportCodegen`
 
 **Configs:** `spark.sql.codegen.aggregate.splitAggregateFunc.enabled` (`true`, 3.0.0),
 `spark.sql.codegen.aggregate.sortAggregate.enabled` (`true`, 3.3.0)
@@ -312,10 +312,10 @@ groups falls back; one over 100 groups holding a million elements each does not.
 
 **Anchor files:**
 
-- [ObjectHashAggregateExec.scala:60](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/ObjectHashAggregateExec.scala#L60) — the operator, `numTasksFallBacked` metric at :80
-- [ObjectAggregationIterator.scala:176](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/ObjectAggregationIterator.scala#L176) — the threshold check and the warning it logs
-- [ObjectAggregationIterator.scala:234](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/ObjectAggregationIterator.scala#L234) — `SortBasedAggregator`
-- [ObjectAggregationMap.scala:71](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/ObjectAggregationMap.scala#L71) — `dumpToExternalSorter`
+- [ObjectHashAggregateExec.scala:60](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/ObjectHashAggregateExec.scala#L60) — the operator, `numTasksFallBacked` metric at :80
+- [ObjectAggregationIterator.scala:176](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/ObjectAggregationIterator.scala#L176) — the threshold check and the warning it logs
+- [ObjectAggregationIterator.scala:234](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/ObjectAggregationIterator.scala#L234) — `SortBasedAggregator`
+- [ObjectAggregationMap.scala:71](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/ObjectAggregationMap.scala#L71) — `dumpToExternalSorter`
 
 **Configs:** `spark.sql.objectHashAggregate.sortBased.fallbackThreshold` (`128`, 2.2.0)
 
@@ -334,9 +334,9 @@ buffer, which is why `SELECT count(*) FROM empty_table` yields `0` rather than n
 
 **Anchor files:**
 
-- [SortAggregateExec.scala:34](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/SortAggregateExec.scala#L34) — the operator; `requiredChildOrdering` at :51
-- [SortBasedAggregationIterator.scala:123](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/SortBasedAggregationIterator.scala#L123) — `processCurrentSortedGroup`
-- [SortBasedAggregationIterator.scala:179](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/SortBasedAggregationIterator.scala#L179) — the empty-input result
+- [SortAggregateExec.scala:34](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/SortAggregateExec.scala#L34) — the operator; `requiredChildOrdering` at :51
+- [SortBasedAggregationIterator.scala:123](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/SortBasedAggregationIterator.scala#L123) — `processCurrentSortedGroup`
+- [SortBasedAggregationIterator.scala:179](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/SortBasedAggregationIterator.scala#L179) — the empty-input result
 
 **Maps to topics:** B6
 
@@ -362,9 +362,9 @@ write. That call is what makes `TypedImperativeAggregate` work across a shuffle 
 
 **Anchor files:**
 
-- [AggregationIterator.scala:74](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggregationIterator.scala#L74) — `initializeAggregateFunctions`, buffer-offset assignment
-- [AggregationIterator.scala:156](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggregationIterator.scala#L156) — `generateProcessRow`, the two families and the filter
-- [AggregationIterator.scala:271](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggregationIterator.scala#L271) — the pre-shuffle `serializeAggregateBufferInPlace`
+- [AggregationIterator.scala:74](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggregationIterator.scala#L74) — `initializeAggregateFunctions`, buffer-offset assignment
+- [AggregationIterator.scala:156](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggregationIterator.scala#L156) — `generateProcessRow`, the two families and the filter
+- [AggregationIterator.scala:271](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggregationIterator.scala#L271) — the pre-shuffle `serializeAggregateBufferInPlace`
 
 **Maps to topics:** B6, I3
 
@@ -392,11 +392,11 @@ window needs at least one other grouping key.
 
 **Anchor files:**
 
-- [AggUtils.scala:419](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggUtils.scala#L419) — `planStreamingAggregationForSession`, and the no-other-key error at :432
-- [AggUtils.scala:533](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggUtils.scala#L533) — `mayAppendUpdatingSessionExec`
-- [UpdatingSessionsExec.scala:39](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/UpdatingSessionsExec.scala#L39) — the operator and its ordering requirement
-- [UpdatingSessionsIterator.scala:40](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/UpdatingSessionsIterator.scala#L40) — the two row arrays
-- [MergingSessionsExec.scala:41](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/MergingSessionsExec.scala#L41) / [MergingSessionsIterator.scala:35](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/MergingSessionsIterator.scala#L35)
+- [AggUtils.scala:419](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggUtils.scala#L419) — `planStreamingAggregationForSession`, and the no-other-key error at :432
+- [AggUtils.scala:533](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/AggUtils.scala#L533) — `mayAppendUpdatingSessionExec`
+- [UpdatingSessionsExec.scala:39](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/UpdatingSessionsExec.scala#L39) — the operator and its ordering requirement
+- [UpdatingSessionsIterator.scala:40](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/UpdatingSessionsIterator.scala#L40) — the two row arrays
+- [MergingSessionsExec.scala:41](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/MergingSessionsExec.scala#L41) / [MergingSessionsIterator.scala:35](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/MergingSessionsIterator.scala#L35)
 
 **Configs:** `spark.sql.sessionWindow.buffer.in.memory.threshold` (`4096`, 3.2.0),
 `spark.sql.sessionWindow.buffer.spill.threshold` (3.2.0),
@@ -422,10 +422,10 @@ window needs at least one other grouping key.
 
 **Anchor files:**
 
-- [udaf.scala:349](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/udaf.scala#L349) — `ScalaUDAF`
-- [udaf.scala:487](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/udaf.scala#L487) — `ScalaAggregator`
-- [udaf.scala:575](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/udaf.scala#L575) — `ResolveEncodersInScalaAgg`
-- [TypedAggregateExpression.scala:32](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/TypedAggregateExpression.scala#L32) — the Dataset-API `Aggregator` hook, with a simple (single-primitive-buffer) and a complex variant
+- [udaf.scala:349](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/udaf.scala#L349) — `ScalaUDAF`
+- [udaf.scala:487](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/udaf.scala#L487) — `ScalaAggregator`
+- [udaf.scala:575](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/udaf.scala#L575) — `ResolveEncodersInScalaAgg`
+- [TypedAggregateExpression.scala:32](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/TypedAggregateExpression.scala#L32) — the Dataset-API `Aggregator` hook, with a simple (single-primitive-buffer) and a complex variant
 
 **Maps to topics:** I3, A5
 
@@ -444,8 +444,8 @@ columns can keep a child's `HashPartitioning` visible to operators above it.
 
 **Anchor files:**
 
-- [BaseAggregateExec.scala:30](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/BaseAggregateExec.scala#L30) — the trait
-- [BaseAggregateExec.scala:96](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/BaseAggregateExec.scala#L96) — `requiredChildDistribution` and the `numShufflePartitions` pin
+- [BaseAggregateExec.scala:30](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/BaseAggregateExec.scala#L30) — the trait
+- [BaseAggregateExec.scala:96](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/aggregate/BaseAggregateExec.scala#L96) — `requiredChildDistribution` and the `numShufflePartitions` pin
 
 **Maps to topics:** B6, A8
 
@@ -473,11 +473,11 @@ factory shape the Python/Arrow window operators reuse.
 
 **Anchor files:**
 
-- [WindowExecBase.scala:35](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowExecBase.scala#L35) — `requiredChildDistribution`, the `AllTuples` warning
-- [WindowExec.scala:115](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowExec.scala#L115) — `mapPartitionsWithEvaluator`
-- [WindowEvaluatorFactory.scala:91](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowEvaluatorFactory.scala#L91) — the buffer and its thresholds
-- [WindowEvaluatorFactory.scala:105](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowEvaluatorFactory.scala#L105) — `fetchNextPartition`
-- [ExternalAppendOnlyUnsafeRowArray.scala:48](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/ExternalAppendOnlyUnsafeRowArray.scala#L48) — the in-memory-then-spill array (lives in `execution/`, shared with the join and session paths)
+- [WindowExecBase.scala:35](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowExecBase.scala#L35) — `requiredChildDistribution`, the `AllTuples` warning
+- [WindowExec.scala:115](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowExec.scala#L115) — `mapPartitionsWithEvaluator`
+- [WindowEvaluatorFactory.scala:91](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowEvaluatorFactory.scala#L91) — the buffer and its thresholds
+- [WindowEvaluatorFactory.scala:105](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowEvaluatorFactory.scala#L105) — `fetchNextPartition`
+- [ExternalAppendOnlyUnsafeRowArray.scala:48](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/ExternalAppendOnlyUnsafeRowArray.scala#L48) — the in-memory-then-spill array (lives in `execution/`, shared with the join and session paths)
 
 **Configs:** `spark.sql.windowExec.buffer.in.memory.threshold` (`4096`, 2.2.1),
 `spark.sql.windowExec.buffer.spill.threshold` (2.2.0),
@@ -510,9 +510,9 @@ and eagerly constructing an `AggregateProcessor` for `Lag`/`Lead`/`NthValue` thr
 
 **Anchor files:**
 
-- [WindowEvaluatorFactoryBase.scala:226](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowEvaluatorFactoryBase.scala#L226) — the factory dispatch
-- [WindowEvaluatorFactoryBase.scala:211](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowEvaluatorFactoryBase.scala#L211) — the lazy-`processor` comment and its reason
-- [WindowFunctionFrame.scala:39](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowFunctionFrame.scala#L39) — the base class; the six implementations follow at :236, :347, :390, :422, :517, :565, :644
+- [WindowEvaluatorFactoryBase.scala:242](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowEvaluatorFactoryBase.scala#L242) — the factory dispatch
+- [WindowEvaluatorFactoryBase.scala:227](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowEvaluatorFactoryBase.scala#L227) — the lazy-`processor` comment and its reason
+- [WindowFunctionFrame.scala:39](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowFunctionFrame.scala#L39) — the base class; the six implementations follow at :236, :347, :390, :422, :517, :565, :644
 
 **Maps to topics:** I2
 
@@ -532,8 +532,8 @@ anything else reaches the internal-error case.
 
 **Anchor files:**
 
-- [WindowEvaluatorFactoryBase.scala:79](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowEvaluatorFactoryBase.scala#L79) — `createBoundOrdering`, all type cases
-- [BoundOrdering.scala:34](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/window/BoundOrdering.scala#L34) — `RowBoundOrdering`; `RangeBoundOrdering` at :46
+- [WindowEvaluatorFactoryBase.scala:95](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowEvaluatorFactoryBase.scala#L95) — `createBoundOrdering`, all type cases
+- [BoundOrdering.scala:34](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/window/BoundOrdering.scala#L34) — `RowBoundOrdering`; `RangeBoundOrdering` at :46
 
 **Maps to topics:** I2
 
@@ -551,8 +551,8 @@ expression IDs would otherwise disagree.
 
 **Anchor files:**
 
-- [AggregateProcessor.scala:44](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/window/AggregateProcessor.scala#L44) — `apply`
-- [AggregateProcessor.scala:61](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/window/AggregateProcessor.scala#L61) — the SPARK-14244 expression-ID note and the partition-size slot
+- [AggregateProcessor.scala:44](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/window/AggregateProcessor.scala#L44) — `apply`
+- [AggregateProcessor.scala:61](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/window/AggregateProcessor.scala#L61) — the SPARK-14244 expression-ID note and the partition-size slot
 
 **Maps to topics:** I2
 
@@ -594,12 +594,12 @@ The engineering around it is the interesting part:
 
 **Anchor files:**
 
-- [WindowEvaluatorFactoryBase.scala:359](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowEvaluatorFactoryBase.scala#L359) — `eligibleForSegTree`, all four gates
-- [WindowEvaluatorFactoryBase.scala:378](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowEvaluatorFactoryBase.scala#L378) — `estimateMaxCachedBlocks`
-- [SegmentTreeWindowFunctionFrame.scala:120](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/window/SegmentTreeWindowFunctionFrame.scala#L120) — `prepare`, and the fallback-commit ordering
-- [SegmentTreeWindowFunctionFrame.scala:235](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/window/SegmentTreeWindowFunctionFrame.scala#L235) — `writeRange`, the two forward-only cursors
-- [WindowSegmentTree.scala:207](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowSegmentTree.scala#L207) — `SegTreeSpiller` and the spill invariants
-- [WindowSegmentTree.scala:594](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowSegmentTree.scala#L594) — `EligibleAggregates`, the nine-entry allowlist
+- [WindowEvaluatorFactoryBase.scala:375](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowEvaluatorFactoryBase.scala#L375) — `eligibleForSegTree`, all four gates
+- [WindowEvaluatorFactoryBase.scala:394](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowEvaluatorFactoryBase.scala#L394) — `estimateMaxCachedBlocks`
+- [SegmentTreeWindowFunctionFrame.scala:120](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/window/SegmentTreeWindowFunctionFrame.scala#L120) — `prepare`, and the fallback-commit ordering
+- [SegmentTreeWindowFunctionFrame.scala:235](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/window/SegmentTreeWindowFunctionFrame.scala#L235) — `writeRange`, the two forward-only cursors
+- [WindowSegmentTree.scala:207](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowSegmentTree.scala#L207) — `SegTreeSpiller` and the spill invariants
+- [WindowSegmentTree.scala:597](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowSegmentTree.scala#L597) — `EligibleAggregates`, the nine-entry allowlist
 
 **Configs:** `spark.sql.window.segmentTree.enabled` (**`false`**, 4.2.0),
 `spark.sql.window.segmentTree.blockSize` (`65536`, 4.2.0),
@@ -626,9 +626,9 @@ the rewrite is not applied at all — the saving no longer pays for the extra op
 
 **Anchor files:**
 
-- [WindowGroupLimitExec.scala:44](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowGroupLimitExec.scala#L44) — the operator; the two modes' distributions at :54
-- [WindowGroupLimitExec.scala:98](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowGroupLimitExec.scala#L98) — `BaseLimitIterator`; the three subclasses at :125, :147, :175
-- [WindowGroupLimitEvaluatorFactory.scala:25](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowGroupLimitEvaluatorFactory.scala#L25) — the evaluator factory
+- [WindowGroupLimitExec.scala:44](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowGroupLimitExec.scala#L44) — the operator; the two modes' distributions at :54
+- [WindowGroupLimitExec.scala:98](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowGroupLimitExec.scala#L98) — `BaseLimitIterator`; the three subclasses at :125, :147, :175
+- [WindowGroupLimitEvaluatorFactory.scala:25](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/window/WindowGroupLimitEvaluatorFactory.scala#L25) — the evaluator factory
 
 **Configs:** `spark.sql.optimizer.windowGroupLimitThreshold` (`1000`, 3.5.0)
 
@@ -658,9 +658,9 @@ can participate.
 
 **Anchor files:**
 
-- [ShuffleExchangeExec.scala:49](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/ShuffleExchangeExec.scala#L49) — `ShuffleExchangeLike`
-- [ShuffleExchangeExec.scala:153](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/ShuffleExchangeExec.scala#L153) — `ShuffleOrigin` and its cases
-- [ShuffleExchangeExec.scala:188](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/ShuffleExchangeExec.scala#L188) — the operator
+- [ShuffleExchangeExec.scala:49](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/ShuffleExchangeExec.scala#L49) — `ShuffleExchangeLike`
+- [ShuffleExchangeExec.scala:153](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/ShuffleExchangeExec.scala#L153) — `ShuffleOrigin` and its cases
+- [ShuffleExchangeExec.scala:188](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/ShuffleExchangeExec.scala#L188) — the operator
 
 **Configs:** `spark.sql.shuffle.partitions` (`200`, 1.1.0)
 
@@ -688,9 +688,9 @@ The resulting `ShuffleDependency` uses `PartitionIdPassthrough`, because the pai
 
 **Anchor files:**
 
-- [ShuffleExchangeExec.scala:339](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/ShuffleExchangeExec.scala#L339) — `prepareShuffleDependency`
-- [ShuffleExchangeExec.scala:356](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/ShuffleExchangeExec.scala#L356) — the `RangePartitioner` sampling job
-- [ShuffleExchangeExec.scala:497](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/ShuffleExchangeExec.scala#L497) — the `ShuffleDependency` construction
+- [ShuffleExchangeExec.scala:339](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/ShuffleExchangeExec.scala#L339) — `prepareShuffleDependency`
+- [ShuffleExchangeExec.scala:356](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/ShuffleExchangeExec.scala#L356) — the `RangePartitioner` sampling job
+- [ShuffleExchangeExec.scala:519](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/ShuffleExchangeExec.scala#L519) — the `ShuffleDependency` construction
 
 **Configs:** `spark.sql.execution.rangeExchange.sampleSizePerPartition` (`100`, 2.3.0)
 
@@ -714,8 +714,8 @@ propagates into the RDD's determinism level and lets the scheduler roll back con
 
 **Anchor files:**
 
-- [ShuffleExchangeExec.scala:432](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/ShuffleExchangeExec.scala#L432) — the local sort and its comparator
-- [ShuffleExchangeExec.scala:471](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/ShuffleExchangeExec.scala#L471) — `isOrderSensitive` when the sort is off
+- [ShuffleExchangeExec.scala:454](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/ShuffleExchangeExec.scala#L454) — the local sort and its comparator
+- [ShuffleExchangeExec.scala:493](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/ShuffleExchangeExec.scala#L493) — `isOrderSensitive` when the sort is off
 
 **Configs:** `spark.sql.execution.sortBeforeRepartition` (`true`, 2.1.4)
 
@@ -733,8 +733,8 @@ function calls `row.copy()` per row, which is a real per-row cost.
 
 **Anchor files:**
 
-- [ShuffleExchangeExec.scala:295](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/ShuffleExchangeExec.scala#L295) — `needToCopyObjectsBeforeShuffle`, with the reasoning per shuffle path
-- [ShuffleExchangeExec.scala:472](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/ShuffleExchangeExec.scala#L472) — the copying vs `MutablePair` branch
+- [ShuffleExchangeExec.scala:295](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/ShuffleExchangeExec.scala#L295) — `needToCopyObjectsBeforeShuffle`, with the reasoning per shuffle path
+- [ShuffleExchangeExec.scala:494](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/ShuffleExchangeExec.scala#L494) — the copying vs `MutablePair` branch
 
 **Maps to topics:** I5, E1
 
@@ -753,7 +753,7 @@ allocated only if one of them is on — otherwise `checksumSize` is 0 and the fe
 
 **Anchor files:**
 
-- [ShuffleExchangeExec.scala:489](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/ShuffleExchangeExec.scala#L489) — `checksumSize` and the dependency fields it feeds
+- [ShuffleExchangeExec.scala:511](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/ShuffleExchangeExec.scala#L511) — `checksumSize` and the dependency fields it feeds
 
 **Configs:** `spark.sql.shuffle.orderIndependentChecksum.enabled` (`true`, 4.1.0),
 `…enableFullRetryOnMismatch` (`true`, 4.1.0),
@@ -783,10 +783,10 @@ the broadcast job; `cancelBroadcastJob` cancels by tag.
 
 **Anchor files:**
 
-- [BroadcastExchangeExec.scala:46](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/BroadcastExchangeExec.scala#L46) — `BroadcastExchangeLike` and its promise/future contract
-- [BroadcastExchangeExec.scala:164](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/BroadcastExchangeExec.scala#L164) — `maxBroadcastRows`, both ceilings
-- [BroadcastExchangeExec.scala:177](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/BroadcastExchangeExec.scala#L177) — `relationFuture`, the whole build
-- [BroadcastExchangeExec.scala:248](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/BroadcastExchangeExec.scala#L248) — `doPrepare`, where the job actually starts
+- [BroadcastExchangeExec.scala:46](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/BroadcastExchangeExec.scala#L46) — `BroadcastExchangeLike` and its promise/future contract
+- [BroadcastExchangeExec.scala:164](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/BroadcastExchangeExec.scala#L164) — `maxBroadcastRows`, both ceilings
+- [BroadcastExchangeExec.scala:177](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/BroadcastExchangeExec.scala#L177) — `relationFuture`, the whole build
+- [BroadcastExchangeExec.scala:248](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/BroadcastExchangeExec.scala#L248) — `doPrepare`, where the job actually starts
 
 **Configs:** `spark.sql.broadcastTimeout` (`300`, 1.3.0),
 `spark.sql.autoBroadcastJoinThreshold` (`10MB`, 1.1.0),
@@ -819,11 +819,11 @@ shuffle is added at all.
 
 **Anchor files:**
 
-- [EnsureRequirements.scala:56](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/EnsureRequirements.scala#L56) — `ensureDistributionAndOrdering`
-- [EnsureRequirements.scala:148](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/EnsureRequirements.scala#L148) — the single-partition short-circuit
-- [EnsureRequirements.scala:191](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/EnsureRequirements.scala#L191) — `shouldConsiderMinParallelism`, with the worked 5-vs-6 example in the comment
-- [EnsureRequirements.scala:217](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/EnsureRequirements.scala#L217) — `maxBy(_.numPartitions)`, the whole cost model
-- [EnsureRequirements.scala:890](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/EnsureRequirements.scala#L890) — `apply`
+- [EnsureRequirements.scala:65](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/EnsureRequirements.scala#L65) — `ensureDistributionAndOrdering`
+- [EnsureRequirements.scala:163](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/EnsureRequirements.scala#L163) — the single-partition short-circuit
+- [EnsureRequirements.scala:206](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/EnsureRequirements.scala#L206) — `shouldConsiderMinParallelism`, with the worked 5-vs-6 example in the comment
+- [EnsureRequirements.scala:236](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/EnsureRequirements.scala#L236) — `maxBy(_.numPartitions)`, the whole cost model
+- [EnsureRequirements.scala:1261](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/EnsureRequirements.scala#L1261) — `apply`
 
 **Configs:** `spark.sql.shuffle.partitions` (`200`), `spark.sql.maxSinglePartitionBytes` (`128m`,
 3.4.0), `spark.sql.requireAllClusterKeysForDistribution` (`false`, 3.3.0),
@@ -844,9 +844,9 @@ This is why a plan can show a join whose key order does not match the SQL text.
 
 **Anchor files:**
 
-- [EnsureRequirements.scala:332](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/EnsureRequirements.scala#L332) — `reorder`
-- [EnsureRequirements.scala:376](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/EnsureRequirements.scala#L376) — `reorderJoinKeys`; the recursive form at :397
-- [EnsureRequirements.scala:441](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/EnsureRequirements.scala#L441) — `reorderJoinPredicates`
+- [EnsureRequirements.scala:379](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/EnsureRequirements.scala#L379) — `reorder`
+- [EnsureRequirements.scala:423](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/EnsureRequirements.scala#L423) — `reorderJoinKeys`; the recursive form at :397
+- [EnsureRequirements.scala:488](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/EnsureRequirements.scala#L488) — `reorderJoinPredicates`
 
 **Maps to topics:** A26, A3
 
@@ -874,10 +874,10 @@ scope), but every decision to insert one is made here.
 
 **Anchor files:**
 
-- [EnsureRequirements.scala:68](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/EnsureRequirements.scala#L68) — `splitKeyedPartitionings`, the three-way categorisation (definition at :863)
-- [EnsureRequirements.scala:481](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/EnsureRequirements.scala#L481) — `checkKeyGroupCompatible`, the common-value push-down
-- [EnsureRequirements.scala:694](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/EnsureRequirements.scala#L694) — `checkShufflePartitionIdPassThroughCompatible`
-- [EnsureRequirements.scala:737](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/EnsureRequirements.scala#L737) — `applyGroupPartitions`
+- [EnsureRequirements.scala:86](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/EnsureRequirements.scala#L86) — `splitKeyedPartitionings`, the three-way categorisation (definition at :863)
+- [EnsureRequirements.scala:513](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/EnsureRequirements.scala#L513) — `checkKeyGroupCompatible`, the common-value push-down
+- [EnsureRequirements.scala:778](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/EnsureRequirements.scala#L778) — `checkShufflePartitionIdPassThroughCompatible`
+- [EnsureRequirements.scala:881](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/EnsureRequirements.scala#L881) — `applyGroupPartitions`
 
 **Configs:** the `spark.sql.sources.v2.bucketing.*` family — `enabled`,
 `pushPartValues.enabled`, `allowJoinKeysSubsetOfPartitionKeys.enabled`,
@@ -901,7 +901,7 @@ reasons an expected AQE optimisation does not appear in the final plan.
 
 **Anchor files:**
 
-- [ValidateRequirements.scala:31](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/ValidateRequirements.scala#L31) — the whole object
+- [ValidateRequirements.scala:31](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/ValidateRequirements.scala#L31) — the whole object
 
 **Maps to topics:** A2, A26
 
@@ -919,8 +919,8 @@ only reuses a broadcast when `spark.sql.exchange.reuse` is on.
 
 **Anchor files:**
 
-- [Exchange.scala:36](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/Exchange.scala#L36) — the `Exchange` base, with its `plan_id` in `stringArgs`
-- [Exchange.scala:48](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/Exchange.scala#L48) — `ReusedExchangeExec` and the attribute remapping at :77
+- [Exchange.scala:36](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/Exchange.scala#L36) — the `Exchange` base, with its `plan_id` in `stringArgs`
+- [Exchange.scala:48](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/exchange/Exchange.scala#L48) — `ReusedExchangeExec` and the attribute remapping at :77
 
 **Configs:** `spark.sql.exchange.reuse` (`true`, 2.0.0)
 
@@ -958,11 +958,11 @@ scan.
 
 **Anchor files:**
 
-- [CoalesceBucketsInJoin.scala:40](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/bucketing/CoalesceBucketsInJoin.scala#L40) — the rule
-- [CoalesceBucketsInJoin.scala:71](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/bucketing/CoalesceBucketsInJoin.scala#L71) — `isCoalesceSHJStreamSide`
-- [CoalesceBucketsInJoin.scala:113](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/bucketing/CoalesceBucketsInJoin.scala#L113) — `ExtractJoinWithBuckets`; `isDivisible` at :157
-- [DisableUnnecessaryBucketedScan.scala:77](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/bucketing/DisableUnnecessaryBucketedScan.scala#L77) — the rule and its scaladoc worked examples
-- [DisableUnnecessaryBucketedScan.scala:121](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/bucketing/DisableUnnecessaryBucketedScan.scala#L121) — `hasInterestingPartition`
+- [CoalesceBucketsInJoin.scala:40](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/bucketing/CoalesceBucketsInJoin.scala#L40) — the rule
+- [CoalesceBucketsInJoin.scala:71](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/bucketing/CoalesceBucketsInJoin.scala#L71) — `isCoalesceSHJStreamSide`
+- [CoalesceBucketsInJoin.scala:113](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/bucketing/CoalesceBucketsInJoin.scala#L113) — `ExtractJoinWithBuckets`; `isDivisible` at :157
+- [DisableUnnecessaryBucketedScan.scala:77](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/bucketing/DisableUnnecessaryBucketedScan.scala#L77) — the rule and its scaladoc worked examples
+- [DisableUnnecessaryBucketedScan.scala:121](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/bucketing/DisableUnnecessaryBucketedScan.scala#L121) — `hasInterestingPartition`
 
 **Configs:** `spark.sql.sources.bucketing.enabled` (`true`, 2.0.0),
 `spark.sql.sources.bucketing.autoBucketedScan.enabled` (`true`, 3.1.0),
@@ -999,10 +999,10 @@ out not to be reusable.
 
 **Anchor files:**
 
-- [PartitionPruning.scala:59](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/dynamicpruning/PartitionPruning.scala#L59) — `getFilterableTableScan`
-- [PartitionPruning.scala:101](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/dynamicpruning/PartitionPruning.scala#L101) — `insertPredicate`, the reuse-or-benefit gate
-- [PartitionPruning.scala:137](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/dynamicpruning/PartitionPruning.scala#L137) — `pruningHasBenefit`, the whole cost model
-- [PartitionPruning.scala:204](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/dynamicpruning/PartitionPruning.scala#L204) — `hasSelectivePredicate`
+- [PartitionPruning.scala:59](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/dynamicpruning/PartitionPruning.scala#L59) — `getFilterableTableScan`
+- [PartitionPruning.scala:101](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/dynamicpruning/PartitionPruning.scala#L101) — `insertPredicate`, the reuse-or-benefit gate
+- [PartitionPruning.scala:137](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/dynamicpruning/PartitionPruning.scala#L137) — `pruningHasBenefit`, the whole cost model
+- [PartitionPruning.scala:204](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/dynamicpruning/PartitionPruning.scala#L204) — `hasSelectivePredicate`
 
 **Configs:** `spark.sql.optimizer.dynamicPartitionPruning.enabled` (`true`, 3.0.0),
 `…useStats` (`true`), `…fallbackFilterRatio` (`0.5`), `…reuseBroadcastOnly` (`true`)
@@ -1029,8 +1029,8 @@ assumption that this rule runs first, right after `InsertAdaptiveSparkPlan`.
 
 **Anchor files:**
 
-- [PlanDynamicPruningFilters.scala:49](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/dynamicpruning/PlanDynamicPruningFilters.scala#L49) — `apply`, all three branches
-- [PlanDynamicPruningFilters.scala:44](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/dynamicpruning/PlanDynamicPruningFilters.scala#L44) — `broadcastMode`, which must match the join's own key packing
+- [PlanDynamicPruningFilters.scala:49](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/dynamicpruning/PlanDynamicPruningFilters.scala#L49) — `apply`, all three branches
+- [PlanDynamicPruningFilters.scala:44](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/dynamicpruning/PlanDynamicPruningFilters.scala#L44) — `broadcastMode`, which must match the join's own key packing
 
 **Maps to topics:** A18, A2
 
@@ -1044,8 +1044,8 @@ so the dynamic filter cannot prune anything further.
 
 **Anchor files:**
 
-- [CleanupDynamicPruningFilters.scala:50](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/dynamicpruning/CleanupDynamicPruningFilters.scala#L50) — `removeUnnecessaryDynamicPruningSubquery`
-- [CleanupDynamicPruningFilters.scala:66](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/dynamicpruning/CleanupDynamicPruningFilters.scala#L66) — `apply`, the three pushed-down shapes and the catch-all
+- [CleanupDynamicPruningFilters.scala:50](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/dynamicpruning/CleanupDynamicPruningFilters.scala#L50) — `removeUnnecessaryDynamicPruningSubquery`
+- [CleanupDynamicPruningFilters.scala:66](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/dynamicpruning/CleanupDynamicPruningFilters.scala#L66) — `apply`, the three pushed-down shapes and the catch-all
 
 **Maps to topics:** A18
 
@@ -1064,9 +1064,9 @@ usually dominates.
 
 **Anchor files:**
 
-- [RowLevelOperationRuntimeGroupFiltering.scala:47](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/dynamicpruning/RowLevelOperationRuntimeGroupFiltering.scala#L47) — the rule and its scaladoc
-- [RowLevelOperationRuntimeGroupFiltering.scala:52](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/dynamicpruning/RowLevelOperationRuntimeGroupFiltering.scala#L52) — the group-based and delta-based cases
-- [RowLevelOperationRuntimeGroupFiltering.scala:70](https://github.com/apache/spark/blob/v4.2.0/sql/core/src/main/scala/org/apache/spark/sql/execution/dynamicpruning/RowLevelOperationRuntimeGroupFiltering.scala#L70) — `injectGroupFilters`
+- [RowLevelOperationRuntimeGroupFiltering.scala:47](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/dynamicpruning/RowLevelOperationRuntimeGroupFiltering.scala#L47) — the rule and its scaladoc
+- [RowLevelOperationRuntimeGroupFiltering.scala:52](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/dynamicpruning/RowLevelOperationRuntimeGroupFiltering.scala#L52) — the group-based and delta-based cases
+- [RowLevelOperationRuntimeGroupFiltering.scala:70](https://github.com/apache/spark/blob/v4.2.1/sql/core/src/main/scala/org/apache/spark/sql/execution/dynamicpruning/RowLevelOperationRuntimeGroupFiltering.scala#L70) — `injectGroupFilters`
 
 **Configs:** `spark.sql.optimizer.runtime.rowLevelOperationGroupFilter.enabled` (`true`, 3.4.0)
 

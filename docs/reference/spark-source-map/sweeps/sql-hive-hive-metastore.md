@@ -1,6 +1,6 @@
 ---
 subsystem: sql/hive
-spark_version: "4.2.0"
+spark_version: "4.2.1"
 swept_at: 2026-07-28
 group: hive-metastore
 all_groups: [hive-metastore]
@@ -83,14 +83,14 @@ flowchart TB
 
 **Anchor files:**
 
-- [HiveUtils.scala:59](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveUtils.scala#L59) — `builtinHiveVersion = HiveVersionInfo.getVersion`, resolved from the bundled Hive jar; the root `pom.xml` pins `<hive.version>2.3.10</hive.version>`
-- [HiveUtils.scala:61](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveUtils.scala#L61) — `spark.sql.hive.version`, with a `checkValue` that **rejects any attempt to set it**: "The builtin Hive version is read-only, please use spark.sql.hive.metastore.version"
-- [HiveUtils.scala:76](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveUtils.scala#L76) — `spark.sql.hive.metastore.version`, documented as 2.0.0–2.3.10, 3.0.0–3.1.3 and 4.0.0–4.1.0
-- [HiveUtils.scala:86](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveUtils.scala#L86) — `spark.sql.hive.metastore.jars`, whose four options (`builtin`, `maven`, `path`, an explicit classpath) are spelled out in the config doc itself
-- [HiveUtils.scala:108](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveUtils.scala#L108) — `spark.sql.hive.metastore.jars.path`, supporting `file://`, `hdfs://`, bare paths and HTTP(S)/FTP, with wildcards on the first three
-- [IsolatedClientLoader.scala:92](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/IsolatedClientLoader.scala#L92) — `hiveVersion(String)`, the major/minor match that maps a version string onto one of eight `HiveVersion` objects, throwing `unsupportedHiveMetastoreVersionError` otherwise
-- [IsolatedClientLoader.scala:119](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/IsolatedClientLoader.scala#L119) — `downloadVersion`, the `maven` option: Spark resolves the requested Hive's jars at runtime, honouring `spark.jars.repositories`
-- [IsolatedClientLoader.scala:109](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/IsolatedClientLoader.scala#L109) — `supportsHadoopShadedClient`, gating use of the shaded Hadoop client by Hadoop version
+- [HiveUtils.scala:59](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveUtils.scala#L59) — `builtinHiveVersion = HiveVersionInfo.getVersion`, resolved from the bundled Hive jar; the root `pom.xml` pins `<hive.version>2.3.10</hive.version>`
+- [HiveUtils.scala:61](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveUtils.scala#L61) — `spark.sql.hive.version`, with a `checkValue` that **rejects any attempt to set it**: "The builtin Hive version is read-only, please use spark.sql.hive.metastore.version"
+- [HiveUtils.scala:76](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveUtils.scala#L76) — `spark.sql.hive.metastore.version`, documented as 2.0.0–2.3.10, 3.0.0–3.1.3 and 4.0.0–4.1.0
+- [HiveUtils.scala:86](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveUtils.scala#L86) — `spark.sql.hive.metastore.jars`, whose four options (`builtin`, `maven`, `path`, an explicit classpath) are spelled out in the config doc itself
+- [HiveUtils.scala:108](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveUtils.scala#L108) — `spark.sql.hive.metastore.jars.path`, supporting `file://`, `hdfs://`, bare paths and HTTP(S)/FTP, with wildcards on the first three
+- [IsolatedClientLoader.scala:92](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/IsolatedClientLoader.scala#L92) — `hiveVersion(String)`, the major/minor match that maps a version string onto one of eight `HiveVersion` objects, throwing `unsupportedHiveMetastoreVersionError` otherwise
+- [IsolatedClientLoader.scala:119](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/IsolatedClientLoader.scala#L119) — `downloadVersion`, the `maven` option: Spark resolves the requested Hive's jars at runtime, honouring `spark.jars.repositories`
+- [IsolatedClientLoader.scala:109](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/IsolatedClientLoader.scala#L109) — `supportsHadoopShadedClient`, gating use of the shaded Hadoop client by Hadoop version
 
 !!! warning "All six metastore configs are `buildStaticConf` — they cannot be changed at runtime"
 
@@ -123,12 +123,12 @@ decides where it comes from.
 
 **Anchor files:**
 
-- [IsolatedClientLoader.scala:185](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/IsolatedClientLoader.scala#L185) — the class, with `isolationOn` defaulting to true
-- [IsolatedClientLoader.scala:208](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/IsolatedClientLoader.scala#L208) — **shared classes**, delegated to Spark's own loader: `org.slf4j`, log4j 1.x and 2.x, `org.apache.spark.`, `scala.`, `java.`, `javax.sql.`, and all of `org.apache.hadoop.` **except** `org.apache.hadoop.hive.`
-- [IsolatedClientLoader.scala:224](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/IsolatedClientLoader.scala#L224) — **barrier classes**, redefined from bytes so each client gets its own copy: `HiveClientImpl`, `Shim`, `ShimLoader`
-- [IsolatedClientLoader.scala:239](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/IsolatedClientLoader.scala#L239) — the loader itself, parented to the **platform classloader** with an `assert` that it cannot see `org.apache.hadoop.hive.conf.HiveConf` — a runtime check that isolation is real
-- [IsolatedClientLoader.scala:264](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/IsolatedClientLoader.scala#L264) — everything not shared and not barrier is loaded from the isolated Hive jars
-- [HiveUtils.scala:202](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveUtils.scala#L202) — `spark.sql.hive.metastore.sharedPrefixes`, defaulting to the JDBC driver prefixes, and at [:216](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveUtils.scala#L216) `.barrierPrefixes`
+- [IsolatedClientLoader.scala:185](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/IsolatedClientLoader.scala#L185) — the class, with `isolationOn` defaulting to true
+- [IsolatedClientLoader.scala:208](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/IsolatedClientLoader.scala#L208) — **shared classes**, delegated to Spark's own loader: `org.slf4j`, log4j 1.x and 2.x, `org.apache.spark.`, `scala.`, `java.`, `javax.sql.`, and all of `org.apache.hadoop.` **except** `org.apache.hadoop.hive.`
+- [IsolatedClientLoader.scala:224](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/IsolatedClientLoader.scala#L224) — **barrier classes**, redefined from bytes so each client gets its own copy: `HiveClientImpl`, `Shim`, `ShimLoader`
+- [IsolatedClientLoader.scala:239](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/IsolatedClientLoader.scala#L239) — the loader itself, parented to the **platform classloader** with an `assert` that it cannot see `org.apache.hadoop.hive.conf.HiveConf` — a runtime check that isolation is real
+- [IsolatedClientLoader.scala:264](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/IsolatedClientLoader.scala#L264) — everything not shared and not barrier is loaded from the isolated Hive jars
+- [HiveUtils.scala:202](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveUtils.scala#L202) — `spark.sql.hive.metastore.sharedPrefixes`, defaulting to the JDBC driver prefixes, and at [:216](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveUtils.scala#L216) `.barrierPrefixes`
 
 !!! info "The three buckets, and what each is for"
 
@@ -161,11 +161,11 @@ code cannot compile against eight Hive versions at once.
 
 **Anchor files:**
 
-- [client/HiveClient.scala](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/HiveClient.scala) — the version-independent interface, 58 methods
-- [client/HiveClientImpl.scala](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/HiveClientImpl.scala) — 1520 lines, a barrier class, holding the `Hive` session and translating `CatalogTable` ⇄ Hive's `Table`
-- [client/HiveShim.scala:250](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/HiveShim.scala#L250) — `Shim_v2_0`, the base of the ladder, then `Shim_v2_1` [:1011](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/HiveShim.scala#L1011), `v2_2` [:1124](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/HiveShim.scala#L1124), `v2_3` [:1126](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/HiveShim.scala#L1126), `v3_0` [:1161](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/HiveShim.scala#L1161), `v3_1` [:1287](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/HiveShim.scala#L1287), `v4_0` [:1289](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/HiveShim.scala#L1289) and `v4_1` [:1547](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/HiveShim.scala#L1547) — **each extends the previous**, so a new Hive version is expressed as a diff
-- [client/package.scala:44](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/package.scala#L44) — the `HiveVersion` objects carrying each version's exact jar coordinates and exclusions
-- [HiveExternalCatalog.scala:103](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveExternalCatalog.scala#L103) — `withClient`, which is `synchronized` and wraps **every** catalog operation: the Hive client is not thread-safe, so all metastore access through a session is serialised
+- [client/HiveClient.scala](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/HiveClient.scala) — the version-independent interface, 58 methods
+- [client/HiveClientImpl.scala](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/HiveClientImpl.scala) — 1520 lines, a barrier class, holding the `Hive` session and translating `CatalogTable` ⇄ Hive's `Table`
+- [client/HiveShim.scala:250](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/HiveShim.scala#L250) — `Shim_v2_0`, the base of the ladder, then `Shim_v2_1` [:1011](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/HiveShim.scala#L1011), `v2_2` [:1124](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/HiveShim.scala#L1124), `v2_3` [:1126](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/HiveShim.scala#L1126), `v3_0` [:1161](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/HiveShim.scala#L1161), `v3_1` [:1287](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/HiveShim.scala#L1287), `v4_0` [:1289](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/HiveShim.scala#L1289) and `v4_1` [:1547](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/HiveShim.scala#L1547) — **each extends the previous**, so a new Hive version is expressed as a diff
+- [client/package.scala:44](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/client/package.scala#L44) — the `HiveVersion` objects carrying each version's exact jar coordinates and exclusions
+- [HiveExternalCatalog.scala:103](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveExternalCatalog.scala#L103) — `withClient`, which is `synchronized` and wraps **every** catalog operation: the Hive client is not thread-safe, so all metastore access through a session is serialised
 
 !!! info "Inheritance is the versioning strategy"
 
@@ -195,13 +195,13 @@ as a lossy shadow.
 
 **Anchor files:**
 
-- [HiveExternalCatalog.scala:440](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveExternalCatalog.scala#L440) — `tableMetaToTableProps`, which writes `spark.sql.sources.schema` (as JSON), the partition-column names, the bucket spec and sort columns, plus `spark.sql.create.version`
-- [HiveExternalCatalog.scala:466](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveExternalCatalog.scala#L466) — `CatalogTable.splitLargeTableProp`, splitting the schema JSON across numbered properties at `spark.sql.sources.schemaStringLengthThreshold` (4000), because metastore property values are length-limited
-- [HiveExternalCatalog.scala:465](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveExternalCatalog.scala#L465) — `CharVarcharUtils.replaceCharVarcharWithStringInSchema` before serialising, "for backward compatibility to Spark 2" — the erasure the [types & parser sweep](sql-catalyst-types-parser.md) covers, reaching into the metastore format
-- [HiveExternalCatalog.scala:143](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveExternalCatalog.scala#L143) — a guard rejecting user-supplied properties beginning with `spark.sql.`: the namespace is reserved because it *is* the storage format
-- [HiveExternalCatalog.scala:452](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveExternalCatalog.scala#L452) — `CREATED_SPARK_VERSION`, stamped on every table: the provenance record that lets later Spark versions apply compatibility rules
-- [HiveExternalCatalog.scala:457](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveExternalCatalog.scala#L457) — **new in 4.2.0** (SPARK-54119): a `VIEW_SUB_TYPE` marker, because Hive stores a metric view as an ordinary `VIRTUAL_VIEW` and `restoreTableMetadata` has to lift it back
-- [HiveExternalCatalog.scala:259](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveExternalCatalog.scala#L259) — `TABLE_PARTITION_PROVIDER`, marking whether partitions are tracked in the metastore or discovered from the filesystem
+- [HiveExternalCatalog.scala:440](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveExternalCatalog.scala#L440) — `tableMetaToTableProps`, which writes `spark.sql.sources.schema` (as JSON), the partition-column names, the bucket spec and sort columns, plus `spark.sql.create.version`
+- [HiveExternalCatalog.scala:466](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveExternalCatalog.scala#L466) — `CatalogTable.splitLargeTableProp`, splitting the schema JSON across numbered properties at `spark.sql.sources.schemaStringLengthThreshold` (4000), because metastore property values are length-limited
+- [HiveExternalCatalog.scala:465](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveExternalCatalog.scala#L465) — `CharVarcharUtils.replaceCharVarcharWithStringInSchema` before serialising, "for backward compatibility to Spark 2" — the erasure the [types & parser sweep](sql-catalyst-types-parser.md) covers, reaching into the metastore format
+- [HiveExternalCatalog.scala:143](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveExternalCatalog.scala#L143) — a guard rejecting user-supplied properties beginning with `spark.sql.`: the namespace is reserved because it *is* the storage format
+- [HiveExternalCatalog.scala:452](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveExternalCatalog.scala#L452) — `CREATED_SPARK_VERSION`, stamped on every table: the provenance record that lets later Spark versions apply compatibility rules
+- [HiveExternalCatalog.scala:457](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveExternalCatalog.scala#L457) — **new in 4.2.0** (SPARK-54119): a `VIEW_SUB_TYPE` marker, because Hive stores a metric view as an ordinary `VIRTUAL_VIEW` and `restoreTableMetadata` has to lift it back
+- [HiveExternalCatalog.scala:259](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveExternalCatalog.scala#L259) — `TABLE_PARTITION_PROVIDER`, marking whether partitions are tracked in the metastore or discovered from the filesystem
 
 !!! warning "A Spark table in a Hive metastore is only half-readable by Hive"
 
@@ -231,10 +231,10 @@ branches and one `try`/`catch`, all in one method.
 
 **Anchor files:**
 
-- [HiveExternalCatalog.scala:374](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveExternalCatalog.scala#L374) — the five cases: `skipHiveMetadata` requested; **Hive-incompatible types present**; a bucketed table (Spark's bucket hashing differs from Hive's, so it is written Hive-compatibly but *as unbucketed*); a known SerDe; or no SerDe for the provider
-- [HiveExternalCatalog.scala:411](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveExternalCatalog.scala#L411) — the fallback: try the Hive-compatible write, and on any non-Thrift failure **log a warning and retry in Spark-specific format**
-- [HiveExternalCatalog.scala:323](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveExternalCatalog.scala#L323) `newSparkSQLSpecificMetastoreTable` and [:347](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveExternalCatalog.scala#L347) `newHiveCompatibleMetastoreTable`
-- [HiveExternalCatalog.scala:298](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveExternalCatalog.scala#L298) — `EMPTY_DATA_SCHEMA`, the placeholder written when the real schema cannot be expressed at all
+- [HiveExternalCatalog.scala:374](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveExternalCatalog.scala#L374) — the five cases: `skipHiveMetadata` requested; **Hive-incompatible types present**; a bucketed table (Spark's bucket hashing differs from Hive's, so it is written Hive-compatibly but *as unbucketed*); a known SerDe; or no SerDe for the provider
+- [HiveExternalCatalog.scala:411](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveExternalCatalog.scala#L411) — the fallback: try the Hive-compatible write, and on any non-Thrift failure **log a warning and retry in Spark-specific format**
+- [HiveExternalCatalog.scala:323](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveExternalCatalog.scala#L323) `newSparkSQLSpecificMetastoreTable` and [:347](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveExternalCatalog.scala#L347) `newHiveCompatibleMetastoreTable`
+- [HiveExternalCatalog.scala:298](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveExternalCatalog.scala#L298) — `EMPTY_DATA_SCHEMA`, the placeholder written when the real schema cannot be expressed at all
 
 !!! warning "Whether your table is readable by Hive is decided silently, at create time"
 
@@ -268,11 +268,11 @@ a cached `LogicalRelation` over `HadoopFsRelation`
 
 **Anchor files:**
 
-- [HiveStrategies.scala:212](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveStrategies.scala#L212) — `RelationConversions`, and at [:222](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveStrategies.scala#L222) the whole test: **the SerDe class name is lowercased and checked for the substrings `"parquet"` and `"orc"`**
-- [HiveStrategies.scala:238](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveStrategies.scala#L238) — the write path (`InsertIntoStatement`), separate from the read path below it, and at [:313](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveStrategies.scala#L313) the `INSERT OVERWRITE DIRECTORY` path
-- [HiveMetastoreCatalog.scala:142](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveMetastoreCatalog.scala#L142) — `convert`, choosing the datasource provider, and at [:166](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveMetastoreCatalog.scala#L166) the ORC fork on `spark.sql.orc.impl` between the native and the legacy Hive reader
-- [HiveMetastoreCatalog.scala:80](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveMetastoreCatalog.scala#L80) — `getCached`, and the several `invalidateCachedTable` branches: the converted relation is cached in the session catalog's table-relation cache (which, per the [framework sweep](sql-catalyst-framework.md), **never expires by default**)
-- [HiveUtils.scala:126](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveUtils.scala#L126) — the switch family, all defaulting to **true**: `spark.sql.hive.convertMetastoreParquet` (1.1.1), `spark.sql.hive.convertMetastoreOrc` (2.0.0), `spark.sql.hive.convertInsertingPartitionedTable` (3.0.0), `spark.sql.hive.convertInsertingUnpartitionedTable` (4.0.0), `spark.sql.hive.convertMetastoreCtas` (3.0.0), `spark.sql.hive.convertMetastoreInsertDir` (3.3.0) — plus `spark.sql.hive.convertMetastoreParquet.mergeSchema` (**false**, 1.3.1) and `spark.sql.hive.convertMetastoreAsNullable` (**false**, 4.1.0)
+- [HiveStrategies.scala:212](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveStrategies.scala#L212) — `RelationConversions`, and at [:222](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveStrategies.scala#L222) the whole test: **the SerDe class name is lowercased and checked for the substrings `"parquet"` and `"orc"`**
+- [HiveStrategies.scala:238](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveStrategies.scala#L238) — the write path (`InsertIntoStatement`), separate from the read path below it, and at [:313](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveStrategies.scala#L313) the `INSERT OVERWRITE DIRECTORY` path
+- [HiveMetastoreCatalog.scala:142](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveMetastoreCatalog.scala#L142) — `convert`, choosing the datasource provider, and at [:166](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveMetastoreCatalog.scala#L166) the ORC fork on `spark.sql.orc.impl` between the native and the legacy Hive reader
+- [HiveMetastoreCatalog.scala:80](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveMetastoreCatalog.scala#L80) — `getCached`, and the several `invalidateCachedTable` branches: the converted relation is cached in the session catalog's table-relation cache (which, per the [framework sweep](sql-catalyst-framework.md), **never expires by default**)
+- [HiveUtils.scala:126](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveUtils.scala#L126) — the switch family, all defaulting to **true**: `spark.sql.hive.convertMetastoreParquet` (1.1.1), `spark.sql.hive.convertMetastoreOrc` (2.0.0), `spark.sql.hive.convertInsertingPartitionedTable` (3.0.0), `spark.sql.hive.convertInsertingUnpartitionedTable` (4.0.0), `spark.sql.hive.convertMetastoreCtas` (3.0.0), `spark.sql.hive.convertMetastoreInsertDir` (3.3.0) — plus `spark.sql.hive.convertMetastoreParquet.mergeSchema` (**false**, 1.3.1) and `spark.sql.hive.convertMetastoreAsNullable` (**false**, 4.1.0)
 
 !!! warning "Conversion is decided by a substring match on the SerDe class name"
 
@@ -303,11 +303,11 @@ and can write it back.
 
 **Anchor files:**
 
-- [HiveMetastoreCatalog.scala:340](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveMetastoreCatalog.scala#L340) — `inferIfNeeded`, gated on `spark.sql.hive.caseSensitiveInferenceMode` and `tableMeta.schemaPreservesCase`
-- [HiveMetastoreCatalog.scala:370](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveMetastoreCatalog.scala#L370) — `INFER_AND_SAVE` calls `updateDataSchema`, **writing the inferred schema back into the metastore** so the cost is paid once
-- [HiveMetastoreCatalog.scala:386](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveMetastoreCatalog.scala#L386) — when inference fails, a warning and a silent fall back to the (lower-cased) metastore schema
-- [HiveMetastoreCatalog.scala:398](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveMetastoreCatalog.scala#L398) — `mergeWithMetastoreSchema`, reconciling inferred file schema against declared metastore schema
-- [HiveMetastoreCatalog.scala:345](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveMetastoreCatalog.scala#L345) — `spark.sql.hive.convertMetastoreAsNullable` (false, 4.1.0), which forces the whole converted schema nullable
+- [HiveMetastoreCatalog.scala:340](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveMetastoreCatalog.scala#L340) — `inferIfNeeded`, gated on `spark.sql.hive.caseSensitiveInferenceMode` and `tableMeta.schemaPreservesCase`
+- [HiveMetastoreCatalog.scala:370](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveMetastoreCatalog.scala#L370) — `INFER_AND_SAVE` calls `updateDataSchema`, **writing the inferred schema back into the metastore** so the cost is paid once
+- [HiveMetastoreCatalog.scala:386](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveMetastoreCatalog.scala#L386) — when inference fails, a warning and a silent fall back to the (lower-cased) metastore schema
+- [HiveMetastoreCatalog.scala:398](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveMetastoreCatalog.scala#L398) — `mergeWithMetastoreSchema`, reconciling inferred file schema against declared metastore schema
+- [HiveMetastoreCatalog.scala:345](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveMetastoreCatalog.scala#L345) — `spark.sql.hive.convertMetastoreAsNullable` (false, 4.1.0), which forces the whole converted schema nullable
 
 !!! warning "Inference reads files at planning time, and `INFER_AND_SAVE` writes to your metastore"
 
@@ -332,11 +332,11 @@ partition, then filter).
 
 **Anchor files:**
 
-- [execution/HiveTableScanExec.scala:55](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/HiveTableScanExec.scala#L55) — the operator
-- [execution/HiveTableScanExec.scala:178](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/HiveTableScanExec.scala#L178) — the fork: with `spark.sql.hive.metastorePartitionPruning` **and** a pruning predicate, `rawPartitions` is already filtered by the metastore; otherwise `prunePartitions` filters client-side
-- [execution/HiveTableScanExec.scala:84](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/HiveTableScanExec.scala#L84) — `boundPruningPred`, the predicate bound against partition columns and evaluated per partition
-- [execution/PruneHiveTablePartitions.scala](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/PruneHiveTablePartitions.scala) — the optimizer-side rule that pushes the predicate down and updates statistics
-- [HiveStrategies.scala](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveStrategies.scala) — `DetermineTableStats`, which supplies a size estimate for a Hive table, falling back to `spark.sql.defaultSizeInBytes` when nothing better exists
+- [execution/HiveTableScanExec.scala:55](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/HiveTableScanExec.scala#L55) — the operator
+- [execution/HiveTableScanExec.scala:178](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/HiveTableScanExec.scala#L178) — the fork: with `spark.sql.hive.metastorePartitionPruning` **and** a pruning predicate, `rawPartitions` is already filtered by the metastore; otherwise `prunePartitions` filters client-side
+- [execution/HiveTableScanExec.scala:84](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/HiveTableScanExec.scala#L84) — `boundPruningPred`, the predicate bound against partition columns and evaluated per partition
+- [execution/PruneHiveTablePartitions.scala](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/PruneHiveTablePartitions.scala) — the optimizer-side rule that pushes the predicate down and updates statistics
+- [HiveStrategies.scala](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveStrategies.scala) — `DetermineTableStats`, which supplies a size estimate for a Hive table, falling back to `spark.sql.defaultSizeInBytes` when nothing better exists
 
 !!! warning "Without metastore pruning, Spark lists every partition on the driver"
 
@@ -365,11 +365,11 @@ over the table's `InputFormat`, instantiates the Hive `Deserializer` on each exe
 
 **Anchor files:**
 
-- [TableReader.scala:55](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/TableReader.scala#L55) — the trait: `makeRDDForTable` and `makeRDDForPartitionedTable`
-- [TableReader.scala:67](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/TableReader.scala#L67) — `HadoopTableReader`, and at [:91](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/TableReader.scala#L91) the broadcast Hadoop conf
-- [TableReader.scala:136](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/TableReader.scala#L136) — the deserializer is constructed **per partition, by reflection**, then `initialize`d with the table properties
-- [TableReader.scala:140](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/TableReader.scala#L140) — `fillObject`, the row-at-a-time conversion into a reused `MutableRow`
-- [HiveUtils.scala:240](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveUtils.scala#L240) — `spark.sql.hive.useDelegateForSymlinkTextInputFormat` (true, 3.4.0), a targeted workaround for one `InputFormat`
+- [TableReader.scala:55](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/TableReader.scala#L55) — the trait: `makeRDDForTable` and `makeRDDForPartitionedTable`
+- [TableReader.scala:67](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/TableReader.scala#L67) — `HadoopTableReader`, and at [:91](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/TableReader.scala#L91) the broadcast Hadoop conf
+- [TableReader.scala:136](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/TableReader.scala#L136) — the deserializer is constructed **per partition, by reflection**, then `initialize`d with the table properties
+- [TableReader.scala:140](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/TableReader.scala#L140) — `fillObject`, the row-at-a-time conversion into a reused `MutableRow`
+- [HiveUtils.scala:240](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveUtils.scala#L240) — `spark.sql.hive.useDelegateForSymlinkTextInputFormat` (true, 3.4.0), a targeted workaround for one `InputFormat`
 
 !!! info "This is the path the whole `convertMetastore*` family exists to avoid"
 
@@ -392,13 +392,13 @@ to `loadTable` or `loadPartition` — so the visibility semantics are Hive's, no
 
 **Anchor files:**
 
-- [execution/InsertIntoHiveTable.scala:71](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/InsertIntoHiveTable.scala#L71) — the command, and at [:125](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/InsertIntoHiveTable.scala#L125) `processInsert`
-- [execution/InsertIntoHiveTable.scala:132](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/InsertIntoHiveTable.scala#L132) — `numDynamicPartitions`, counting partition spec entries with no value
-- [execution/InsertIntoHiveTable.scala:215](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/InsertIntoHiveTable.scala#L215) `loadPartition` / [:226](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/InsertIntoHiveTable.scala#L226) `loadTable` — the handover to Hive
-- [execution/HiveTempPath.scala:60](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/HiveTempPath.scala#L60) — the staging directory, read from **Hive's own** `hive.exec.stagingdir` (default `.hive-staging`), with a separate external-scratch path at [:84](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/HiveTempPath.scala#L84) when the target is on a different filesystem
-- [execution/SaveAsHiveFile.scala](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/SaveAsHiveFile.scala), [execution/HiveFileFormat.scala](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/HiveFileFormat.scala), [execution/V1WritesHiveUtils.scala](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/V1WritesHiveUtils.scala)
-- [execution/CreateHiveTableAsSelectCommand.scala](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/CreateHiveTableAsSelectCommand.scala) and [execution/InsertIntoHiveDirCommand.scala](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/InsertIntoHiveDirCommand.scala) — the CTAS and `INSERT OVERWRITE DIRECTORY` variants that `convertMetastoreCtas` / `convertMetastoreInsertDir` govern
-- [execution/HiveScriptTransformationExec.scala](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/HiveScriptTransformationExec.scala) — `TRANSFORM … USING 'script'`, piping rows through an external process
+- [execution/InsertIntoHiveTable.scala:71](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/InsertIntoHiveTable.scala#L71) — the command, and at [:125](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/InsertIntoHiveTable.scala#L125) `processInsert`
+- [execution/InsertIntoHiveTable.scala:132](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/InsertIntoHiveTable.scala#L132) — `numDynamicPartitions`, counting partition spec entries with no value
+- [execution/InsertIntoHiveTable.scala:215](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/InsertIntoHiveTable.scala#L215) `loadPartition` / [:226](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/InsertIntoHiveTable.scala#L226) `loadTable` — the handover to Hive
+- [execution/HiveTempPath.scala:60](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/HiveTempPath.scala#L60) — the staging directory, read from **Hive's own** `hive.exec.stagingdir` (default `.hive-staging`), with a separate external-scratch path at [:84](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/HiveTempPath.scala#L84) when the target is on a different filesystem
+- [execution/SaveAsHiveFile.scala](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/SaveAsHiveFile.scala), [execution/HiveFileFormat.scala](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/HiveFileFormat.scala), [execution/V1WritesHiveUtils.scala](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/V1WritesHiveUtils.scala)
+- [execution/CreateHiveTableAsSelectCommand.scala](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/CreateHiveTableAsSelectCommand.scala) and [execution/InsertIntoHiveDirCommand.scala](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/InsertIntoHiveDirCommand.scala) — the CTAS and `INSERT OVERWRITE DIRECTORY` variants that `convertMetastoreCtas` / `convertMetastoreInsertDir` govern
+- [execution/HiveScriptTransformationExec.scala](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/execution/HiveScriptTransformationExec.scala) — `TRANSFORM … USING 'script'`, piping rows through an external process
 
 !!! warning "Staging directories are configured by Hive, not Spark"
 
@@ -421,10 +421,10 @@ through it.
 
 **Anchor files:**
 
-- [HiveInspectors.scala:109](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveInspectors.scala#L109) — a 100-line comment that is the best available explanation of Hive's inspector model: primitive, list, map, struct, union and *constant* inspectors, and the writable-versus-java duality
+- [HiveInspectors.scala:109](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveInspectors.scala#L109) — a 100-line comment that is the best available explanation of Hive's inspector model: primitive, list, map, struct, union and *constant* inspectors, and the writable-versus-java duality
 - `wrapperFor` / `unwrapperFor` — the two directions, built once per type and applied per value
 - `toInspector` / `inspectorToDataType` — the type-level mapping in both directions
-- [HiveShim.scala](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveShim.scala) — serialisation helpers for Hive objects that must cross to executors
+- [HiveShim.scala](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveShim.scala) — serialisation helpers for Hive objects that must cross to executors
 - SPARK-50610 (4.2.0) fixed decimal precision handling in `toInspector` — a reminder that this seam is still producing correctness fixes 10 years on
 
 !!! info "`UnionObjectInspector` is still unsupported"
@@ -445,11 +445,11 @@ are the reason a shop with a decade of Hive UDFs can move to Spark without rewri
 
 **Anchor files:**
 
-- [hiveUDFs.scala:43](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/hiveUDFs.scala#L43) `HiveSimpleUDF` (the reflective `UDF` interface), [:115](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/hiveUDFs.scala#L115) `HiveGenericUDF`, [:206](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/hiveUDFs.scala#L206) `HiveGenericUDTF`, [:329](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/hiveUDFs.scala#L329) `HiveUDAFFunction`
-- [hiveUDFs.scala:52](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/hiveUDFs.scala#L52) — `deterministic` and [:60](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/hiveUDFs.scala#L60) `foldable` both defer to Hive's `@UDFType(deterministic = …)` annotation: a Hive UDF that lies in its annotation breaks constant folding and subexpression elimination, per the [expressions sweep](sql-catalyst-expressions.md)
-- [hiveUDFs.scala:210](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/hiveUDFs.scala#L210) — `HiveGenericUDTF` is a `Generator` **and** a `CodegenFallback`, so a Hive UDTF disables whole-stage codegen for its operator
-- [hiveUDFEvaluators.scala:42](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/hiveUDFEvaluators.scala#L42) — the evaluators, with the Hive function object held `@transient` and rebuilt on each executor
-- [hiveUDFs.scala:543](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/hiveUDFs.scala#L543) — `HiveUDAFBuffer`, carrying a `canDoMerge` flag: a Hive UDAF that cannot merge partial buffers forces a different aggregation shape
+- [hiveUDFs.scala:43](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/hiveUDFs.scala#L43) `HiveSimpleUDF` (the reflective `UDF` interface), [:115](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/hiveUDFs.scala#L115) `HiveGenericUDF`, [:206](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/hiveUDFs.scala#L206) `HiveGenericUDTF`, [:329](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/hiveUDFs.scala#L329) `HiveUDAFFunction`
+- [hiveUDFs.scala:52](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/hiveUDFs.scala#L52) — `deterministic` and [:60](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/hiveUDFs.scala#L60) `foldable` both defer to Hive's `@UDFType(deterministic = …)` annotation: a Hive UDF that lies in its annotation breaks constant folding and subexpression elimination, per the [expressions sweep](sql-catalyst-expressions.md)
+- [hiveUDFs.scala:210](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/hiveUDFs.scala#L210) — `HiveGenericUDTF` is a `Generator` **and** a `CodegenFallback`, so a Hive UDTF disables whole-stage codegen for its operator
+- [hiveUDFEvaluators.scala:42](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/hiveUDFEvaluators.scala#L42) — the evaluators, with the Hive function object held `@transient` and rebuilt on each executor
+- [hiveUDFs.scala:543](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/hiveUDFs.scala#L543) — `HiveUDAFBuffer`, carrying a `canDoMerge` flag: a Hive UDAF that cannot merge partial buffers forces a different aggregation shape
 
 !!! warning "Every Hive UDF is a `CodegenFallback`-class citizen"
 
@@ -471,9 +471,9 @@ ORC reader lives in `sql/core`; this one goes through Hive's `OrcInputFormat` an
 
 **Anchor files:**
 
-- [orc/OrcFileFormat.scala:58](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/orc/OrcFileFormat.scala#L58) — the file format, built on `org.apache.hadoop.hive.ql.io.orc` and `HiveInspectors`
-- [orc/OrcFileOperator.scala](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/orc/OrcFileOperator.scala) — reading ORC footers for schema inference
-- [HiveMetastoreCatalog.scala:166](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveMetastoreCatalog.scala#L166) — the fork on `spark.sql.orc.impl`: `native` selects `sql/core`'s reader, `hive` selects this one
+- [orc/OrcFileFormat.scala:61](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/orc/OrcFileFormat.scala#L61) — the file format, built on `org.apache.hadoop.hive.ql.io.orc` and `HiveInspectors`
+- [orc/OrcFileOperator.scala](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/orc/OrcFileOperator.scala) — reading ORC footers for schema inference
+- [HiveMetastoreCatalog.scala:166](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveMetastoreCatalog.scala#L166) — the fork on `spark.sql.orc.impl`: `native` selects `sql/core`'s reader, `hive` selects this one
 
 !!! info "`spark.sql.orc.impl` defaults to `native`; this is the other branch"
 
@@ -496,10 +496,10 @@ metastore themselves, so the driver obtains a delegation token and ships it with
 
 **Anchor files:**
 
-- [security/HiveDelegationTokenProvider.scala:42](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/security/HiveDelegationTokenProvider.scala#L42) — the provider, `serviceName = "hive"`
-- [security/HiveDelegationTokenProvider.scala:64](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/security/HiveDelegationTokenProvider.scala#L64) — `delegationTokensRequired`, which needs both a metastore URI and a configured principal
-- [security/HiveDelegationTokenProvider.scala:94](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/security/HiveDelegationTokenProvider.scala#L94) — the principal comes from Hive's own `hive.metastore.kerberos.principal`
-- [security/HiveDelegationTokenProvider.scala:117](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/security/HiveDelegationTokenProvider.scala#L117) — a failure logs a warning and **returns no token**, rather than failing the submission
+- [security/HiveDelegationTokenProvider.scala:42](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/security/HiveDelegationTokenProvider.scala#L42) — the provider, `serviceName = "hive"`
+- [security/HiveDelegationTokenProvider.scala:64](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/security/HiveDelegationTokenProvider.scala#L64) — `delegationTokensRequired`, which needs both a metastore URI and a configured principal
+- [security/HiveDelegationTokenProvider.scala:94](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/security/HiveDelegationTokenProvider.scala#L94) — the principal comes from Hive's own `hive.metastore.kerberos.principal`
+- [security/HiveDelegationTokenProvider.scala:117](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/security/HiveDelegationTokenProvider.scala#L117) — a failure logs a warning and **returns no token**, rather than failing the submission
 
 !!! warning "Token acquisition failure is a warning, not an error"
 
@@ -517,7 +517,7 @@ metastore themselves, so the driver obtains a delegation token and ships it with
 
 The `spark.sql.hive.*` family is **30 keys**, and the first thing worth recording is that it is
 **split across two subsystems**: 17 are declared in this module's
-[HiveUtils.scala](https://github.com/apache/spark/blob/v4.2.0/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveUtils.scala),
+[HiveUtils.scala](https://github.com/apache/spark/blob/v4.2.1/sql/hive/src/main/scala/org/apache/spark/sql/hive/HiveUtils.scala),
 and 13 more in `sql/catalyst`'s `SQLConf` — several of which are read *here* and nowhere else.
 
 | Configs | Where declared / read |

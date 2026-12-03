@@ -1,6 +1,6 @@
 ---
 subsystem: core
-spark_version: "4.2.0"
+spark_version: "4.2.1"
 swept_at: 2026-08-09
 group: storage-serializer
 all_groups: [rdd-layer, execution-engine, shuffle-memory, storage-serializer,
@@ -111,10 +111,10 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [BlockManager.scala:567](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L567) — `initialize(appId)`, deliberately not in the constructor
-- [BlockManager.scala:587](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L587) — external shuffle service registration ordered first
-- [BlockManager.scala:608](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L608) — `blockManagerId = idFromMaster`, the driver's version wins
-- [BlockManager.scala:337](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L337) — `waitForShuffleManagerInit`: the block manager registers with the driver *before* the executor's `ShuffleManager` exists, so a shuffle-migration request arriving in that window would NPE
+- [BlockManager.scala:567](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L567) — `initialize(appId)`, deliberately not in the constructor
+- [BlockManager.scala:587](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L587) — external shuffle service registration ordered first
+- [BlockManager.scala:608](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L608) — `blockManagerId = idFromMaster`, the driver's version wins
+- [BlockManager.scala:337](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L337) — `waitForShuffleManagerInit`: the block manager registers with the driver *before* the executor's `ShuffleManager` exists, so a shuffle-migration request arriving in that window would NPE
 
 !!! info "A second, narrower initialization race"
 
@@ -132,9 +132,9 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [BlockManagerMasterEndpoint.scala:86](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerMasterEndpoint.scala#L86) — `blockLocations`, the whole registry
-- [BlockManagerMasterEndpoint.scala:889](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerMasterEndpoint.scala#L889) — the same-host disk-block preference
-- [BlockManagerMasterEndpoint.scala:69](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerMasterEndpoint.scala#L69) — `executorIdToLocalDirs`, a **bounded** Guava cache
+- [BlockManagerMasterEndpoint.scala:86](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerMasterEndpoint.scala#L86) — `blockLocations`, the whole registry
+- [BlockManagerMasterEndpoint.scala:889](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerMasterEndpoint.scala#L889) — the same-host disk-block preference
+- [BlockManagerMasterEndpoint.scala:69](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerMasterEndpoint.scala#L69) — `executorIdToLocalDirs`, a **bounded** Guava cache
 
 !!! warning "The host-local shortcut stops firing on large clusters"
 
@@ -154,9 +154,9 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [BlockManager.scala:999](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L999) — `lockForReading` at the top of `getLocalValues`
-- [BlockManager.scala:1017](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1017) — the `CompletionIterator` that releases on drain
-- [BlockManager.scala:1770](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1770) — `maybeCacheDiskBytesInMemory`, lazily allocating so an oversized block cannot OOM (SPARK-6076)
+- [BlockManager.scala:999](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L999) — `lockForReading` at the top of `getLocalValues`
+- [BlockManager.scala:1017](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1017) — the `CompletionIterator` that releases on drain
+- [BlockManager.scala:1770](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1770) — `maybeCacheDiskBytesInMemory`, lazily allocating so an oversized block cannot OOM (SPARK-6076)
 
 !!! warning "An un-drained cached iterator pins the block until the task ends"
 
@@ -172,9 +172,9 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [BlockManager.scala:1409](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1409) — `getOrElseUpdateRDDBlock`
-- [BlockManager.scala:1439](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1439) — computation deliberately deferred so a decommissioning executor can replicate instead
-- [BlockManager.scala:1481](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1481) — `Right(iter)`: the put failed, caller processes uncached
+- [BlockManager.scala:1409](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1409) — `getOrElseUpdateRDDBlock`
+- [BlockManager.scala:1439](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1439) — computation deliberately deferred so a decommissioning executor can replicate instead
+- [BlockManager.scala:1481](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1481) — `Right(iter)`: the put failed, caller processes uncached
 
 !!! warning "This is how `MEMORY_ONLY` on an oversized partition degrades"
 
@@ -190,9 +190,9 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [BlockManagerMasterEndpoint.scala:92](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerMasterEndpoint.scala#L92) — the driver's `invisibleRDDBlocks`
-- [BlockManagerMasterEndpoint.scala:268](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerMasterEndpoint.scala#L268) — on task failure blocks are left invisible, **not evicted** (SPARK-42582, open)
-- [BlockManager.scala:1458](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1458) — a TODO acknowledging that indeterminate RDDs can produce *different* replicas under one BlockId
+- [BlockManagerMasterEndpoint.scala:92](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerMasterEndpoint.scala#L92) — the driver's `invisibleRDDBlocks`
+- [BlockManagerMasterEndpoint.scala:268](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerMasterEndpoint.scala#L268) — on task failure blocks are left invisible, **not evicted** (SPARK-42582, open)
+- [BlockManager.scala:1458](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1458) — a TODO acknowledging that indeterminate RDDs can produce *different* replicas under one BlockId
 
 **Maps to topics:** I6, A14
 
@@ -204,10 +204,10 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [BlockManager.scala:1593](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1593) — `doPut`, the shared shell
-- [BlockManager.scala:1639](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1639) — the `finally`: on exception, remove the block *and* overwrite task metrics, retracting a half-announced block
-- [BlockManager.scala:1736](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1736) — `blockWasSuccessfullyStored` from the real status
-- [BlockManager.scala:485](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L485) — the bytes path awaits replication with `Duration.Inf`
+- [BlockManager.scala:1593](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1593) — `doPut`, the shared shell
+- [BlockManager.scala:1639](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1639) — the `finally`: on exception, remove the block *and* overwrite task metrics, retracting a half-announced block
+- [BlockManager.scala:1736](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1736) — `blockWasSuccessfullyStored` from the real status
+- [BlockManager.scala:485](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L485) — the bytes path awaits replication with `Duration.Inf`
 
 **Maps to topics:** I6, E1
 
@@ -219,11 +219,11 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [BlockInfoManager.scala:86](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockInfoManager.scala#L86) — the readers-xor-writer assertion
-- [BlockInfoManager.scala:175](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockInfoManager.scala#L175) — `Striped.lock(1024)`
-- [BlockInfoManager.scala:459](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockInfoManager.scala#L459) — `lockNewBlockForWriting`, first-writer-wins
-- [BlockInfoManager.scala:524](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockInfoManager.scala#L524) — SPARK-53807: re-check writer identity during concurrent release
-- [Executor.scala:916](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/executor/Executor.scala#L916) — `spark.storage.exceptionOnPinLeak` chooses throw vs `logInfo`
+- [BlockInfoManager.scala:86](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockInfoManager.scala#L86) — the readers-xor-writer assertion
+- [BlockInfoManager.scala:175](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockInfoManager.scala#L175) — `Striped.lock(1024)`
+- [BlockInfoManager.scala:459](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockInfoManager.scala#L459) — `lockNewBlockForWriting`, first-writer-wins
+- [BlockInfoManager.scala:524](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockInfoManager.scala#L524) — SPARK-53807: re-check writer identity during concurrent release
+- [Executor.scala:916](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/executor/Executor.scala#L916) — `spark.storage.exceptionOnPinLeak` chooses throw vs `logInfo`
 
 !!! warning "A leaked lock is reported at INFO by default"
 
@@ -241,9 +241,9 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [BlockManager.scala:686](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L686) — `reportAllBlocks`, documented as deliberately failing silently
-- [BlockManager.scala:711](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L711) — `System.exit(BLOCK_MANAGER_REREGISTRATION_FAILED)`
-- [BlockManagerMasterEndpoint.scala:703](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerMasterEndpoint.scala#L703) — SPARK-41360: re-registration accepted only if the scheduler still thinks the executor is alive
+- [BlockManager.scala:686](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L686) — `reportAllBlocks`, documented as deliberately failing silently
+- [BlockManager.scala:711](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L711) — `System.exit(BLOCK_MANAGER_REREGISTRATION_FAILED)`
+- [BlockManagerMasterEndpoint.scala:703](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerMasterEndpoint.scala#L703) — SPARK-41360: re-registration accepted only if the scheduler still thinks the executor is alive
 
 !!! note "`spark.storage.blockManagerTimeoutIntervalMs` has no direct consumer"
 
@@ -261,9 +261,9 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [BlockManager.scala:983](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L983) — `handleLocalReadFailure`: release, remove so unavailability propagates, throw
-- [BlockManager.scala:1202](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1202) — `sortLocations`, the host/rack tiers
-- [BlockManager.scala:1271](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1271) — location refresh after `spark.block.failures.beforeLocationRefresh` failures
+- [BlockManager.scala:983](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L983) — `handleLocalReadFailure`: release, remove so unavailability propagates, throw
+- [BlockManager.scala:1202](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1202) — `sortLocations`, the host/rack tiers
+- [BlockManager.scala:1271](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1271) — location refresh after `spark.block.failures.beforeLocationRefresh` failures
 
 !!! warning "A failed remote fetch of a cached block means recompute, not error"
 
@@ -281,10 +281,10 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [BlockManager.scala:1994](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1994) — under-replication → `logWarning` + `return false`
-- [BlockManager.scala:1749](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1749) — the caller **discards** that boolean
-- [BlockReplicationPolicy.scala:154](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockReplicationPolicy.scala#L154) — `BasicBlockReplicationPolicy`, HDFS-style one-in-rack + one-out-of-rack
-- [TopologyMapper.scala:56](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/TopologyMapper.scala#L56) — `DefaultTopologyMapper` returns `None` for every host
+- [BlockManager.scala:1994](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1994) — under-replication → `logWarning` + `return false`
+- [BlockManager.scala:1749](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1749) — the caller **discards** that boolean
+- [BlockReplicationPolicy.scala:154](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockReplicationPolicy.scala#L154) — `BasicBlockReplicationPolicy`, HDFS-style one-in-rack + one-out-of-rack
+- [TopologyMapper.scala:56](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/TopologyMapper.scala#L56) — `DefaultTopologyMapper` returns `None` for every host
 
 !!! warning "Rack-aware replication needs two configs, not one"
 
@@ -306,10 +306,10 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [DiskBlockManager.scala:95](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/DiskBlockManager.scala#L95) — `getFile`, the two-level hash, with a "keep in sync with `ExecutorDiskUtils`" warning
-- [DiskBlockManager.scala:257](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/DiskBlockManager.scala#L257) — a single failed root dir is logged and **ignored**, silently reducing disk parallelism
-- [DiskBlockManager.scala:355](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/DiskBlockManager.scala#L355) — `stop()` removes the shutdown hook to avoid leaking it
-- [BlockManager.scala:225](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L225) — `deleteFilesOnStop = !externalShuffleServiceEnabled || isDriver`
+- [DiskBlockManager.scala:95](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/DiskBlockManager.scala#L95) — `getFile`, the two-level hash, with a "keep in sync with `ExecutorDiskUtils`" warning
+- [DiskBlockManager.scala:257](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/DiskBlockManager.scala#L257) — a single failed root dir is logged and **ignored**, silently reducing disk parallelism
+- [DiskBlockManager.scala:355](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/DiskBlockManager.scala#L355) — `stop()` removes the shutdown hook to avoid leaking it
+- [BlockManager.scala:225](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L225) — `deleteFilesOnStop = !externalShuffleServiceEnabled || isDriver`
 
 !!! info "`spark.local.dir` is ignored under YARN"
 
@@ -327,10 +327,10 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [MemoryStore.scala:93](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L93) — `LinkedHashMap(32, 0.75f, true)`: the third argument is `accessOrder`, which is what makes this LRU
-- [MemoryStore.scala:481](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L481) — `blockIsEvictable`: memory mode must match, **and a block of the same RDD is never evicted**
-- [MemoryStore.scala:497](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L497) — non-blocking write lock, so blocks being read are silently skipped
-- [MemoryStore.scala:557](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L557) — short scan: unlock everything, `logInfo("Will not store …")`, return `0L`
+- [MemoryStore.scala:93](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L93) — `LinkedHashMap(32, 0.75f, true)`: the third argument is `accessOrder`, which is what makes this LRU
+- [MemoryStore.scala:481](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L481) — `blockIsEvictable`: memory mode must match, **and a block of the same RDD is never evicted**
+- [MemoryStore.scala:497](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L497) — non-blocking write lock, so blocks being read are silently skipped
+- [MemoryStore.scala:557](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L557) — short scan: unlock everything, `logInfo("Will not store …")`, return `0L`
 
 !!! info "An RDD cannot evict its own partitions"
 
@@ -350,11 +350,11 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [BlockManager.scala:305](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L305) — `checkShouldStore` rejects new non-broadcast blocks once decommissioning
-- [BlockManagerDecommissioner.scala:405](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerDecommissioner.scala#L405) — local removal only *after* successful replication
-- [BlockManagerDecommissioner.scala:479](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerDecommissioner.scala#L479) — `blocksMigrated` counts a **gave-up** migration as done
-- [FallbackStorage.scala:119](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/FallbackStorage.scala#L119) — `FALLBACK_BLOCK_MANAGER_ID`, the placeholder peer
-- [FallbackStorage.scala:88](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/FallbackStorage.scala#L88) — a non-`IndexShuffleBlockResolver` resolver logs a warning and copies **nothing**
+- [BlockManager.scala:305](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L305) — `checkShouldStore` rejects new non-broadcast blocks once decommissioning
+- [BlockManagerDecommissioner.scala:405](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerDecommissioner.scala#L405) — local removal only *after* successful replication
+- [BlockManagerDecommissioner.scala:479](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerDecommissioner.scala#L479) — `blocksMigrated` counts a **gave-up** migration as done
+- [FallbackStorage.scala:119](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/FallbackStorage.scala#L119) — `FALLBACK_BLOCK_MANAGER_ID`, the placeholder peer
+- [FallbackStorage.scala:88](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/FallbackStorage.scala#L88) — a non-`IndexShuffleBlockResolver` resolver logs a warning and copies **nothing**
 
 !!! warning "A decommission can report success while losing shuffle data"
 
@@ -372,9 +372,9 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [Serializer.scala:44](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/Serializer.scala#L44) — the two-constructor and Java-serializable contract
-- [Serializer.scala:160](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/Serializer.scala#L160) — `asIterator` treats `EOFException` as the normal stop
-- [KryoSerializer.scala:331](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L331) — Kryo's "buffer underflow" message is **string-matched** and translated to `EOFException`
+- [Serializer.scala:44](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/Serializer.scala#L44) — the two-constructor and Java-serializable contract
+- [Serializer.scala:165](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/Serializer.scala#L165) — `asIterator` treats `EOFException` as the normal stop
+- [KryoSerializer.scala:331](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L331) — Kryo's "buffer underflow" message is **string-matched** and translated to `EOFException`
 
 !!! warning "EOF is detected by matching an exception message"
 
@@ -390,9 +390,9 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [JavaSerializer.scala:45](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/JavaSerializer.scala#L45) — the counter and the `counterReset > 0` guard
-- [JavaSerializer.scala:69](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/JavaSerializer.scala#L69) — `resolveClass` with a primitive-name fallback map
-- [JavaSerializer.scala:162](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/JavaSerializer.scala#L162) — it never overrides `supportsRelocationOfSerializedObjects`, so Java is always `false`
+- [JavaSerializer.scala:45](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/JavaSerializer.scala#L45) — the counter and the `counterReset > 0` guard
+- [JavaSerializer.scala:69](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/JavaSerializer.scala#L69) — `resolveClass` with a primitive-name fallback map
+- [JavaSerializer.scala:162](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/JavaSerializer.scala#L162) — it never overrides `supportsRelocationOfSerializedObjects`, so Java is always `false`
 
 **Configs:** `spark.serializer.objectStreamReset` (100)
 
@@ -406,9 +406,9 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [JavaSerializer.scala:48](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/JavaSerializer.scala#L48) — the catch, gated on `spark.serializer.extraDebugInfo`
-- [SerializationDebugger.scala:37](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/SerializationDebugger.scala#L37) — `improveException`; if the debugger itself throws, the **original un-enriched** exception is returned
-- [SerializationDebugger.scala:70](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/SerializationDebugger.scala#L70) — debugging auto-disables when a JVM system property is set
+- [JavaSerializer.scala:48](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/JavaSerializer.scala#L48) — the catch, gated on `spark.serializer.extraDebugInfo`
+- [SerializationDebugger.scala:37](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/SerializationDebugger.scala#L37) — `improveException`; if the debugger itself throws, the **original un-enriched** exception is returned
+- [SerializationDebugger.scala:70](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/SerializationDebugger.scala#L70) — debugging auto-disables when a JVM system property is set
 
 !!! info "Enrichment is Java-serializer-only"
 
@@ -424,10 +424,10 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [KryoSerializer.scala:68](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L68) — the 2 GiB check → `INVALID_KRYO_SERIALIZER_BUFFER_SIZE`
-- [KryoSerializer.scala:103](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L103) — `newKryoOutput` uses `math.max(bufferSize, maxBufferSize)`
-- [KryoSerializer.scala:445](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L445) — overflow caught by `startsWith("Buffer overflow")` → `KRYO_BUFFER_OVERFLOW`
-- [KryoSerializer.scala:284](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L284) — `KryoSerializationStream.writeObject` is deliberately **not** guarded
+- [KryoSerializer.scala:68](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L68) — the 2 GiB check → `INVALID_KRYO_SERIALIZER_BUFFER_SIZE`
+- [KryoSerializer.scala:103](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L103) — `newKryoOutput` uses `math.max(bufferSize, maxBufferSize)`
+- [KryoSerializer.scala:445](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L445) — overflow caught by `startsWith("Buffer overflow")` → `KRYO_BUFFER_OVERFLOW`
+- [KryoSerializer.scala:284](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L284) — `KryoSerializationStream.writeObject` is deliberately **not** guarded
 
 !!! info "A buffer larger than buffer.max is not rejected — it silently wins"
 
@@ -445,11 +445,11 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [KryoSerializer.scala:117](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L117) — `PoolWrapper` with `.softReferences.build`
-- [KryoSerializer.scala:180](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L180) — user registration, wrapped in `FAILED_REGISTER_CLASS_WITH_KRYO`
-- [KryoSerializer.scala:201](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L201) — Chill applied after the user registrator
-- [KryoSerializer.scala:242](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L242) — `loadableSparkClasses` registration swallowing `NonFatal`
-- [KryoSerializer.scala:143](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L143) — `setRegistrationRequired`
+- [KryoSerializer.scala:117](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L117) — `PoolWrapper` with `.softReferences.build`
+- [KryoSerializer.scala:180](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L180) — user registration, wrapped in `FAILED_REGISTER_CLASS_WITH_KRYO`
+- [KryoSerializer.scala:201](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L201) — Chill applied after the user registrator
+- [KryoSerializer.scala:242](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L242) — `loadableSparkClasses` registration swallowing `NonFatal`
+- [KryoSerializer.scala:143](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L143) — `setRegistrationRequired`
 
 !!! warning "`registrationRequired=false` writes a full class name with every object"
 
@@ -471,9 +471,9 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [Serializer.scala:67](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/Serializer.scala#L67) — the full contract with write/reorder pseudocode (SPARK-7311)
-- [KryoSerializer.scala:265](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L265) — the `lazy val` delegating to `getAutoReset()`
-- [KryoSerializer.scala:505](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L505) — reading the private field by reflection
+- [Serializer.scala:67](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/Serializer.scala#L67) — the full contract with write/reorder pseudocode (SPARK-7311)
+- [KryoSerializer.scala:265](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L265) — the `lazy val` delegating to `getAutoReset()`
+- [KryoSerializer.scala:505](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L505) — reading the private field by reflection
 
 !!! warning "All three consumers fail open and silent"
 
@@ -489,10 +489,10 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [SerializerManager.scala:36](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/SerializerManager.scala#L36) — a `KryoSerializer` built unconditionally
-- [SerializerManager.scala:84](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/SerializerManager.scala#L84) — `canUseKryo`
-- [SerializerManager.scala:88](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/SerializerManager.scala#L88) — auto-pick disabled for stream blocks (SPARK-18617)
-- [SparkEnv.scala:392](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkEnv.scala#L392) — `closureSerializer` is hardcoded `new JavaSerializer(conf)`
+- [SerializerManager.scala:36](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/SerializerManager.scala#L36) — a `KryoSerializer` built unconditionally
+- [SerializerManager.scala:84](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/SerializerManager.scala#L84) — `canUseKryo`
+- [SerializerManager.scala:88](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/SerializerManager.scala#L88) — auto-pick disabled for stream blocks (SPARK-18617)
+- [SparkEnv.scala:392](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkEnv.scala#L392) — `closureSerializer` is hardcoded `new JavaSerializer(conf)`
 
 !!! info "Two things `spark.serializer` does not control"
 
@@ -510,10 +510,10 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [StorageLevel.scala:84](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/storage/StorageLevel.scala#L84) — `toInt` bit packing
-- [StorageLevel.scala:153](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/storage/StorageLevel.scala#L153) — `MEMORY_ONLY = (false, true, false, true)` — the trailing flag is `deserialized`
-- [StorageLevel.scala:161](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/scala/org/apache/spark/storage/StorageLevel.scala#L161) — `OFF_HEAP = (true, true, true, false, 1)`
-- [StorageLevelMapper.java:23](https://github.com/apache/spark/blob/v4.2.0/common/utils/src/main/java/org/apache/spark/storage/StorageLevelMapper.java#L23) — parsing is exact-match against 13 names
+- [StorageLevel.scala:84](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/storage/StorageLevel.scala#L84) — `toInt` bit packing
+- [StorageLevel.scala:153](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/storage/StorageLevel.scala#L153) — `MEMORY_ONLY = (false, true, false, true)` — the trailing flag is `deserialized`
+- [StorageLevel.scala:161](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/scala/org/apache/spark/storage/StorageLevel.scala#L161) — `OFF_HEAP = (true, true, true, false, 1)`
+- [StorageLevelMapper.java:23](https://github.com/apache/spark/blob/v4.2.1/common/utils/src/main/java/org/apache/spark/storage/StorageLevelMapper.java#L23) — parsing is exact-match against 13 names
 
 !!! info "Two names that mislead"
 
@@ -529,12 +529,12 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [BlockId.scala:37](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockId.scala#L37) — the sealed base and its `isRDD` / `isShuffle` / `isShuffleChunk` / `isBroadcast` predicates, which is how the rest of the code branches on block kind
-- [BlockId.scala:55](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockId.scala#L55) — `RDDBlockId(rddId, splitIndex)` → `rdd_5_12`, the name in the Storage tab
-- [BlockId.scala:62](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockId.scala#L62) — `ShuffleBlockId` and, below it, the batch, chunk, data, index, checksum, push and merged variants — seven distinct shuffle block kinds, which is why "shuffle block" is ambiguous in a log line
-- [BlockId.scala:265](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockId.scala#L265) — the regex table; every name format is defined here in one place
-- [BlockId.scala:290](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockId.scala#L290) — `apply(name)`; an unmatched name raises `UNRECOGNIZED_BLOCK_ID`
-- [BlockId.scala:241](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockId.scala#L241) — `TempLocalBlockId` / `TempShuffleBlockId`: UUID-named, the files you see accumulate in `spark.local.dir` during a spill
+- [BlockId.scala:37](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockId.scala#L37) — the sealed base and its `isRDD` / `isShuffle` / `isShuffleChunk` / `isBroadcast` predicates, which is how the rest of the code branches on block kind
+- [BlockId.scala:55](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockId.scala#L55) — `RDDBlockId(rddId, splitIndex)` → `rdd_5_12`, the name in the Storage tab
+- [BlockId.scala:62](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockId.scala#L62) — `ShuffleBlockId` and, below it, the batch, chunk, data, index, checksum, push and merged variants — seven distinct shuffle block kinds, which is why "shuffle block" is ambiguous in a log line
+- [BlockId.scala:265](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockId.scala#L265) — the regex table; every name format is defined here in one place
+- [BlockId.scala:290](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockId.scala#L290) — `apply(name)`; an unmatched name raises `UNRECOGNIZED_BLOCK_ID`
+- [BlockId.scala:241](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockId.scala#L241) — `TempLocalBlockId` / `TempShuffleBlockId`: UUID-named, the files you see accumulate in `spark.local.dir` during a spill
 
 !!! info "The name is the filename"
 
@@ -550,11 +550,11 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [DiskBlockObjectWriter.scala:236](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/DiskBlockObjectWriter.scala#L236) — `commitAndGet`: flush, record the position, return the `FileSegment` the index file will point at
-- [DiskBlockObjectWriter.scala:274](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/DiskBlockObjectWriter.scala#L274) — `revertPartialWritesAndClose`, and the metrics **decrement** at L279–280: a reverted write is subtracted from bytes and records written, so shuffle-write metrics reflect committed data only
-- [DiskBlockObjectWriter.scala:288](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/DiskBlockObjectWriter.scala#L288) — the truncate to `committedPosition`
-- [DiskBlockObjectWriter.scala:293](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/DiskBlockObjectWriter.scala#L293) — `ClosedByInterruptException` on a killed task is logged without a stack trace (SPARK-28340), so a cancelled job does not fill the log with alarming traces
-- [DiskBlockObjectWriter.scala:162](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/DiskBlockObjectWriter.scala#L162) — `open()`: the stream is opened lazily on first write, which is why a writer for an empty partition costs no file handle
+- [DiskBlockObjectWriter.scala:236](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/DiskBlockObjectWriter.scala#L236) — `commitAndGet`: flush, record the position, return the `FileSegment` the index file will point at
+- [DiskBlockObjectWriter.scala:274](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/DiskBlockObjectWriter.scala#L274) — `revertPartialWritesAndClose`, and the metrics **decrement** at L279–280: a reverted write is subtracted from bytes and records written, so shuffle-write metrics reflect committed data only
+- [DiskBlockObjectWriter.scala:288](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/DiskBlockObjectWriter.scala#L288) — the truncate to `committedPosition`
+- [DiskBlockObjectWriter.scala:293](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/DiskBlockObjectWriter.scala#L293) — `ClosedByInterruptException` on a killed task is logged without a stack trace (SPARK-28340), so a cancelled job does not fill the log with alarming traces
+- [DiskBlockObjectWriter.scala:162](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/DiskBlockObjectWriter.scala#L162) — `open()`: the stream is opened lazily on first write, which is why a writer for an empty partition costs no file handle
 
 !!! warning "Revert is best-effort, and a failed truncate is only logged"
 
@@ -572,10 +572,10 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [DiskStore.scala:64](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/DiskStore.scala#L64) — `put(blockId)(writeFunc)`: the caller writes into the channel, the store records the resulting size
-- [DiskStore.scala:52](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/DiskStore.scala#L52) — `blockSizes`, kept in a separate map because the file length is not the logical size once encryption padding is involved
-- [DiskStore.scala:121](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/DiskStore.scala#L121) — the branch on `getIOEncryptionKey()`; `spark.io.encryption.enabled` decides which `BlockData` you get
-- [DiskStore.scala:237](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/DiskStore.scala#L237) — `EncryptedBlockData`: no memory mapping, no zero-copy transfer
+- [DiskStore.scala:64](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/DiskStore.scala#L64) — `put(blockId)(writeFunc)`: the caller writes into the channel, the store records the resulting size
+- [DiskStore.scala:52](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/DiskStore.scala#L52) — `blockSizes`, kept in a separate map because the file length is not the logical size once encryption padding is involved
+- [DiskStore.scala:121](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/DiskStore.scala#L121) — the branch on `getIOEncryptionKey()`; `spark.io.encryption.enabled` decides which `BlockData` you get
+- [DiskStore.scala:237](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/DiskStore.scala#L237) — `EncryptedBlockData`: no memory mapping, no zero-copy transfer
 
 !!! info "IO encryption removes the zero-copy paths, here and in shuffle"
 
@@ -593,9 +593,9 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [StorageUtils.scala:199](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/StorageUtils.scala#L199) — `bufferCleaner`: reflective access to `theUnsafe`, resolved once at class initialization
-- [StorageUtils.scala:206](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/StorageUtils.scala#L206) — the comment stating the trade plainly: an *unsafe* API, but waiting for GC "may lead to the depletion of off-heap memory or huge numbers of open files"
-- [StorageUtils.scala:214](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/StorageUtils.scala#L214) — `dispose` no-ops on anything that is not a `MappedByteBuffer`
+- [StorageUtils.scala:199](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/StorageUtils.scala#L199) — `bufferCleaner`: reflective access to `theUnsafe`, resolved once at class initialization
+- [StorageUtils.scala:206](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/StorageUtils.scala#L206) — the comment stating the trade plainly: an *unsafe* API, but waiting for GC "may lead to the depletion of off-heap memory or huge numbers of open files"
+- [StorageUtils.scala:214](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/StorageUtils.scala#L214) — `dispose` no-ops on anything that is not a `MappedByteBuffer`
 
 !!! warning "Reading a disposed buffer is undefined behaviour, not an exception"
 
@@ -613,16 +613,16 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [BlockManager.scala:1539](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1539) — `getRollingLogWriter`, with the **hardcoded** 32 MiB (`33554432L`) default roll size
-- [RollingLogWriter.scala:40](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/RollingLogWriter.scala#L40) — `shouldRollOver`: purely a byte count, no time-based roll
-- [RollingLogWriter.scala:57](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/RollingLogWriter.scala#L57) — `writeLog(logEntry, removeBlockOnException)`: on a write failure the block is either dropped entirely or **left possibly corrupt**, chosen by the caller
-- [LogBlockWriter.scala:34](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/LogBlockWriter.scala#L34) — the contract: `save` registers the block, `close` discards it; not safe for concurrent writes
-- [LogBlockWriter.scala:65](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/LogBlockWriter.scala#L65) — `Files.createTempFile` with owner-only permissions ([SPARK-57920]) — logs can contain user data, so the temp file is not world-readable
-- [BlockId.scala:227](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockId.scala#L227) — `PythonWorkerLogBlockId(lastLogTime, executorId, sessionId, workerId)`, and the parsing regex at L288
-- [PythonWorkerLogCapture.scala:44](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/api/python/PythonWorkerLogCapture.scala#L44) — one writer per worker id, held in a `ConcurrentHashMap`
-- [BlockId.scala:179](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockId.scala#L179) — `LogBlockType`, the `Enumeration` (`TEST`, `PYTHON_WORKER`) that types the whole feature; `LogBlockId.empty(logBlockType)` at L199 builds the placeholder id
-- [LogBlockIdGenerator.scala:26](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/LogBlockIdGenerator.scala#L26) — the generator trait; `nextBlockId` (L40) is `final` and re-checks that the subclass produced an id of its own declared type, raising an internal error otherwise
-- [LogLine.scala:30](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/LogLine.scala#L30) — the `LogLine` record: `eventTime`, `sequenceId`, `message`. `LogLine.getClassTag` (L37) maps a `LogBlockType` to the concrete case class, which is how the reader deserializes a block it did not write
+- [BlockManager.scala:1539](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManager.scala#L1539) — `getRollingLogWriter`, with the **hardcoded** 32 MiB (`33554432L`) default roll size
+- [RollingLogWriter.scala:40](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/RollingLogWriter.scala#L40) — `shouldRollOver`: purely a byte count, no time-based roll
+- [RollingLogWriter.scala:57](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/RollingLogWriter.scala#L57) — `writeLog(logEntry, removeBlockOnException)`: on a write failure the block is either dropped entirely or **left possibly corrupt**, chosen by the caller
+- [LogBlockWriter.scala:34](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/LogBlockWriter.scala#L34) — the contract: `save` registers the block, `close` discards it; not safe for concurrent writes
+- [LogBlockWriter.scala:65](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/LogBlockWriter.scala#L65) — `Files.createTempFile` with owner-only permissions ([SPARK-57920]) — logs can contain user data, so the temp file is not world-readable
+- [BlockId.scala:227](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockId.scala#L227) — `PythonWorkerLogBlockId(lastLogTime, executorId, sessionId, workerId)`, and the parsing regex at L288
+- [PythonWorkerLogCapture.scala:44](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/api/python/PythonWorkerLogCapture.scala#L44) — one writer per worker id, held in a `ConcurrentHashMap`
+- [BlockId.scala:179](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockId.scala#L179) — `LogBlockType`, the `Enumeration` (`TEST`, `PYTHON_WORKER`) that types the whole feature; `LogBlockId.empty(logBlockType)` at L199 builds the placeholder id
+- [LogBlockIdGenerator.scala:26](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/LogBlockIdGenerator.scala#L26) — the generator trait; `nextBlockId` (L40) is `final` and re-checks that the subclass produced an id of its own declared type, raising an internal error otherwise
+- [LogLine.scala:30](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/LogLine.scala#L30) — the `LogLine` record: `eventTime`, `sequenceId`, `message`. `LogLine.getClassTag` (L37) maps a `LogBlockType` to the concrete case class, which is how the reader deserializes a block it did not write
 
 !!! info "The log-block feature is typed end to end, and extending it means three edits"
 
@@ -650,20 +650,20 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [BlockManagerMaster.scala:34](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerMaster.scala#L34) — two endpoint refs, not one: `driverEndpoint` and `driverHeartbeatEndPoint`
-- [BlockManagerMaster.scala:77](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerMaster.scala#L77) — `registerBlockManager`: the executor sends a topology-less `BlockManagerId` and the driver returns a fleshed-out one, which is the exchange behind `blockManagerId = idFromMaster`
-- [BlockManagerMaster.scala:95](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerMaster.scala#L95) — a reply carrying `INVALID_EXECUTOR_ID` is how the driver *refuses* a re-registration; the `assert` says this may only happen on the re-register path
-- [BlockManagerMaster.scala:195](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerMaster.scala#L195) — `removeRdd`, `removeShuffle` and `removeBroadcast` all return a `Future` that is awaited only when `blocking = true`; the failure handler merely `logWarning`s
-- [BlockManagerMaster.scala:43](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerMaster.scala#L43) — that wait is bounded by `spark.cleaner.referenceTracking.blocking.timeout`, defaulting to 120s
-- [BlockManagerMaster.scala:256](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerMaster.scala#L256) — `getBlockStatus` fans out through `Future`s with an explicit comment that the master endpoint must not block waiting on a block manager that may itself be waiting on the master
-- [BlockManagerMaster.scala:314](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerMaster.scala#L314) — `tell`: a "one-way" message that is actually a synchronous ask expecting `true`, and throws if not
-- [BlockManagerMessages.scala:29](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerMessages.scala#L29) — the protocol split into two sealed traits, `ToBlockManagerMasterStorageEndpoint` (driver → executor) and `ToBlockManagerMaster` (executor → driver, L67)
-- [BlockManagerMasterHeartbeatEndpoint.scala:27](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerMasterHeartbeatEndpoint.scala#L27) — the class comment: heartbeats were split out of `BlockManagerMasterEndpoint` "due to performance consideration"
-- [BlockManagerMasterHeartbeatEndpoint.scala:50](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerMasterHeartbeatEndpoint.scala#L50) — `heartbeatReceived` returns `false` for an unknown block manager, which is the trigger for the re-registration path
+- [BlockManagerMaster.scala:34](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerMaster.scala#L34) — two endpoint refs, not one: `driverEndpoint` and `driverHeartbeatEndPoint`
+- [BlockManagerMaster.scala:77](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerMaster.scala#L77) — `registerBlockManager`: the executor sends a topology-less `BlockManagerId` and the driver returns a fleshed-out one, which is the exchange behind `blockManagerId = idFromMaster`
+- [BlockManagerMaster.scala:95](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerMaster.scala#L95) — a reply carrying `INVALID_EXECUTOR_ID` is how the driver *refuses* a re-registration; the `assert` says this may only happen on the re-register path
+- [BlockManagerMaster.scala:195](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerMaster.scala#L195) — `removeRdd`, `removeShuffle` and `removeBroadcast` all return a `Future` that is awaited only when `blocking = true`; the failure handler merely `logWarning`s
+- [BlockManagerMaster.scala:43](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerMaster.scala#L43) — that wait is bounded by `spark.cleaner.referenceTracking.blocking.timeout`, defaulting to 120s
+- [BlockManagerMaster.scala:256](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerMaster.scala#L256) — `getBlockStatus` fans out through `Future`s with an explicit comment that the master endpoint must not block waiting on a block manager that may itself be waiting on the master
+- [BlockManagerMaster.scala:314](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerMaster.scala#L314) — `tell`: a "one-way" message that is actually a synchronous ask expecting `true`, and throws if not
+- [BlockManagerMessages.scala:29](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerMessages.scala#L29) — the protocol split into two sealed traits, `ToBlockManagerMasterStorageEndpoint` (driver → executor) and `ToBlockManagerMaster` (executor → driver, L67)
+- [BlockManagerMasterHeartbeatEndpoint.scala:27](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerMasterHeartbeatEndpoint.scala#L27) — the class comment: heartbeats were split out of `BlockManagerMasterEndpoint` "due to performance consideration"
+- [BlockManagerMasterHeartbeatEndpoint.scala:50](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerMasterHeartbeatEndpoint.scala#L50) — `heartbeatReceived` returns `false` for an unknown block manager, which is the trigger for the re-registration path
 
 !!! warning "The heartbeat endpoint shares the master endpoint's mutable state"
 
-    `BlockManagerMasterHeartbeatEndpoint` is handed the *same* `mutable.Map[BlockManagerId, BlockManagerInfo]` the master endpoint mutates, and calls `updateLastSeenMs()` on it from its own thread. The split buys latency isolation — a heartbeat no longer queues behind a slow `GetLocations` — at the cost of two endpoints writing one map. It is why stopping the master stops both endpoints ([BlockManagerMaster.scala:300](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerMaster.scala#L300)) and why only one of the two stops is checked for success.
+    `BlockManagerMasterHeartbeatEndpoint` is handed the *same* `mutable.Map[BlockManagerId, BlockManagerInfo]` the master endpoint mutates, and calls `updateLastSeenMs()` on it from its own thread. The split buys latency isolation — a heartbeat no longer queues behind a slow `GetLocations` — at the cost of two endpoints writing one map. It is why stopping the master stops both endpoints ([BlockManagerMaster.scala:300](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerMaster.scala#L300)) and why only one of the two stops is checked for success.
 
 !!! info "Block bookkeeping is a synchronous, single-endpoint protocol"
 
@@ -681,13 +681,13 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [BlockManagerStorageEndpoint.scala:38](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerStorageEndpoint.scala#L38) — `IsolatedThreadSafeRpcEndpoint`: a slow block removal cannot stall unrelated RPC traffic
-- [BlockManagerStorageEndpoint.scala:40](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerStorageEndpoint.scala#L40) — `newDaemonCachedThreadPool("block-manager-storage-async-thread-pool", 100)`, the pool that actually runs removals
-- [BlockManagerStorageEndpoint.scala:106](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerStorageEndpoint.scala#L106) — `doAsync`: the reply is sent from the future's callback, so the driver's `askSync` is what waits, not the endpoint thread
-- [BlockManagerStorageEndpoint.scala:72](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerStorageEndpoint.scala#L72) — `DecommissionBlockManager` is handled **synchronously**, unlike every other mutating command
-- [BlockManagerStorageEndpoint.scala:95](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerStorageEndpoint.scala#L95) — `MarkRDDBlockAsVisible`, the executor end of cache-visibility tracking, with the two cases spelled out in comments
-- [BlockManagerStorageEndpoint.scala:86](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerStorageEndpoint.scala#L86) — `TriggerThreadDump` and `TriggerHeapHistogram` (L89): the executor thread dump and heap histogram in the Spark UI arrive over the *storage* endpoint
-- [BlockManagerStorageEndpoint.scala:124](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerStorageEndpoint.scala#L124) — `onStop` calls `shutdownNow()`, so in-flight removals are interrupted at executor shutdown
+- [BlockManagerStorageEndpoint.scala:38](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerStorageEndpoint.scala#L38) — `IsolatedThreadSafeRpcEndpoint`: a slow block removal cannot stall unrelated RPC traffic
+- [BlockManagerStorageEndpoint.scala:40](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerStorageEndpoint.scala#L40) — `newDaemonCachedThreadPool("block-manager-storage-async-thread-pool", 100)`, the pool that actually runs removals
+- [BlockManagerStorageEndpoint.scala:106](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerStorageEndpoint.scala#L106) — `doAsync`: the reply is sent from the future's callback, so the driver's `askSync` is what waits, not the endpoint thread
+- [BlockManagerStorageEndpoint.scala:72](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerStorageEndpoint.scala#L72) — `DecommissionBlockManager` is handled **synchronously**, unlike every other mutating command
+- [BlockManagerStorageEndpoint.scala:95](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerStorageEndpoint.scala#L95) — `MarkRDDBlockAsVisible`, the executor end of cache-visibility tracking, with the two cases spelled out in comments
+- [BlockManagerStorageEndpoint.scala:86](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerStorageEndpoint.scala#L86) — `TriggerThreadDump` and `TriggerHeapHistogram` (L89): the executor thread dump and heap histogram in the Spark UI arrive over the *storage* endpoint
+- [BlockManagerStorageEndpoint.scala:124](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerStorageEndpoint.scala#L124) — `onStop` calls `shutdownNow()`, so in-flight removals are interrupted at executor shutdown
 
 !!! info "The UI's thread dump button rides the block-manager protocol"
 
@@ -707,12 +707,12 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [BlockManagerId.scala:38](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerId.scala#L38) — private constructors, `var` fields, and `Externalizable` — hand-rolled serialization because this type crosses the wire constantly
-- [BlockManagerId.scala:89](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerId.scala#L89) — `readResolve` re-interns on every deserialization, which is what keeps identity stable
-- [BlockManagerId.scala:139](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerId.scala#L139) — the Guava cache with a hardcoded `maximumSize(10000)` and the comment justifying it at ~48 bytes an entry
-- [BlockManagerId.scala:149](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerId.scala#L149) — `SHUFFLE_MERGER_IDENTIFIER = "shuffle-push-merger"`: a push-based-shuffle merger location is represented as a `BlockManagerId` with a fake executor id
-- [BlockManagerId.scala:151](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerId.scala#L151) — `INVALID_EXECUTOR_ID = "invalid"`, the rejection sentinel `registerBlockManager` checks for
-- [BlockManagerId.scala:67](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerId.scala#L67) — `isDriver` is decided purely by the executor-id string, via `SparkContext.isDriver`
+- [BlockManagerId.scala:38](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerId.scala#L38) — private constructors, `var` fields, and `Externalizable` — hand-rolled serialization because this type crosses the wire constantly
+- [BlockManagerId.scala:89](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerId.scala#L89) — `readResolve` re-interns on every deserialization, which is what keeps identity stable
+- [BlockManagerId.scala:139](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerId.scala#L139) — the Guava cache with a hardcoded `maximumSize(10000)` and the comment justifying it at ~48 bytes an entry
+- [BlockManagerId.scala:149](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerId.scala#L149) — `SHUFFLE_MERGER_IDENTIFIER = "shuffle-push-merger"`: a push-based-shuffle merger location is represented as a `BlockManagerId` with a fake executor id
+- [BlockManagerId.scala:151](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerId.scala#L151) — `INVALID_EXECUTOR_ID = "invalid"`, the rejection sentinel `registerBlockManager` checks for
+- [BlockManagerId.scala:67](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerId.scala#L67) — `isDriver` is decided purely by the executor-id string, via `SparkContext.isDriver`
 
 !!! info "Three different things are modelled as a BlockManagerId"
 
@@ -734,17 +734,17 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [MemoryStore.scala:97](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L97) — `onHeapUnrollMemoryMap` / `offHeapUnrollMemoryMap`, keyed by **task attempt id**: unroll memory is charged per task, not per block
-- [MemoryStore.scala:103](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L103) — `spark.storage.unrollMemoryThreshold`, the 1 MiB reserved before a single element is read
-- [MemoryStore.scala:111](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L111) — a startup warning when total storage memory is smaller than that initial threshold
-- [MemoryStore.scala:233](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L233) — `elementsUnrolled % memoryCheckPeriod == 0`: the size estimate is only refreshed every 16 elements by default
-- [MemoryStore.scala:237](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L237) — `currentSize * memoryGrowthFactor - memoryThreshold`: the request is sized to 1.5× the *current* estimate, not to the shortfall
-- [MemoryStore.scala:252](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L252) — SPARK-45025: an interrupted thread abandons the unroll and returns the memory, so a killed task is not later killed again by the task reaper
-- [MemoryStore.scala:273](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L273) — the hand-off, inside `memoryManager.synchronized`, with `assert(success, "transferring unroll memory to storage memory failed")`
-- [MemoryStore.scala:586](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L586) — `reserveUnrollMemoryForThisTask`; `releaseUnrollMemoryForThisTask` (L608) defaults to releasing the task's *entire* allocation
-- [MemoryStore.scala:777](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L777) — `PartiallyUnrolledIterator`: the failure result, which holds the reservation until `unrolled` is drained (L795) or `close()` is called (L814)
-- [MemoryStore.scala:850](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L850) — `PartiallySerializedBlock`, the `putIteratorAsBytes` equivalent, which registers a task-completion listener (L867) precisely because a caller that abandons it would leak direct buffers
-- [MemoryStore.scala:668](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L668) — `logUnrollFailureMessage`, the source of "Not enough space to cache … in memory!", followed by a memory-usage line naming `numTasksUnrolling`
+- [MemoryStore.scala:97](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L97) — `onHeapUnrollMemoryMap` / `offHeapUnrollMemoryMap`, keyed by **task attempt id**: unroll memory is charged per task, not per block
+- [MemoryStore.scala:103](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L103) — `spark.storage.unrollMemoryThreshold`, the 1 MiB reserved before a single element is read
+- [MemoryStore.scala:111](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L111) — a startup warning when total storage memory is smaller than that initial threshold
+- [MemoryStore.scala:233](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L233) — `elementsUnrolled % memoryCheckPeriod == 0`: the size estimate is only refreshed every 16 elements by default
+- [MemoryStore.scala:237](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L237) — `currentSize * memoryGrowthFactor - memoryThreshold`: the request is sized to 1.5× the *current* estimate, not to the shortfall
+- [MemoryStore.scala:252](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L252) — SPARK-45025: an interrupted thread abandons the unroll and returns the memory, so a killed task is not later killed again by the task reaper
+- [MemoryStore.scala:273](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L273) — the hand-off, inside `memoryManager.synchronized`, with `assert(success, "transferring unroll memory to storage memory failed")`
+- [MemoryStore.scala:586](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L586) — `reserveUnrollMemoryForThisTask`; `releaseUnrollMemoryForThisTask` (L608) defaults to releasing the task's *entire* allocation
+- [MemoryStore.scala:777](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L777) — `PartiallyUnrolledIterator`: the failure result, which holds the reservation until `unrolled` is drained (L795) or `close()` is called (L814)
+- [MemoryStore.scala:850](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L850) — `PartiallySerializedBlock`, the `putIteratorAsBytes` equivalent, which registers a task-completion listener (L867) precisely because a caller that abandons it would leak direct buffers
+- [MemoryStore.scala:668](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L668) — `logUnrollFailureMessage`, the source of "Not enough space to cache … in memory!", followed by a memory-usage line naming `numTasksUnrolling`
 
 !!! warning "\"Not enough space to cache\" is an unroll failure, and the memory it needed is invisible in the UI"
 
@@ -770,10 +770,10 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [BlockManagerManagedBuffer.scala:37](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerManagedBuffer.scala#L37) — the class comment naming it "a wrapper / bridge to connect the BlockManager's notion of read locks to the network layer's notion of retain / release counts"
-- [BlockManagerManagedBuffer.scala:56](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerManagedBuffer.scala#L56) — `retain` takes a **non-blocking** read lock and `assert`s it succeeded
-- [BlockManagerManagedBuffer.scala:63](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerManagedBuffer.scala#L63) — `release` unlocks first, then disposes the `BlockData` when the count reaches zero and `dispose` was requested
-- [BlockManagerManagedBuffer.scala:42](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerManagedBuffer.scala#L42) — `unlockOnDeallocate`, the escape hatch for callers that manage the lock themselves
+- [BlockManagerManagedBuffer.scala:37](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerManagedBuffer.scala#L37) — the class comment naming it "a wrapper / bridge to connect the BlockManager's notion of read locks to the network layer's notion of retain / release counts"
+- [BlockManagerManagedBuffer.scala:56](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerManagedBuffer.scala#L56) — `retain` takes a **non-blocking** read lock and `assert`s it succeeded
+- [BlockManagerManagedBuffer.scala:63](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerManagedBuffer.scala#L63) — `release` unlocks first, then disposes the `BlockData` when the count reaches zero and `dispose` was requested
+- [BlockManagerManagedBuffer.scala:42](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerManagedBuffer.scala#L42) — `unlockOnDeallocate`, the escape hatch for callers that manage the lock themselves
 
 !!! warning "A retain that cannot take the lock trips an assertion, not a retry"
 
@@ -781,7 +781,7 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 !!! info "This is where a network stall becomes an un-evictable block"
 
-    Because the lock's lifetime is the buffer's refcount, a slow or stuck remote reader keeps the served block read-locked, and [`MemoryStore.evictBlocksToFreeSpace`](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L497) skips blocks whose write lock it cannot take. Serving a block to a slow peer therefore reduces effective storage memory for the duration — the network-side twin of the un-drained-iterator case.
+    Because the lock's lifetime is the buffer's refcount, a slow or stuck remote reader keeps the served block read-locked, and [`MemoryStore.evictBlocksToFreeSpace`](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L497) skips blocks whose write lock it cannot take. Serving a block to a slow peer therefore reduces effective storage memory for the duration — the network-side twin of the un-drained-iterator case.
 
 **Maps to topics:** E15, E1
 
@@ -795,13 +795,13 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [SparkConf.scala:450](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkConf.scala#L450) — `avroNamespace = "avro.schema."` — note there is **no `spark.` prefix**
-- [SparkConf.scala:458](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkConf.scala#L458) — `registerAvroSchemas` keys each schema by `SchemaNormalization.parsingFingerprint64`
-- [KryoSerializer.scala:98](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L98) — `conf.getAvroSchema`, read once at construction; L173 registers the serializer for `GenericRecord` and friends
-- [GenericAvroSerializer.scala:51](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/GenericAvroSerializer.scala#L51) — **six** unsynchronized `mutable.HashMap` caches (compress, decompress, writer, reader, fingerprint, schema), safe only because a `SerializerInstance` is single-threaded
-- [GenericAvroSerializer.scala:66](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/GenericAvroSerializer.scala#L66) — the codec is `lazy` with a comment explaining that eager initialization would make `KryoSerializer` non-serializable
-- [GenericAvroSerializer.scala:112](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/GenericAvroSerializer.scala#L112) — the branch: registered → one boolean plus one long; unregistered → the schema, compressed with the *`spark.io.compression.codec`* codec
-- [GenericAvroSerializer.scala:141](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/GenericAvroSerializer.scala#L141) — `ERROR_READING_AVRO_UNKNOWN_FINGERPRINT`: a reader that lacks a schema the writer had registered fails hard
+- [SparkConf.scala:450](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkConf.scala#L450) — `avroNamespace = "avro.schema."` — note there is **no `spark.` prefix**
+- [SparkConf.scala:458](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkConf.scala#L458) — `registerAvroSchemas` keys each schema by `SchemaNormalization.parsingFingerprint64`
+- [KryoSerializer.scala:98](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/KryoSerializer.scala#L98) — `conf.getAvroSchema`, read once at construction; L173 registers the serializer for `GenericRecord` and friends
+- [GenericAvroSerializer.scala:51](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/GenericAvroSerializer.scala#L51) — **six** unsynchronized `mutable.HashMap` caches (compress, decompress, writer, reader, fingerprint, schema), safe only because a `SerializerInstance` is single-threaded
+- [GenericAvroSerializer.scala:66](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/GenericAvroSerializer.scala#L66) — the codec is `lazy` with a comment explaining that eager initialization would make `KryoSerializer` non-serializable
+- [GenericAvroSerializer.scala:112](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/GenericAvroSerializer.scala#L112) — the branch: registered → one boolean plus one long; unregistered → the schema, compressed with the *`spark.io.compression.codec`* codec
+- [GenericAvroSerializer.scala:141](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/GenericAvroSerializer.scala#L141) — `ERROR_READING_AVRO_UNKNOWN_FINGERPRINT`: a reader that lacks a schema the writer had registered fails hard
 
 !!! warning "Registering schemas on only one side is a decode failure, not a slowdown"
 
@@ -823,9 +823,9 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [SerializerHelper.scala:35](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/SerializerHelper.scala#L35) — `serializeToChunkedBuffer(serializerInstance, obj, estimatedSize = -1)`
-- [SerializerHelper.scala:39](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/SerializerHelper.scala#L39) — `ChunkedByteBuffer.estimateBufferChunkSize(estimatedSize)`; `-1` means "no hint, use the default chunk size"
-- [SerializerHelper.scala:48](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/serializer/SerializerHelper.scala#L48) — `deserializeFromChunkedBuffer`, the symmetric read
+- [SerializerHelper.scala:35](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/SerializerHelper.scala#L35) — `serializeToChunkedBuffer(serializerInstance, obj, estimatedSize = -1)`
+- [SerializerHelper.scala:39](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/SerializerHelper.scala#L39) — `ChunkedByteBuffer.estimateBufferChunkSize(estimatedSize)`; `-1` means "no hint, use the default chunk size"
+- [SerializerHelper.scala:48](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/serializer/SerializerHelper.scala#L48) — `deserializeFromChunkedBuffer`, the symmetric read
 
 !!! info "The estimate is a hint, not a limit"
 
@@ -841,14 +841,14 @@ Where a cached or shuffled block physically lives, how it is locked and located,
 
 **Anchor files:**
 
-- [RDDInfo.scala:27](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/RDDInfo.scala#L27) — the `@DeveloperApi` record; `isCached` (L43) requires both non-zero size **and** at least one cached partition
-- [RDDInfo.scala:59](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/RDDInfo.scala#L59) — `fromRdd`: the RDD's name falls back to its class name, and the call site is long- or short-form depending on `spark.eventLog.callsite.longForm`
-- [BlockUpdatedInfo.scala:28](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockUpdatedInfo.scala#L28) — the `@DeveloperApi` projection of an `UpdateBlockInfo` message; this is what a `SparkListenerBlockUpdated` event carries
-- [StorageUtils.scala:37](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/StorageUtils.scala#L37) — `StorageStatus`, documented as **not thread-safe** and assuming its inputs are immutable
-- [StorageUtils.scala:156](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/StorageUtils.scala#L156) — `updateStorageInfo`, which maintains the per-RDD and non-RDD running totals so the gauges are O(1) reads
-- [BlockManagerMasterEndpoint.scala:617](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerMasterEndpoint.scala#L617) — `storageStatus` constructs a *fresh* `StorageStatus` for **every** registered block manager, copying its whole block map, on every request
-- [BlockManagerSource.scala:29](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/BlockManagerSource.scala#L29) — `registerGauge`: each gauge calls `blockManager.master.getStorageStatus` and divides by 1024 twice
-- [SparkContext.scala:725](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkContext.scala#L725) — the source is registered on the driver only
+- [RDDInfo.scala:27](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/RDDInfo.scala#L27) — the `@DeveloperApi` record; `isCached` (L43) requires both non-zero size **and** at least one cached partition
+- [RDDInfo.scala:59](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/RDDInfo.scala#L59) — `fromRdd`: the RDD's name falls back to its class name, and the call site is long- or short-form depending on `spark.eventLog.callsite.longForm`
+- [BlockUpdatedInfo.scala:28](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockUpdatedInfo.scala#L28) — the `@DeveloperApi` projection of an `UpdateBlockInfo` message; this is what a `SparkListenerBlockUpdated` event carries
+- [StorageUtils.scala:37](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/StorageUtils.scala#L37) — `StorageStatus`, documented as **not thread-safe** and assuming its inputs are immutable
+- [StorageUtils.scala:156](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/StorageUtils.scala#L156) — `updateStorageInfo`, which maintains the per-RDD and non-RDD running totals so the gauges are O(1) reads
+- [BlockManagerMasterEndpoint.scala:617](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerMasterEndpoint.scala#L617) — `storageStatus` constructs a *fresh* `StorageStatus` for **every** registered block manager, copying its whole block map, on every request
+- [BlockManagerSource.scala:29](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/BlockManagerSource.scala#L29) — `registerGauge`: each gauge calls `blockManager.master.getStorageStatus` and divides by 1024 twice
+- [SparkContext.scala:725](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkContext.scala#L725) — the source is registered on the driver only
 
 !!! warning "Eleven gauges, eleven driver RPCs, and a full rebuild each time"
 
@@ -899,7 +899,7 @@ Slice — every `core` config in `configs/catalog.yaml` matching:
 
 **Configs this group reads that are not in the catalog** — invisible to `check_drift.py --sweeps`, so only findable by eye:
 
-- **`avro.schema.<fingerprint64>`** — a dynamic namespace with **no `spark.` prefix**, written by `SparkConf.registerAvroSchemas` and read by `KryoSerializer` ([SparkConf.scala:450](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/SparkConf.scala#L450)). No `ConfigEntry` declares it.
+- **`avro.schema.<fingerprint64>`** — a dynamic namespace with **no `spark.` prefix**, written by `SparkConf.registerAvroSchemas` and read by `KryoSerializer` ([SparkConf.scala:450](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/SparkConf.scala#L450)). No `ConfigEntry` declares it.
 - `spark.cleaner.referenceTracking.blocking.timeout` — declared in `core` but outside this slice's prefixes; `BlockManagerMaster` reads it directly as the bound on blocking `removeRdd`/`removeShuffle`/`removeBroadcast`.
 - `spark.io.compression.codec` — read indirectly by `GenericAvroSerializer` through `CompressionCodec.createCodec`.
 - `spark.eventLog.callsite.longForm` — read by `RDDInfo.fromRdd`.
@@ -938,7 +938,7 @@ Five have a trace, all recorded at **Spark 4.2.0** — the same version as this 
 
 | Trace | Overlap | Verdict |
 |---|---|---|
-| [`topics/i6.md`](../topics/i6.md) | the real one | **Agree, and this page goes deeper.** i6 already reaches `MemoryStore.putIteratorAsValues` ([:309](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L309)) and `evictBlocksToFreeSpace` ([:472](https://github.com/apache/spark/blob/v4.2.0/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L472)), and lists `spark.storage.unrollMemoryThreshold` in its config table — both anchors re-verified against the checkout and still correct. What it does not have is the *mechanism*: the growth factor, the check period, the per-task-attempt accounting, or `PartiallyUnrolledIterator`. That is the E51 proposal, and it is a deepening of i6 rather than a contradiction of it. |
+| [`topics/i6.md`](../topics/i6.md) | the real one | **Agree, and this page goes deeper.** i6 already reaches `MemoryStore.putIteratorAsValues` ([:309](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L309)) and `evictBlocksToFreeSpace` ([:472](https://github.com/apache/spark/blob/v4.2.1/core/src/main/scala/org/apache/spark/storage/memory/MemoryStore.scala#L472)), and lists `spark.storage.unrollMemoryThreshold` in its config table — both anchors re-verified against the checkout and still correct. What it does not have is the *mechanism*: the growth factor, the check period, the per-task-attempt accounting, or `PartiallyUnrolledIterator`. That is the E51 proposal, and it is a deepening of i6 rather than a contradiction of it. |
 | [`topics/b1.md`](../topics/b1.md) | architecture | Agrees. It stops at the driver/executor and scheduler level and never reaches the block-manager RPC plane, so the `BlockManagerMaster` concept extends it downward. |
 | [`topics/i7.md`](../topics/i7.md) | Spark UI | Agrees. It reads the UI from the `AppStatusStore` side; this page supplies what the Storage tab's numbers *are* (`RDDInfo`, `StorageStatus`) and what they cost to produce. |
 | [`topics/i3.md`](../topics/i3.md) | UDFs | Touches this page only through the 4.2.0 Python worker log blocks. No conflict. |

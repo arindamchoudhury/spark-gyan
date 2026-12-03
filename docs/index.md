@@ -2,11 +2,11 @@
 
 A growing personal study site for **Apache Spark and PySpark**, built from several books, the official docs, and the Spark source itself.
 
-Everything here is written against **Spark 4.2.0**. Where a book predates it, the chapter says so.
+Everything here is pinned to **Spark 4.2.1** (Oct 27 2026) and verified against a local checkout at tag `v4.2.1`. Where a book predates it, the chapter says so. **Spark 4.3.0** shipped three days after 4.2.1 and has not been read against any page here — the [learning path](learning-path-v2.md) states that as an open item rather than leaving you to infer it.
 
 ## Start here
 
-- **[Learning path v2](learning-path-v2.md)** — the path to study from: 185 topics across four levels, grouped into strands, each with what it is, why it matters, which resources to read in what order, and a milestone to test yourself against. Start at the level you are actually at, not at B1.
+- **[Learning path v2](learning-path-v2.md)** — the path to study from: 188 topics across four levels, grouped into strands, each with what it is, why it matters, which resources to read in what order, and a milestone to test yourself against. Start at the level you are actually at, not at B1.
 - [Learning path v1](learning-path.md) — **deprecated and frozen**. Kept only for its per-topic source findings; v2 supersedes it and carries a code crosswalk.
 
 ## The Spark Book
