@@ -3771,7 +3771,7 @@ and which frame class actually runs.
 
 !!! info "A cached block from a failed task is left invisible, not evicted"
 
-    SPARK-42582 is still open. Combined with the acknowledged TODO that indeterminate RDDs can produce *different* replicas under one BlockId, this is the storage-layer half of the correctness story that [A14](#a14--determinism-indeterminate-stages-and-correctness-under-retry) tells from the scheduler side.
+    SPARK-42582 is still open. Combined with the acknowledged TODO that indeterminate RDDs can produce *different* replicas under one BlockId, this is the storage-layer half of the correctness story that [A14](#a14-determinism-indeterminate-stages-and-correctness-under-retry) tells from the scheduler side.
 
 **Milestone:** You can explain why an un-drained `BlockResult` iterator keeps memory pinned, say what `N block locks were not released` means and which config turns it into a hard failure, and describe why a cached RDD block is not readable by other tasks until the producing task succeeds.
 
@@ -5132,7 +5132,7 @@ application.
 1. **Spark-docs → Tuning, Memory Management Overview** ([tuning.html#memory-management-overview](https://spark.apache.org/docs/latest/tuning.html#memory-management-overview)) — the unified execution/storage region that unroll memory is carved out of, and `spark.memory.fraction` / `spark.memory.storageFraction`
 2. **Spark-docs → Configuration, Memory Management** ([configuration.html#memory-management](https://spark.apache.org/docs/latest/configuration.html#memory-management)) — where `spark.storage.unrollMemoryThreshold` is listed; the check period and growth factor are **not documented anywhere on the site**
 3. **Source sweep — [core — storage & serialization in the source map](reference/spark-source-map/sweeps/core-storage-serializer.md)** — the grow loop and its 1.5× overshoot, the per-task-attempt accounting maps, the atomic unroll → storage hand-off, and both partial results (`PartiallyUnrolledIterator`, `PartiallySerializedBlock`)
-4. **[I6 — Caching and Persistence](#i6--caching-and-persistence)** — read that first; this topic is the mechanism under its "a partition that fails to unroll is dropped instead of caching" line
+4. **[I6 — Caching and Persistence](#i6-caching-and-persistence)** — read that first; this topic is the mechanism under its "a partition that fails to unroll is dropped instead of caching" line
 
 !!! warning "No book covers this"
 
