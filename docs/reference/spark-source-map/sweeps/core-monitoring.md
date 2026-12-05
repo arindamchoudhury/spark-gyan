@@ -545,7 +545,7 @@ Three smaller knobs round it out. `spark.log.level` overrides all user log setti
 
 !!! info "Scrape this, not the HTML — and it works against the History Server too"
 
-    The `status/api/v1` resources are mounted by both the live UI and the History Server from the same `UIRoot` abstraction, so a script written against a running application keeps working against its event log after the fact. That is the practical answer to the [observability](#standalone-master--worker-web-uis) note that standalone health has no metrics: the JSON endpoints have the numbers the metrics system does not export.
+    The `status/api/v1` resources are mounted by both the live UI and the History Server from the same `UIRoot` abstraction, so a script written against a running application keeps working against its event log after the fact. That is the practical answer to the [observability](#standalone-master-worker-web-uis) note that standalone health has no metrics: the JSON endpoints have the numbers the metrics system does not export.
 
 !!! warning "The API inherits the UI's authentication, which is none by default"
 

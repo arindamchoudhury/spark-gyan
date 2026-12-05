@@ -933,7 +933,7 @@ measured best for that column. The in-memory cache concept above covers *when* t
 ## The V1 DDL command catalogue
 
 **What it is:** ~33 files under `execution/command/` implementing the V1 (session-catalog) side of
-every DDL statement. The [commands concept](#commands--why-ddl-runs-before-you-call-an-action) above
+every DDL statement. The [commands concept](#commands-why-ddl-runs-before-you-call-an-action) above
 covers the *mechanism*; this is the inventory, and the handful of behaviours in it that surprise
 people.
 
